@@ -74,8 +74,10 @@ def render_zh(d):
     if not Path("/Applications/Google Chrome.app").exists():
         print(f"{d.name}: 缺 {len(missing)} 张中文译制图，需要 Google Chrome 才能渲染")
         return
-    subprocess.run([sys.executable, "-I", "build.py", *missing], cwd=zh / "src", check=True, capture_output=True)
+    r = subprocess.run([sys.executable, "-I", "build.py", *missing], cwd=zh / "src", capture_output=True, text=True)
     print(f"{d.name}: 渲染中文译制图 {len(missing)} 张")
+    if r.returncode != 0:  # build.py 渲染后会做版面检查，有错误时退出码为 1
+        print(r.stdout + r.stderr)
 
 
 def notes_template(lec):

@@ -1,4 +1,6 @@
-"""课程幻灯片中文译制：通用构建库 + 对照检查命令。
+"""课程幻灯片中文译制：通用构建库 + 版面检查 + 对照检查命令。
+
+本文件的唯一正本在学习仓库 Stanford-Agent-Course/scripts/zh_slides/，改完在仓库里 commit。
 
 每讲只写一个 build.py（放在 <条目>/slides-zh/src/），内容只有「每页放什么」：
 
@@ -14,6 +16,13 @@
     python3 -I build.py --no-render   # 只生成 HTML 和裁图
 每次运行都会同时生成 slides-zh/index.html：浏览器打开即可翻页浏览全部中文页
 （← → / 空格 / 点击左右半边 / 滑动翻页，Home / End，E 切换 ../slides/ 下的英文原图，F 全屏，#p37 直达某页）。
+渲染完会自动对渲染过的页做版面检查（见下），有错误时 build.py 以退出码 1 结束。
+
+版面检查（在 Chrome 里实测文字位置，找出机器能判定的排版错误）：
+    python3 -I zh_slides.py layout <条目>/slides-zh [5,6,29-31]
+  错误：两块文字互相重叠；文字超出 1280×720 画面；文字被某个 overflow:hidden 的容器裁掉。
+  提醒：文字压在图片上（文字或其容器有底色的视为有意遮盖，不提醒）；标题被省略号截断。
+  只要有错误就以退出码 1 结束。没有错误才进入人工对照检查和插图。
 
 列出各页嵌入图片的位置（定裁剪框用）：
     python3 -I zh_slides.py boxes <条目>/lecture01.pdf 7,14,20-27
@@ -237,7 +246,11 @@ class Deck:
         args = sys.argv[1:]
         self.write()
         if "--no-render" not in args:
-            self.render([a for a in args if a.startswith("p")])
+            only = [a for a in args if a.startswith("p")]
+            self.render(only)
+            nums = sorted(self.pages) if not only else sorted(int(p.lstrip("p")) for p in only)
+            if not layout(self.root, nums):
+                sys.exit(1)
 
 
 # ---------------- 对照检查 ----------------
@@ -273,6 +286,121 @@ def check(slides_zh, out, spec=None):
         print("对照图:", path, "页:", chunk)
 
 
+# ---------------- 版面检查 ----------------
+# 在页面里实测每段文字的实际位置（Range.getClientRects），按「最近的块级祖先」分组后两两比较。
+LAYOUT_JS = r"""<script>
+window.addEventListener("load", () => document.fonts.ready.then(function () {
+  const W = 1280, H = 720, EPS = 2;
+  const isBlock = el => !getComputedStyle(el).display.startsWith("inline");
+  const blockOf = el => { while (el.parentElement && !isBlock(el)) el = el.parentElement; return el; };
+  const opaque = el => { for (; el && el !== document.body; el = el.parentElement) {
+    const c = getComputedStyle(el).backgroundColor; if (c && c !== "transparent" && !/,\s*0\)$/.test(c)) return true; } return false; };
+  const desc = el => { const cls = typeof el.className === "string" && el.className ? "." + el.className.trim().split(/\s+/).join(".") : "";
+    return el.tagName.toLowerCase() + cls; };
+  const snip = el => el.textContent.replace(/\s+/g, " ").trim().slice(0, 18);
+  const inter = (a, b) => { const w = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+    const h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top); return w > EPS && h > EPS; };
+  // 收集文字块
+  const blocks = new Map();
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let t; (t = walker.nextNode());) {
+    if (!t.nodeValue.trim()) continue;
+    const p = t.parentElement; if (!p || ["SCRIPT", "STYLE"].includes(p.tagName)) continue;
+    const st = getComputedStyle(p); if (st.visibility === "hidden" || st.display === "none") continue;
+    const r = document.createRange(); r.selectNodeContents(t);
+    // 行框比字形高：上下各收 15%，避免相邻行、箭头符号「碰边」误报
+    const rects = [...r.getClientRects()].filter(x => x.width > 0.5 && x.height > 0.5)
+      .map(x => ({left: x.left, right: x.right, top: x.top + x.height * 0.15, bottom: x.bottom - x.height * 0.15}));
+    if (!rects.length) continue;
+    const b = blockOf(p);
+    if (!blocks.has(b)) blocks.set(b, []);
+    blocks.get(b).push(...rects);
+  }
+  const errs = [], warns = [];
+  const list = [...blocks.entries()];
+  // 1. 文字与文字重叠
+  for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
+    const [a, ra] = list[i], [b, rb] = list[j];
+    if (a.contains(b) || b.contains(a)) continue;
+    if (ra.some(x => rb.some(y => inter(x, y))))
+      errs.push(`文字重叠：${desc(a)}「${snip(a)}」 ↔ ${desc(b)}「${snip(b)}」`);
+  }
+  for (const [b, rs] of list) {
+    // 2. 被 overflow:hidden 的容器裁掉（标题 h1 的省略号截断是有意设计，只提醒）
+    let clipped = false;
+    for (let el = b; el && el !== document.body && el !== document.documentElement; el = el.parentElement) {
+      const st = getComputedStyle(el);
+      if (st.overflowX === "visible" && st.overflowY === "visible") continue;
+      const c = el.getBoundingClientRect();
+      if (rs.some(x => x.left < c.left - EPS || x.right > c.right + EPS || x.top < c.top - EPS || x.bottom > c.bottom + EPS)) {
+        if (el.tagName === "H1") warns.push(`标题被省略号截断：「${snip(el)}」`);
+        else errs.push(`被容器裁掉：${desc(b)}「${snip(b)}」（容器 ${desc(el)}）`);
+        clipped = true;
+        break;
+      }
+    }
+    // 3. 超出画面
+    if (!clipped && rs.some(x => x.left < -EPS || x.top < -EPS || x.right > W + EPS || x.bottom > H + EPS))
+      errs.push(`超出画面：${desc(b)}「${snip(b)}」`);
+  }
+  // 4. 文字压在图片上（有底色的视为有意遮盖）
+  const imgs = [...document.images].map(im => im.getBoundingClientRect()).filter(x => x.width > 4);
+  for (const [b, rs] of list) {
+    if (opaque(b)) continue;
+    if (rs.some(x => imgs.some(y => inter(x, y)))) warns.push(`文字压在图片上：${desc(b)}「${snip(b)}」`);
+  }
+  const pre = document.createElement("pre"); pre.id = "zh-layout"; pre.hidden = true;
+  pre.textContent = JSON.stringify({errs, warns});
+  document.body.appendChild(pre);
+}));
+</script>"""
+
+
+def _layout_one(slides_zh, n):
+    src = os.path.join(os.path.abspath(slides_zh), "src")
+    html = os.path.join(src, f"p{n:02d}.html")
+    tmp = os.path.join(src, f"_layout_p{n:02d}.html")
+    with open(html, encoding="utf-8") as f:
+        page = f.read()
+    with open(tmp, "w", encoding="utf-8") as f:
+        f.write(page.replace("</body>", LAYOUT_JS + "</body>"))
+    try:
+        out = subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--hide-scrollbars", "--force-device-scale-factor=1",
+                              "--window-size=1280,720", "--virtual-time-budget=2000", "--dump-dom", "file://" + tmp],
+                             capture_output=True, text=True).stdout
+    finally:
+        os.remove(tmp)
+    import json
+    import re
+    m = re.search(r'<pre id="zh-layout" hidden="">(.*?)</pre>', out, re.S)
+    if not m:
+        return {"errs": ["版面检查没有拿到结果（Chrome 未能打开页面？）"], "warns": []}
+    from html import unescape
+    return json.loads(unescape(m.group(1)))
+
+
+def layout(slides_zh, nums=None):
+    """逐页实测版面，打印错误和提醒；全部无错误时返回 True。"""
+    from concurrent.futures import ThreadPoolExecutor
+    if not os.path.exists(CHROME):
+        sys.exit("版面检查需要 Google Chrome：" + CHROME)
+    have = sorted(int(os.path.basename(p)[1:3]) for p in glob.glob(os.path.join(slides_zh, "src", "p[0-9][0-9].html")))
+    nums = [n for n in (nums or have) if n in have]
+    with ThreadPoolExecutor(4) as ex:
+        results = dict(zip(nums, ex.map(lambda n: _layout_one(slides_zh, n), nums)))
+    bad = 0
+    for n, r in results.items():
+        for e in r["errs"]:
+            print(f"  ✗ p{n:02d} {e}")
+        for w in r["warns"]:
+            print(f"  · p{n:02d} {w}")
+        bad += bool(r["errs"])
+    nwarn = sum(len(r["warns"]) for r in results.values())
+    print(f"版面检查 {len(nums)} 页：" + (f"{bad} 页有错误（✗），需修好再插图" if bad else "无错误")
+          + (f"；{nwarn} 条提醒（·），对照原页确认是否有意" if nwarn else ""))
+    return bad == 0
+
+
 def boxes(pdf, spec):
     """列出各页嵌入图片的位置（1280 宽坐标），作为 fig / crop 裁剪框的起点，比目测准。"""
     doc = pymupdf.open(pdf)
@@ -291,5 +419,7 @@ if __name__ == "__main__":
         check(sys.argv[2], sys.argv[3], sys.argv[4] if len(sys.argv) > 4 else None)
     elif len(sys.argv) == 4 and sys.argv[1] == "boxes":
         boxes(sys.argv[2], sys.argv[3])
+    elif len(sys.argv) in (3, 4) and sys.argv[1] == "layout":
+        sys.exit(0 if layout(sys.argv[2], _pages(sys.argv[3]) if len(sys.argv) == 4 else None) else 1)
     else:
         print(__doc__)

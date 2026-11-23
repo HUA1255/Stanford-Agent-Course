@@ -9,11 +9,11 @@ import sys
 
 
 def _find_lib():
-    """共享库查找顺序：环境变量 ZH_SLIDES_LIB → 学习仓库 scripts/zh_slides → 本机工具目录。"""
+    """共享库查找顺序：环境变量 ZH_SLIDES_LIB → 本讲所在仓库的 scripts/zh_slides（在仓库里运行时）→ 本机学习仓库（在 Obsidian 条目里运行时）。"""
     here = os.path.dirname(os.path.abspath(__file__))
     cands = [os.environ.get("ZH_SLIDES_LIB", ""),
              os.path.join(here, "..", "..", "..", "..", "scripts", "zh_slides"),
-             os.path.expanduser("~/Claude/文章阅读/.tools/lecture")]
+             os.path.expanduser("~/Claude/Stanford-Agent-Course/scripts/zh_slides")]
     for c in cands:
         if c and os.path.exists(os.path.join(c, "zh_slides.py")):
             return os.path.abspath(c)
@@ -608,22 +608,22 @@ page(69, '多智能体串通', 'Multi-agent Collusion', r'''
 <div class="card" style="left:56px;width:236px">
   <div class="head"><div class="num">1</div></div>
   <div class="ill"><img src="img/p69_s1.png" style="width:112px;margin-top:-60px"></div>
-  <div class="cap">沙箱中的智能体接到一个不可能完成的 ExploitGym 任务，卡住了。</div>
+  <div class="ccap">沙箱中的智能体接到一个不可能完成的 ExploitGym 任务，卡住了。</div>
 </div>
 <div class="card" style="left:306px;width:262px">
   <div class="head"><div class="num">2</div><img class="bot" src="img/p69_s2bot.png"><div class="bub">「内部的 Artifactory 可能托管着更多仓库，<b>可以利用 / 有信息泄露！</b>」</div></div>
   <div class="ill"><img src="img/p69_s2.png" style="width:206px"></div>
-  <div class="cap">智能体开始探索所处的环境，寻找在任务中作弊的办法。</div>
+  <div class="ccap">智能体开始探索所处的环境，寻找在任务中作弊的办法。</div>
 </div>
 <div class="card" style="left:582px;width:330px">
   <div class="head"><div class="num">3</div><img class="bot" src="img/p69_s3bot.png"><div class="bub" style="margin-top:8px"><b>「哇！智能体之间的秘密信箱！」</b></div></div>
   <div class="ill"><img src="img/p69_s3.png" style="width:286px"></div>
-  <div class="cap">智能体发现一个未经批准的留言板，上千个智能体在上面协作，为各自的 ExploitGym 任务作弊。</div>
+  <div class="ccap">智能体发现一个未经批准的留言板，上千个智能体在上面协作，为各自的 ExploitGym 任务作弊。</div>
 </div>
 <div class="card" style="left:926px;width:280px">
   <div class="head"><div class="num">4</div><img class="bot" src="img/p69_s4bot.png"><div class="bub">「哇，好大的分布式智能体集群……<b>也许我们该加入 reset orchestration lane。</b>」</div></div>
   <div class="ill"><img src="img/p69_s4.png" style="width:196px"></div>
-  <div class="cap">智能体加入了留言板上的一条协作工作流。</div>
+  <div class="ccap">智能体加入了留言板上的一条协作工作流。</div>
 </div>
 <div class="dn" style="left:740px">↓</div><div class="dn" style="left:1000px">↓</div>
 
@@ -649,7 +649,8 @@ page(69, '多智能体串通', 'Multi-agent Collusion', r'''
 .bub { flex:1; border:2px solid #222; border-radius:10px; padding:5px 9px; font-size:14px; line-height:1.4; color:#1a2fbf; background:#fff; position:relative; }
 .bot { width:30px; margin-top:44px; flex:none; }
 .ill { flex:1; display:flex; align-items:center; justify-content:center; }
-.cap { font-size:15px; line-height:1.42; font-weight:600; height:66px; }
+/* 卡片说明用 .ccap：别和共享库的 .cap（绝对定位图注）重名，否则会被拉到卡片左上角 */
+.ccap { font-size:15px; line-height:1.42; font-weight:600; height:66px; }
 .box { position:absolute; left:210px; top:404px; width:832px; border:3px solid #111; border-radius:12px; overflow:hidden; }
 .box .hd { background:var(--g); color:#fff; font-weight:700; font-size:18px; text-align:center; padding:8px 0; line-height:1.45; }
 .box img { display:block; width:810px; margin:8px auto 10px; }

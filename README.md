@@ -16,7 +16,8 @@ assignments/
 scripts/
   lectures.json          # 课次元数据
   fetch_slides.py        # 建目录 + 下载课件 + 重建笔记插图
-  zh_slides/             # 中文译制幻灯片的共享库（裁图、排版、渲染、对照检查）
+  zh_slides/             # 中文译制幻灯片的共享库（裁图、排版、渲染、版面检查、对照检查）
+  lecture_tools/         # 整理笔记用的小工具：slides.py（读 PPT、导出截图）、fix_transcript.py（按勘误表订正转录稿）
 ```
 
 ## 获取课件
