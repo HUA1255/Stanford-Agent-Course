@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "lectures-static",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-m", "http.server", "8329", "--bind", "127.0.0.1", "--directory", "lectures"],
+      "port": 8329
+    }
+  ]
+}

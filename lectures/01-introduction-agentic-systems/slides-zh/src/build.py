@@ -24,7 +24,7 @@ sys.path.insert(0, _find_lib())
 import zh_slides  # noqa: E402
 from zh_slides import at, bul, en, src_line  # noqa: E402
 
-d = zh_slides.Deck(__file__)
+d = zh_slides.Deck(__file__, title="CS329Z Lecture 01 · 什么是智能体系统？")
 crop, fig, page = d.crop, d.fig, d.page
 
 # 手写版式页（p08/p34/p63/p69）引用的命名素材

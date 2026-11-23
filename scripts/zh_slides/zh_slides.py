@@ -12,6 +12,8 @@
     python3 -I build.py               # 生成全部 HTML、裁图，并渲染全部页面 → slides-zh/pNN.jpg
     python3 -I build.py p08 p34       # 生成全部 HTML，只渲染这几页（改完个别页时用）
     python3 -I build.py --no-render   # 只生成 HTML 和裁图
+每次运行都会同时生成 slides-zh/index.html：浏览器打开即可翻页浏览全部中文页
+（← → / 空格 / 点击左右半边 / 滑动翻页，Home / End，E 切换 ../slides/ 下的英文原图，F 全屏，#p37 直达某页）。
 
 列出各页嵌入图片的位置（定裁剪框用）：
     python3 -I zh_slides.py boxes <条目>/lecture01.pdf 7,14,20-27
@@ -27,6 +29,7 @@
 """
 import glob
 import os
+from html import escape as html_escape
 import shutil
 import subprocess
 import sys
@@ -77,8 +80,103 @@ def _find_pdf(slides_zh):
     sys.exit(f"找不到原 PDF：{up} 下应有 lectureNN.pdf 或 slides.pdf")
 
 
+VIEWER = """<!doctype html><html lang="zh"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__</title>
+<style>
+html, body { margin: 0; height: 100%; background: #1f1f1f; color: #ddd; overflow: hidden;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif; }
+#stage { position: absolute; left: 0; right: 0; top: 0; bottom: 48px; display: flex; align-items: center; justify-content: center; }
+#box { width: 1280px; height: 720px; flex: none; position: relative; background: #fff; box-shadow: 0 4px 24px rgba(0,0,0,.5); }
+#box iframe, #box img { position: absolute; left: 0; top: 0; width: 1280px; height: 720px; border: 0; pointer-events: none; background: #fff; }
+#bar { position: absolute; left: 0; right: 0; bottom: 0; height: 48px; display: flex; align-items: center; justify-content: center; gap: 10px; font-size: 14px; }
+#bar button, #bar select { background: #333; color: #eee; border: 1px solid #555; border-radius: 6px; padding: 5px 12px; font-size: 14px; cursor: pointer; }
+#bar button:disabled { opacity: .35; cursor: default; }
+#bar button.on { background: #8a2be2; border-color: #a76ee6; }
+#title { position: absolute; left: 16px; color: #999; max-width: 30%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#help { position: absolute; right: 16px; color: #777; font-size: 12px; }
+@media (max-width: 1250px) { #help { display: none; } }
+@media (max-width: 900px) { #title { display: none; } #full { display: none; } }
+</style></head><body>
+<div id="stage"><div id="box"><iframe id="zh" title="中文幻灯片"></iframe><img id="en" alt="英文原图" hidden></div></div>
+<div id="bar">
+  <span id="title">__TITLE__</span>
+  <button id="prev" title="上一页（←）">←</button>
+  <select id="sel" title="跳到某页"></select>
+  <span id="pos"></span>
+  <button id="next" title="下一页（→）">→</button>
+  <button id="lang" title="切换英文原图（E）">英文原图</button>
+  <button id="full" title="全屏（F）">全屏</button>
+  <span id="help">← → 翻页 · Home / End · E 原图 · F 全屏</span>
+</div>
+<script>
+const PAGES = __PAGES__;
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, "0");
+let i = 0, showEn = false, hasEn = true;
+
+PAGES.forEach(n => { const o = document.createElement("option"); o.value = n; o.textContent = "p" + n; $("sel").appendChild(o); });
+
+function fit() {
+  const st = $("stage"), s = Math.min(st.clientWidth / 1280, st.clientHeight / 720) * 0.97;
+  $("box").style.transform = `scale(${s})`;
+}
+function show(k) {
+  i = Math.max(0, Math.min(PAGES.length - 1, k));
+  const n = PAGES[i];
+  $("zh").src = `src/p${pad(n)}.html`;
+  $("en").src = `../slides/p${pad(n)}.jpg`;
+  $("en").hidden = !(showEn && hasEn);
+  $("sel").value = n;
+  $("pos").textContent = `${i + 1} / ${PAGES.length}`;
+  $("prev").disabled = i === 0;
+  $("next").disabled = i === PAGES.length - 1;
+  history.replaceState(null, "", "#p" + n);
+}
+function toggleEn() {
+  if (!hasEn) return;
+  showEn = !showEn;
+  $("lang").classList.toggle("on", showEn);
+  $("lang").textContent = showEn ? "中文版" : "英文原图";
+  $("en").hidden = !showEn;
+}
+$("en").onerror = () => { hasEn = false; showEn = false; $("en").hidden = true; $("lang").disabled = true; $("lang").title = "没有找到 ../slides/ 下的英文原图"; };
+$("en").onload = () => { hasEn = true; $("lang").disabled = false; };
+$("prev").onclick = () => show(i - 1);
+$("next").onclick = () => show(i + 1);
+$("sel").onchange = e => show(PAGES.indexOf(+e.target.value));
+$("lang").onclick = toggleEn;
+$("full").onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
+document.addEventListener("keydown", e => {
+  if (e.target.tagName === "SELECT") return;
+  const k = e.key;
+  if (["ArrowRight", "ArrowDown", "PageDown", " "].includes(k)) { show(i + 1); e.preventDefault(); }
+  else if (["ArrowLeft", "ArrowUp", "PageUp"].includes(k)) { show(i - 1); e.preventDefault(); }
+  else if (k === "Home") show(0);
+  else if (k === "End") show(PAGES.length - 1);
+  else if (k === "e" || k === "E") toggleEn();
+  else if (k === "f" || k === "F") $("full").click();
+});
+let x0 = null;
+$("stage").addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+$("stage").addEventListener("touchend", e => {
+  if (x0 === null) return;
+  const dx = e.changedTouches[0].clientX - x0; x0 = null;
+  if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1));
+});
+$("stage").addEventListener("click", e => show(i + (e.clientX > innerWidth / 2 ? 1 : -1)));
+addEventListener("resize", fit);
+fit();
+const h = /^#p(\\d+)$/.exec(location.hash);
+show(h && PAGES.includes(+h[1]) ? PAGES.indexOf(+h[1]) : 0);
+</script>
+</body></html>
+"""
+
+
 class Deck:
-    def __init__(self, build_file):
+    def __init__(self, build_file, title="中文译制幻灯片"):
+        self.title = title
         self.src = os.path.dirname(os.path.abspath(build_file))   # slides-zh/src
         self.root = os.path.dirname(self.src)                      # slides-zh
         self.pdf = _find_pdf(self.root)
@@ -116,7 +214,10 @@ class Deck:
                  if int(os.path.basename(p)[1:-5]) not in self.pages]
         for p in stale:
             os.remove(p)
-        print(f"生成 HTML {len(self.pages)} 页" + (f"，删除过期 {len(stale)} 页" if stale else ""))
+        viewer = VIEWER.replace("__TITLE__", html_escape(self.title)).replace("__PAGES__", str(sorted(self.pages)))
+        with open(os.path.join(self.root, "index.html"), "w", encoding="utf-8") as f:
+            f.write(viewer)
+        print(f"生成 HTML {len(self.pages)} 页" + (f"，删除过期 {len(stale)} 页" if stale else "") + "；翻页浏览：slides-zh/index.html")
 
     def render(self, only=None):
         if not os.path.exists(CHROME):
