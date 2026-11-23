@@ -1,9 +1,0 @@
-<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>.bar{position:absolute;left:56px;width:1168px;background:#e0823d;color:#000;font-weight:700;text-align:center;font-size:20px;padding:3px 0}
-.ag{position:absolute;padding:12px 16px;font-size:18px;line-height:1.6;border-radius:4px}
-.a1{background:#e3eef8}.a2{background:#e6f1e1}.who{color:#c00;font-weight:700}
-.ui{position:absolute;left:56px;width:1168px;font-size:16px;line-height:1.5}
-.mk{font-weight:700;font-size:20px;float:right}.bad{color:#c00}.good{color:#2a2}</style></head><body>
-<h1>多智能体辩论提升推理<span class="en">Multi-agent debate to improve reasoning [Du et al., 2023]</span></h1>
-<div class="ui" style="top:112px"><span class="who">用户输入：</span>一位寻宝者找到一个装满宝石的箱子：有 175 颗钻石，红宝石比钻石少 35 颗，祖母绿的数量是红宝石的两倍。箱子里一共有多少颗宝石？</div><div class="bar" style="top:168px">第 1 轮</div><div class="ag a1" style="left:56px;top:206px;width:640px;height:380px"><span class="who">智能体 1：</span>设红宝石数量为 x。钻石数量是 175。祖母绿数量是 2(x−35)，因为祖母绿是红宝石的两倍，而红宝石比钻石少 35 颗。<br>宝石总数 = 175 + x + 2(x−35) = 3x + 105。<br>我们不知道 x 的确切值，但知道它代表红宝石数量，而红宝石少于 175（因为比钻石少 35 颗）。试几个 x：若 x = 50，总数 = 3(50) + 105 = 255；若 x = 100，总数 = 3(100) + 105 = 405。<br>既然红宝石比钻石少，答案应该更接近 255 而不是 405。反复试错后发现 x = 40 时，总数 = 3(40) + 105 = 225。<span class="mk bad">✗</span></div><div class="ag a2" style="left:706px;top:206px;width:518px;height:380px"><span class="who">智能体 2：</span>钻石有 175 颗，红宝石少 35 颗，即 175 − 35 = 140 颗。<br><br>祖母绿是红宝石的两倍，可以表示为 2 × 140 = 280 颗。<br><br>宝石总数 = 钻石 + 红宝石 + 祖母绿 = 175 + 140 + 280 = 595。所以箱子里一共有 595 颗宝石。<span class="mk good">✓</span></div><div class="ui" style="top:600px"><span class='who'>用户输入：</span>把其他智能体的解答作为补充信息，你能给出更新后的回答吗……<br><span style='color:#c00;font-size:14px;margin-left:200px'>（复制智能体 2 的回复）</span><span style='color:#c00;font-size:14px;margin-left:360px'>（复制智能体 1 的回复）</span></div>
-<div class="zh-mark">中文译制 · 原幻灯片 p41</div><div class="pageno">41</div>
-</body></html>

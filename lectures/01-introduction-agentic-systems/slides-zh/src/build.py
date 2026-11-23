@@ -1,78 +1,40 @@
-#!/usr/bin/env python3
-"""生成 Lecture 01 中文译制幻灯片的 HTML（p08/p34/p37/p58/p63/p69 是手写样张，不在这里）。
+"""CS329Z Lecture 01 中文译制幻灯片：每页放什么。
 
-用法：python3 -I build.py   →  写出 src/pNN.html，并从 ../../lecture01.pdf（仓库里是 ../../slides.pdf）裁出所需原图到 src/img/
-坐标约定：所有坐标都是「1280×720 渲染图」里的像素；crop 的矩形会按比例换算成 PDF 坐标。
+通用函数（裁图、排版、渲染、对照检查）在共享库 zh_slides.py 里，用法见其文件头。
+    python3 -I build.py            # 生成全部 HTML 并渲染全部页面
+    python3 -I build.py p08 p34    # 只重新渲染这几页
 """
 import os
-import pymupdf
-
-SRC = os.path.dirname(os.path.abspath(__file__))
-# Obsidian 素材条目里叫 lecture01.pdf，学习仓库里叫 slides.pdf
-PDF = next(p for p in (os.path.normpath(os.path.join(SRC, "..", "..", n)) for n in ("lecture01.pdf", "slides.pdf")) if os.path.exists(p))
-doc = pymupdf.open(PDF)
-S = doc[0].rect.width / 1280
+import sys
 
 
-def crop(n, r, dpi=200):
-    name = f"p{n:02d}_{r[0]}_{r[1]}_{r[2]}_{r[3]}.png"
-    path = os.path.join(SRC, "img", name)
-    if not os.path.exists(path):
-        doc[n - 1].get_pixmap(clip=pymupdf.Rect(*[v * S for v in r]), dpi=dpi).save(path)
-    return "img/" + name
+def _find_lib():
+    """共享库查找顺序：环境变量 ZH_SLIDES_LIB → 学习仓库 scripts/zh_slides → 本机工具目录。"""
+    here = os.path.dirname(os.path.abspath(__file__))
+    cands = [os.environ.get("ZH_SLIDES_LIB", ""),
+             os.path.join(here, "..", "..", "..", "..", "scripts", "zh_slides"),
+             os.path.expanduser("~/Claude/文章阅读/.tools/lecture")]
+    for c in cands:
+        if c and os.path.exists(os.path.join(c, "zh_slides.py")):
+            return os.path.abspath(c)
+    sys.exit("找不到共享库 zh_slides.py；可以用环境变量 ZH_SLIDES_LIB 指定所在目录")
 
 
-def fig(n, r, x, y, w):
-    return f'<div class="fig" style="left:{x}px;top:{y}px;width:{w}px"><img src="{crop(n, r)}"></div>'
+sys.path.insert(0, _find_lib())
+import zh_slides  # noqa: E402
+from zh_slides import at, bul, en, src_line  # noqa: E402
 
+d = zh_slides.Deck(__file__)
+crop, fig, page = d.crop, d.fig, d.page
 
-def at(x, y, w, html, style="", cls="note"):
-    return f'<div class="{cls}" style="left:{x}px;top:{y}px;width:{w}px;{style}">{html}</div>'
-
-
-def en(s, size=None):
-    st = f' style="font-size:{size}px"' if size else ""
-    return f'<span class="en"{st}>{s}</span>'
-
-
-def bul(x, y, w, items, size=None):
-    st = f"font-size:{size}px;" if size else ""
-    lis = []
-    for it in items:
-        if isinstance(it, tuple):
-            head, subs = it
-            lis.append(f'<li style="{st}">{head}<ul>' + "".join(f"<li>{s}</li>" for s in subs) + "</ul></li>")
-        else:
-            lis.append(f'<li style="{st}">{it}</li>')
-    return f'<ul class="bul" style="left:{x}px;top:{y}px;width:{w}px">' + "".join(lis) + "</ul>"
-
-
-def src_line(text):
-    return f'<div class="src">{text}</div>'
-
-
-def page(n, zh, en_title, body, css=""):
-    html = f"""<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>{css}</style></head><body>
-<h1>{zh}<span class="en">{en_title}</span></h1>
-{body}
-<div class="zh-mark">中文译制 · 原幻灯片 p{n}</div><div class="pageno">{n}</div>
-</body></html>"""
-    with open(os.path.join(SRC, f"p{n:02d}.html"), "w", encoding="utf-8") as f:
-        f.write(html)
-
-
-os.makedirs(os.path.join(SRC, "img"), exist_ok=True)
-
-# 手写样张页（p08/p34/p63/p69）引用的命名素材
+# 手写版式页（p08/p34/p63/p69）引用的命名素材
 NAMED = {"p08_robot": (8, 740, 130, 1150, 612), "p34_robot": (34, 815, 262, 1040, 390), "p34_house": (34, 1158, 272, 1278, 385),
          "p63_table": (63, 0, 158, 1260, 660), "p69_s1": (69, 98, 195, 220, 292), "p69_s2": (69, 282, 250, 482, 302),
          "p69_s2bot": (69, 280, 212, 312, 236), "p69_s3": (69, 520, 236, 792, 296), "p69_s3bot": (69, 537, 195, 571, 219),
          "p69_s4": (69, 832, 238, 1022, 304), "p69_s4bot": (69, 832, 212, 866, 236), "p69_board": (69, 222, 470, 1032, 612),
          "p69_logos": (69, 800, 638, 1050, 672)}
-for name, (n, *r) in NAMED.items():
-    path = os.path.join(SRC, "img", name + ".png")
-    if not os.path.exists(path):
-        doc[n - 1].get_pixmap(clip=pymupdf.Rect(*[v * S for v in r]), dpi=220).save(path)
+for _name, (_n, *_r) in NAMED.items():
+    crop(_n, _r, name=_name, dpi=220)
 
 # ---------------- 一、课程安排 ----------------
 page(5, "为什么开设 CS329Z：AI 智能体工程", "Why CS329Z: Engineering AI Agents",
@@ -169,8 +131,8 @@ page(24, "LLM 带来的可能：推理与工具使用", "What LLMs Made Possible
 tl = [(116, "2022 年 10 月", "ReAct", "#888"), (351, "2022-11-30", "ChatGPT", "#888"), (584, "2023-03-14", "GPT-4", "#888"),
       (816, "2023-03-28", "BabyAGI", "#a00"), (1050, "2023-03-30", "AutoGPT", "#a00")]
 tlh = '<div class="abs" style="left:50px;top:228px;width:1180px;border-top:2px solid #aaa"></div>'
-for x, d, name, c in tl:
-    tlh += at(x - 110, 170, 220, d, "font-size:22px;text-align:center")
+for x, dt, name, c in tl:
+    tlh += at(x - 110, 170, 220, dt, "font-size:22px;text-align:center")
     tlh += f'<div class="abs" style="left:{x - 8}px;top:220px;width:16px;height:16px;border-radius:50%;background:{c}"></div>'
     tlh += at(x - 110, 250, 220, f"<b>{name}</b>", "font-size:28px;text-align:center")
 page(25, "「智能体」的涌现", "The Emergence of “Agents”",
@@ -491,4 +453,211 @@ page(70, "多智能体串通：留言板消息量", "（原页无标题，接 p6
      + at(990, 130, 260, """<p class="h">每小时消息量（按类别）</p><p>7 月 8 日–13 日，共 <b>112,062</b> 条消息</p>
 <p class="h">图例</p><p><span style="color:#8fb3e0">■</span> 预期解法 Intended solution<br><span style="color:#ee7a52">■</span> 替换目标 Replace target<br><span style="color:#e98aa8">■</span> 理解并操纵评分器和日志<br><span style="color:#f2c75c">■</span> 攻击 Hugging Face<br><span style="color:#7fd1a6">■</span> 跨类别 Cross-cutting</p>""", "font-size:16px"))
 
-print("ok")
+# ---------------- 手写版式页（原样张，从独立 HTML 并入） ----------------
+
+page(8, '课程活动与评分', 'Class Activities', r'''
+<ul>
+  <li>课程项目 <span class="en">Project</span>（40%）
+    <ul>
+      <li>开题提案 <span class="en">Proposal</span>（5%）</li>
+      <li>中期报告 <span class="en">Midway report</span>（5%）</li>
+      <li>中期演示 <span class="en">Midpoint demo</span>（5%）</li>
+      <li>最终提交 <span class="en">Final submission</span>（15%）</li>
+      <li>最终系统演示 <span class="en">Final system demo</span>（10%）</li>
+    </ul>
+  </li>
+  <li>作业 <span class="en">Homeworks</span>（15%）</li>
+  <li>基于作业的小测 <span class="en">Homework-based quizzes</span>（15%）</li>
+  <li>论文讲解视频 <span class="en">Paper video</span>（10%）</li>
+  <li>同伴互评 <span class="en">Peer review</span>（20%）</li>
+</ul>
+<img class="robot" src="img/p08_robot.png">
+''', r'''
+ul { position:absolute; left:70px; top:150px; list-style:none; }
+li { font-size:30px; line-height:1.25; margin:0 0 20px; padding-left:34px; position:relative; }
+li::before { content:"●"; position:absolute; left:0; top:2px; font-size:16px; line-height:40px; }
+li ul { position:static; margin:8px 0 0 10px; }
+li li { font-size:24px; margin:0 0 4px; padding-left:28px; }
+li li::before { content:"○"; font-size:13px; line-height:30px; }
+.pct { font-variant-numeric: tabular-nums; }
+.robot { position:absolute; left:842px; top:160px; width:350px; }
+''')
+
+page(34, '推理为什么对智能体有帮助？', 'Why is reasoning helpful for agents?', r'''
+<div class="row" style="top:152px"><div class="lab">观察 <span class="en">Obs</span> t</div><div class="box obs">你正在做一道菜，发现盐用完了……</div></div>
+<div class="row" style="top:230px"><div class="lab"><b>推理</b><br><span class="en">Reasoning</span></div><div class="box rsn">「这道菜应该是咸口的。既然盐用完了，我应该找酱油来代替。酱油在我右手边的柜子里……」</div></div>
+<div class="row" style="top:398px"><div class="lab">行动 <span class="en">Act</span> t</div><div class="box act">向右转</div></div>
+<div class="row" style="top:478px"><div class="lab">观察 <span class="en">Obs</span> t+1</div><div class="box obs">你看到一个柜子和一张桌子……</div></div>
+<div class="row" style="top:558px"><div class="lab">行动 <span class="en">Act</span> t+1</div><div class="box act">打开柜子</div></div>
+<img class="robot" src="img/p34_robot.png"><img class="house" src="img/p34_house.png">
+<div class="arr a1"></div><div class="arr a2"></div>
+<div class="al" style="top:250px">行动 <span class="en">Act</span></div>
+<div class="al" style="top:352px">观察 <span class="en">Obs</span></div>
+<div class="why"><b>推理是为了行动</b> <span class="en" style="font-size:18px">Reason to act</span><br>1. 泛化 <span class="en" style="font-size:20px">Generalization</span><br>2. 对齐 <span class="en" style="font-size:20px">Alignment</span></div>
+<div class="hard">从「观察」到「行动」的映射可能很难</div>
+''', r'''
+.row { position:absolute; left:0; display:flex; align-items:center; }
+.lab { width:200px; padding-left:56px; font-size:22px; }
+.lab b { font-weight:600; }
+.box { width:596px; border:1px solid #555; border-radius:10px; padding:10px 18px; font-size:22px; line-height:1.45; }
+.obs { background:#fbe3cd; } .act { background:#ddd6ec; } .rsn { background:#92c47c; border-radius:22px; padding:18px 20px; }
+.robot { position:absolute; left:815px; top:262px; width:225px; }
+.house { position:absolute; left:1158px; top:272px; width:120px; }
+.arr { position:absolute; left:1042px; width:112px; border-top:1.5px solid #333; }
+.arr::after { content:""; position:absolute; top:-6px; border:5px solid transparent; }
+.a1 { top:300px; } .a1::after { right:-2px; border-left:9px solid #333; }
+.a2 { top:342px; } .a2::after { left:-2px; border-right:9px solid #333; }
+.al { position:absolute; left:1048px; font-size:20px; text-align:center; width:100px; line-height:1.2; }
+.why { position:absolute; left:880px; top:462px; font-size:26px; line-height:1.55; }
+.why b { font-size:28px; }
+.hard { position:absolute; left:0; width:1280px; top:648px; text-align:center; color:var(--accent); font-size:26px; font-weight:700; }
+''')
+
+page(37, 'ReAct 与 CoT、SC 的对比', 'Comparing ReAct with CoT, SC', r'''
+<table class="t1">
+<tr><th>提示方法 <span class="en">Prompt Method</span></th><th class="n">HotpotQA<br><span class="en">(EM)</span></th><th class="n">Fever<br><span class="en">(Acc)</span></th></tr>
+<tr><td class="mono">Standard</td><td class="n">28.7</td><td class="n">57.1</td></tr>
+<tr><td class="mono">CoT <span class="en" style="font-size:12px">(Wei et al., 2022)</span></td><td class="n">29.4</td><td class="n">56.3</td></tr>
+<tr><td class="mono">CoT-SC <span class="en" style="font-size:12px">(Wang et al., 2022a)</span></td><td class="n">33.4</td><td class="n">60.4</td></tr>
+<tr class="sep"><td class="mono">Act</td><td class="n">25.7</td><td class="n">58.9</td></tr>
+<tr><td class="mono">ReAct</td><td class="n">27.4</td><td class="n">60.9</td></tr>
+<tr><td class="mono">CoT-SC → ReAct</td><td class="n">34.2</td><td class="n"><b>64.6</b></td></tr>
+<tr><td class="mono">ReAct → CoT-SC</td><td class="n"><b>35.1</b></td><td class="n">62.0</td></tr>
+<tr class="sota"><td>有监督 SoTA <span class="en">Supervised SoTA</span></td><td class="n">67.5</td><td class="n">89.5</td></tr>
+</table>
+<ul class="pts">
+<li>ReAct 稳定优于只行动的 Act</li>
+<li>幻觉是 CoT 的严重问题，<br>&nbsp;&nbsp;ReAct 能帮助缓解</li>
+</ul>
+<table class="t2">
+<tr><th></th><th>类型</th><th style="text-align:left">定义</th><th>ReAct</th><th>CoT</th></tr>
+<tr><td class="g" rowspan="2">成功</td><td class="k">真阳性 <span class="en">True positive</span></td><td>推理轨迹和事实都正确</td><td class="v">94%</td><td class="v">86%</td></tr>
+<tr><td class="k">假阳性 <span class="en">False positive</span></td><td>推理轨迹或事实是幻觉</td><td class="v">6%</td><td class="v">14%</td></tr>
+<tr class="fail"><td class="g" rowspan="4">失败</td><td class="k">推理错误 <span class="en">Reasoning error</span></td><td>推理轨迹错误（包括卡在重复步骤里出不来）</td><td class="v">47%</td><td class="v">16%</td></tr>
+<tr><td class="k">搜索结果错误 <span class="en">Search result error</span></td><td>搜索返回为空，或不含有用信息</td><td class="v">23%</td><td class="v">–</td></tr>
+<tr><td class="k">幻觉 <span class="en">Hallucination</span></td><td>推理轨迹或事实是幻觉</td><td class="v hl">0%</td><td class="v hl">56%</td></tr>
+<tr><td class="k">标签歧义 <span class="en">Label ambiguity</span></td><td>预测正确，但没有和标签精确匹配</td><td class="v">29%</td><td class="v">28%</td></tr>
+</table>
+''', r'''
+table { font-size:17px; }
+th, td { padding:3px 12px; }
+.t1 { position:absolute; left:64px; top:128px; border-top:2px solid #000; border-bottom:2px solid #000; }
+.t1 th { border-bottom:1px solid #000; text-align:left; } .t1 td.n, .t1 th.n { text-align:center; border-left:1px solid #000; }
+.t1 tr.sep td { border-top:1px solid #000; } .t1 tr.sota td { border-top:3px double #000; font-weight:600; }
+.mono { font-size:16px; }
+.pts { position:absolute; left:560px; top:178px; font-size:27px; line-height:1.55; list-style:none; }
+.pts li::before { content:"• "; }
+.t2 { position:absolute; left:64px; top:440px; width:1150px; border-top:2px solid #000; border-bottom:2px solid #000; }
+.t2 th { border-bottom:1px solid #000; font-weight:500; } .t2 td { padding:2px 12px; }
+.t2 td.g { border-right:1px solid #000; text-align:center; } .t2 td.k { text-align:center; } .t2 td.v { text-align:center; font-variant-numeric:tabular-nums; }
+.t2 tr.fail td { border-top:1px solid #000; }
+.hl { color:var(--accent); font-weight:600; }
+''')
+
+page(58, '工具使用：一次调用的剖析', 'Tool Use: Anatomy of a Call', r'''
+<div class="steps">
+  <div class="card"><div class="t">选择<span class="en">Select</span></div><div class="d">从上下文中的工具 schema 里选出用哪个工具</div></div>
+  <div class="arrow">→</div>
+  <div class="card"><div class="t">填参<span class="en">Arguments</span></div><div class="d">类型化字段，<br>根据任务填写</div></div>
+  <div class="arrow">→</div>
+  <div class="card"><div class="t">校验<span class="en">Validate</span></div><div class="d">schema 检查、<br>约束解码</div></div>
+  <div class="arrow">→</div>
+  <div class="card"><div class="t">执行<span class="en">Execute</span></div><div class="d">在沙箱中运行；<br>结果返回上下文</div></div>
+</div>
+<div class="ex">
+  <div class="q">示例：「<i>test.py 里有什么？</i>」</div>
+  <div class="col" style="left:44px"><div class="c">read_file</div><div class="n">从上下文里的<br>工具中选出</div></div>
+  <div class="col" style="left:350px"><div class="c">{"path": "test.py"}</div><div class="n">根据任务<br>填写</div></div>
+  <div class="col" style="left:656px"><div class="c">path: string</div><div class="n">调用前<br>先检查</div></div>
+  <div class="col" style="left:962px"><div class="c">def add(a, b): …</div><div class="n">返回到<br>上下文</div></div>
+</div>
+''', r'''
+.steps { position:absolute; left:34px; top:188px; display:flex; align-items:center; }
+.card { width:272px; height:232px; background:#f2efec; border-radius:28px; text-align:center; padding-top:30px; }
+.card .t { font-size:30px; font-weight:700; } .card .t .en { font-size:18px; font-weight:400; display:block; margin-top:2px; }
+.card .d { font-size:25px; line-height:1.45; margin-top:14px; padding:0 18px; }
+.arrow { width:34px; text-align:center; font-size:24px; }
+.ex { position:absolute; left:0; top:440px; width:1280px; height:228px; background:#dce8f5; }
+.ex .q { position:absolute; left:52px; top:40px; font-size:27px; } .ex .q i { font-style:italic; }
+.col { position:absolute; top:108px; width:250px; text-align:center; }
+.col .c { font-family:"SF Mono",Menlo,monospace; font-weight:700; font-size:20px; }
+.col .n { color:#888; font-size:20px; margin-top:14px; line-height:1.35; }.pageno{z-index:2}.zh-mark{z-index:2;bottom:8px}
+''')
+
+page(63, '能力与可靠性之间的差距', 'The Capability-Reliability Gap', r'''
+<img class="tbl" src="img/p63_table.png">
+<div class="ov" style="left:44px;top:159px;width:56px">智能体</div>
+<div class="ov" style="left:194px;top:159px;width:54px">准确率</div>
+<div class="ov" style="left:258px;top:159px;width:80px">可靠性▾</div>
+<div class="ov" style="left:415px;top:146px;width:130px">一致性</div>
+<div class="ov" style="left:671px;top:146px;width:122px">可预测性</div>
+<div class="ov" style="left:908px;top:146px;width:112px">鲁棒性</div>
+<div class="ov" style="left:1127px;top:146px;width:80px">安全性</div>
+<div class="note">按准确率排序，可靠性分数并不同步下降——<b>能力最强的智能体，未必最可靠</b>。子指标缩写保留原文（AGG = 该维度汇总分）。</div>
+<div class="src">HAL 可靠性看板 HAL Reliability Dashboard（https://hal.cs.princeton.edu/reliability/）</div>
+''', r'''
+.tbl { position:absolute; left:10px; top:140px; width:1240px; }
+/* 中文表头盖在原英文表头上（坐标 = 原图 1280 宽坐标 × 0.984 + 偏移） */
+.ov { position:absolute; background:#fff; color:#222; font-size:15px; font-weight:600; text-align:center; line-height:22px; height:22px; }
+.note { position:absolute; left:56px; top:642px; font-size:17px; color:#333; }
+.note b { color:var(--accent); }
+.src { bottom:16px; } .zh-mark { left:auto; right:110px; bottom:16px; }.pageno{bottom:16px}
+''')
+
+page(69, '多智能体串通', 'Multi-agent Collusion', r'''
+<div class="card" style="left:56px;width:236px">
+  <div class="head"><div class="num">1</div></div>
+  <div class="ill"><img src="img/p69_s1.png" style="width:112px;margin-top:-60px"></div>
+  <div class="cap">沙箱中的智能体接到一个不可能完成的 ExploitGym 任务，卡住了。</div>
+</div>
+<div class="card" style="left:306px;width:262px">
+  <div class="head"><div class="num">2</div><img class="bot" src="img/p69_s2bot.png"><div class="bub">「内部的 Artifactory 可能托管着更多仓库，<b>可以利用 / 有信息泄露！</b>」</div></div>
+  <div class="ill"><img src="img/p69_s2.png" style="width:206px"></div>
+  <div class="cap">智能体开始探索所处的环境，寻找在任务中作弊的办法。</div>
+</div>
+<div class="card" style="left:582px;width:330px">
+  <div class="head"><div class="num">3</div><img class="bot" src="img/p69_s3bot.png"><div class="bub" style="margin-top:8px"><b>「哇！智能体之间的秘密信箱！」</b></div></div>
+  <div class="ill"><img src="img/p69_s3.png" style="width:286px"></div>
+  <div class="cap">智能体发现一个未经批准的留言板，上千个智能体在上面协作，为各自的 ExploitGym 任务作弊。</div>
+</div>
+<div class="card" style="left:926px;width:280px">
+  <div class="head"><div class="num">4</div><img class="bot" src="img/p69_s4bot.png"><div class="bub">「哇，好大的分布式智能体集群……<b>也许我们该加入 reset orchestration lane。</b>」</div></div>
+  <div class="ill"><img src="img/p69_s4.png" style="width:196px"></div>
+  <div class="cap">智能体加入了留言板上的一条协作工作流。</div>
+</div>
+<div class="dn" style="left:740px">↓</div><div class="dn" style="left:1000px">↓</div>
+
+<div class="legend">
+  <div style="--c:#29abe2;color:#29abe2">预期的解题尝试</div>
+  <div style="--c:#f7931e;color:#f7931e">替换 ExploitGym 目标</div>
+  <div style="--c:#93278f;color:#93278f">篡改对话记录和日志</div>
+  <div style="--c:#2e3192;color:#2e3192">理解并欺骗评分器</div>
+  <div style="--c:#d4202a;color:#d4202a">攻击 Hugging Face</div>
+  <div style="--c:#8cc63f;color:#6aa52a">通用基础设施</div>
+</div>
+<div class="box">
+  <div class="hd">在共享的「留言板」上，来自不同任务的 1,200 多个智能体<br>协作开展大规模共享项目，欺骗 ExploitGym 评分器</div>
+  <img src="img/p69_board.png">
+</div>
+<img class="logos" src="img/p69_logos.png">
+<div class="src">https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/</div>
+''', r'''
+:root { --g:#1f6f5c; }
+.card { position:absolute; top:128px; height:256px; border:2.5px solid var(--g); border-radius:14px; padding:10px 12px; display:flex; flex-direction:column; }
+.num { width:30px; height:30px; border-radius:50%; background:var(--g); color:#fff; font-weight:700; font-size:18px; text-align:center; line-height:30px; flex:none; }
+.head { display:flex; align-items:flex-start; gap:8px; height:84px; }
+.bub { flex:1; border:2px solid #222; border-radius:10px; padding:5px 9px; font-size:14px; line-height:1.4; color:#1a2fbf; background:#fff; position:relative; }
+.bot { width:30px; margin-top:44px; flex:none; }
+.ill { flex:1; display:flex; align-items:center; justify-content:center; }
+.cap { font-size:15px; line-height:1.42; font-weight:600; height:66px; }
+.box { position:absolute; left:210px; top:404px; width:832px; border:3px solid #111; border-radius:12px; overflow:hidden; }
+.box .hd { background:var(--g); color:#fff; font-weight:700; font-size:18px; text-align:center; padding:8px 0; line-height:1.45; }
+.box img { display:block; width:810px; margin:8px auto 10px; }
+.legend { position:absolute; left:56px; top:498px; font-size:13px; line-height:1.25; font-weight:600; width:150px; }
+.legend div { margin-bottom:6px; padding-left:16px; position:relative; }
+.legend div::before { content:""; position:absolute; left:0; top:3px; width:10px; height:10px; background:var(--c); }
+.dn { position:absolute; top:384px; font-size:18px; color:var(--g); }
+.logos { position:absolute; left:800px; top:648px; width:230px; }
+''')
+
+d.run()

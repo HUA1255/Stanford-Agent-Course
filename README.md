@@ -9,12 +9,13 @@ lectures/NN-<主题>/
   notes.md     # 课次信息、阅读材料、我的笔记
   slides.pdf   # 课件（不入库，用脚本下载）
   slides/pNN.jpg  # 英文原版截图（不入库，脚本按 notes.md 引用从 PDF 导出）
-  slides-zh/      # 中文译制幻灯片：src/ 里的 HTML 和 build.py 入库，图片由脚本渲染（需要 Chrome）
+  slides-zh/      # 中文译制幻灯片：只有 src/build.py 入库（每页放什么），图片由脚本渲染（需要 Chrome）
 assignments/
   assignment1-harness/   # HW1，git submodule → github.com/cs329z/assignment1-harness
 scripts/
   lectures.json          # 课次元数据
-  fetch_slides.py        # 建目录 + 下载课件
+  fetch_slides.py        # 建目录 + 下载课件 + 重建笔记插图
+  zh_slides/             # 中文译制幻灯片的共享库（裁图、排版、渲染、对照检查）
 ```
 
 ## 获取课件

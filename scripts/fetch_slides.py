@@ -6,8 +6,8 @@
 - 尚未发布的课件（slides_expected）会尝试下载，404 则跳过。
 - 已存在的 notes.md 不会被覆盖。
 - notes.md 里引用的幻灯片截图 slides/pNN.jpg 若不存在，会从 slides.pdf 重新导出（需要 pymupdf）。
-- notes.md 里引用的中文译制图 slides-zh/pNN.jpg 若不存在，会运行 slides-zh/src/build.py 和 render.sh 重建
-  （需要 pymupdf 和 Google Chrome）。
+- notes.md 里引用的中文译制图 slides-zh/pNN.jpg 若不存在，会运行 slides-zh/src/build.py 重建
+  （共享库在 scripts/zh_slides/；需要 pymupdf 和 Google Chrome）。
 下载使用 curl，沿用环境变量 HTTP(S)_PROXY。
 """
 import json
@@ -63,7 +63,7 @@ def render_referenced(d):
 
 
 def render_zh(d):
-    """重建 notes.md 引用但缺失的中文译制图：build.py 生成 HTML 并裁图，render.sh 用 Chrome 截图。"""
+    """重建 notes.md 引用但缺失的中文译制图：build.py 生成 HTML、裁图，并用 Chrome 渲染缺失的页。"""
     notes, zh = d / "notes.md", d / "slides-zh"
     if not (notes.exists() and (zh / "src" / "build.py").exists() and (d / "slides.pdf").exists()):
         return
@@ -74,8 +74,7 @@ def render_zh(d):
     if not Path("/Applications/Google Chrome.app").exists():
         print(f"{d.name}: 缺 {len(missing)} 张中文译制图，需要 Google Chrome 才能渲染")
         return
-    subprocess.run([sys.executable, "-I", "build.py"], cwd=zh / "src", check=True, capture_output=True)
-    subprocess.run(["zsh", "render.sh", *missing], cwd=zh, check=True, capture_output=True)
+    subprocess.run([sys.executable, "-I", "build.py", *missing], cwd=zh / "src", check=True, capture_output=True)
     print(f"{d.name}: 渲染中文译制图 {len(missing)} 张")
 
 

@@ -1,7 +1,0 @@
-<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
-<h1>用编排器协调多个智能体<span class="en">Coordinate with Orchestrator</span></h1>
-<div class="fig" style="left:30px;top:115px;width:800px"><img src="img/p43_32_123_1024_683.png"></div><div class="note" style="left:855px;top:118px;width:390px;font-size:15px"><p class="h">任务（左上黄框）</p><p>附图里有一段 Python 脚本。用下面列出的字符串数组运行这段代码，输出是一个 URL，指向一段 C++ 源代码；编译并运行它，返回第 3 个和第 5 个整数之和……</p>
-<p class="h">编排器 Orchestrator</p><p>为这个任务生成动态的、针对性的计划，再分派给专门的智能体：</p>
-<p>① FileSurfer：读取图片，提取代码<br>② Coder：分析图片中的 Python 代码<br>③ ComputerTerminal：执行代码，得到 URL<br>④ WebSurfer：打开 URL，提取 C++ 代码<br>⑤ Coder：分析 C++ 代码<br>⑥ ComputerTerminal：执行，得到第 3 和第 5 个元素之和 = 47<br>→ 返回最终结果：任务完成 ✓</p></div><div class="src">Microsoft Magentic-One：https://www.microsoft.com/en-us/research/publication/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks/</div>
-<div class="zh-mark">中文译制 · 原幻灯片 p43</div><div class="pageno">43</div>
-</body></html>
