@@ -1,0 +1,6 @@
+# 课程课件版权归课程所有，用 scripts/fetch_slides.py 下载
+lectures/**/*.pdf
+*.part
+.DS_Store
+__pycache__/
+.venv/

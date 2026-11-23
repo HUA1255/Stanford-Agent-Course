@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""按 scripts/lectures.json 建立课次文件夹，并下载已发布的课件 PDF。
+
+用法：python3 scripts/fetch_slides.py [--force]
+- 已存在的 PDF 默认跳过；--force 重新下载。
+- 尚未发布的课件（slides_expected）会尝试下载，404 则跳过。
+- 已存在的 notes.md 不会被覆盖。
+下载使用 curl，沿用环境变量 HTTP(S)_PROXY。
+"""
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+BASE = "https://web.stanford.edu/class/cs329z/slides/"
+ROOT = Path(__file__).resolve().parent.parent
+LECTURES = ROOT / "lectures"
+
+
+def folder_name(lec):
+    return f"{lec['no']:02d}-{lec['slug']}"
+
+
+def download(url, dest):
+    tmp = dest.with_suffix(".part")
+    r = subprocess.run(["curl", "-sSL", "--fail", "--retry", "3", "--retry-all-errors", "-m", "300", "-o", str(tmp), "-w", "%{http_code}", url],
+                       capture_output=True, text=True)
+    if r.returncode != 0:
+        tmp.unlink(missing_ok=True)
+        return f"失败 (HTTP {r.stdout.strip() or '?'}) {r.stderr.strip()}"
+    if not tmp.read_bytes()[:4] == b"%PDF":
+        tmp.unlink()
+        return "不是 PDF，已丢弃"
+    tmp.replace(dest)
+    return f"ok ({dest.stat().st_size / 1e6:.1f} MB)"
+
+
+def notes_template(lec):
+    lines = [f"# Lecture {lec['no']:02d} · {lec['title']}", "",
+             f"- 日期：{lec['date']}", f"- 单元：{lec['unit']}"]
+    slides = lec.get("slides") or lec.get("slides_expected")
+    if slides:
+        lines.append(f"- 课件：[slides.pdf](slides.pdf)（[原始链接]({BASE}{slides})）")
+    if lec.get("video"):
+        lines.append(f"- 视频：{lec['video']}")
+    if lec.get("code"):
+        lines.append(f"- 代码：{lec['code']}")
+    if lec["readings"]:
+        lines += ["", "## 阅读材料", ""] + [f"- {u}" for u in lec["readings"]]
+    lines += ["", "## 笔记", "", "", "## 疑问 / 待深入", "", ""]
+    return "\n".join(lines)
+
+
+def main():
+    force = "--force" in sys.argv
+    lectures = json.loads((ROOT / "scripts" / "lectures.json").read_text())
+    for lec in lectures:
+        d = LECTURES / folder_name(lec)
+        d.mkdir(parents=True, exist_ok=True)
+        notes = d / "notes.md"
+        if not notes.exists():
+            notes.write_text(notes_template(lec), encoding="utf-8")
+        slides = lec.get("slides") or lec.get("slides_expected")
+        if not slides:
+            print(f"{d.name}: 无课件")
+            continue
+        pdf = d / "slides.pdf"
+        if pdf.exists() and not force:
+            print(f"{d.name}: 已存在，跳过")
+            continue
+        print(f"{d.name}: {download(BASE + slides, pdf)}")
+
+
+if __name__ == "__main__":
+    main()
