@@ -8,6 +8,7 @@
 lectures/NN-<主题>/
   notes.md     # 课次信息、阅读材料、我的笔记
   slides.pdf   # 课件（不入库，用脚本下载）
+  slides/pNN.jpg  # 笔记插图（不入库，脚本按 notes.md 引用从 PDF 导出）
 assignments/
   assignment1-harness/   # HW1，git submodule → github.com/cs329z/assignment1-harness
 scripts/
@@ -21,7 +22,7 @@ scripts/
 
 ```bash
 git clone --recurse-submodules <本仓库地址>
-python3 scripts/fetch_slides.py
+python3 scripts/fetch_slides.py   # 导出笔记插图需要 pymupdf：pip install pymupdf
 ```
 
 新课件发布后，在 `scripts/lectures.json` 中补充 `slides` 字段并重新运行脚本即可（已有文件会跳过）。

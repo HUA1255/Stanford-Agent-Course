@@ -5,9 +5,11 @@
 - 已存在的 PDF 默认跳过；--force 重新下载。
 - 尚未发布的课件（slides_expected）会尝试下载，404 则跳过。
 - 已存在的 notes.md 不会被覆盖。
+- notes.md 里引用的幻灯片截图 slides/pNN.jpg 若不存在，会从 slides.pdf 重新导出（需要 pymupdf）。
 下载使用 curl，沿用环境变量 HTTP(S)_PROXY。
 """
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -33,6 +35,29 @@ def download(url, dest):
         return "不是 PDF，已丢弃"
     tmp.replace(dest)
     return f"ok ({dest.stat().st_size / 1e6:.1f} MB)"
+
+
+def render_referenced(d):
+    """导出 notes.md 中引用但本地缺失的 slides/pNN.jpg（宽 1280、JPEG 质量 80，与 slides.py --render 一致）。"""
+    notes, pdf = d / "notes.md", d / "slides.pdf"
+    if not (notes.exists() and pdf.exists()):
+        return
+    want = sorted({int(n) for n in re.findall(r"slides/p(\d+)\.jpg", notes.read_text(encoding="utf-8"))})
+    missing = [n for n in want if not (d / "slides" / f"p{n:02d}.jpg").exists()]
+    if not missing:
+        return
+    try:
+        import pymupdf
+    except ImportError:
+        print(f"{d.name}: 缺 {len(missing)} 张截图，需要先 pip install pymupdf")
+        return
+    (d / "slides").mkdir(exist_ok=True)
+    doc = pymupdf.open(pdf)
+    for n in missing:
+        page = doc[n - 1]
+        z = 1280 / page.rect.width
+        page.get_pixmap(matrix=pymupdf.Matrix(z, z)).save(d / "slides" / f"p{n:02d}.jpg", jpg_quality=80)
+    print(f"{d.name}: 导出截图 {len(missing)} 张")
 
 
 def notes_template(lec):
@@ -67,8 +92,9 @@ def main():
         pdf = d / "slides.pdf"
         if pdf.exists() and not force:
             print(f"{d.name}: 已存在，跳过")
-            continue
-        print(f"{d.name}: {download(BASE + slides, pdf)}")
+        else:
+            print(f"{d.name}: {download(BASE + slides, pdf)}")
+        render_referenced(d)
 
 
 if __name__ == "__main__":

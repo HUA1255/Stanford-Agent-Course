@@ -1,5 +1,7 @@
 # 课程课件版权归课程所有，用 scripts/fetch_slides.py 下载
 lectures/**/*.pdf
+# 幻灯片截图同属课程材料，由脚本按 notes.md 引用从 PDF 导出
+lectures/**/slides/
 *.part
 .DS_Store
 __pycache__/
