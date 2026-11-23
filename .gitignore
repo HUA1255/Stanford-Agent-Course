@@ -2,6 +2,9 @@
 lectures/**/*.pdf
 # 幻灯片截图同属课程材料，由脚本按 notes.md 引用从 PDF 导出
 lectures/**/slides/
+# 中文译制幻灯片：HTML 源文件入库；渲染出的图片和从 PDF 裁出的素材不入库，由脚本重建
+lectures/**/slides-zh/*.jpg
+lectures/**/slides-zh/src/img/
 *.part
 .DS_Store
 __pycache__/

@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>Reflexion：智能体通过自然语言反馈进行反思<span class="en">(Shinn et al., 2023)</span></h1>
+<div class="note" style="left:56px;top:125px;width:1170px;font-size:23px">Reflexion 智能体会对任务反馈信号进行口头的<b class='red'>反思</b>，并把这些反思文本保存下来，用来引导更好的决策。</div><div class="fig" style="left:40px;top:195px;width:410px"><img src="img/p39_39_278_521_682.png"></div><div class="fig" style="left:475px;top:185px;width:760px"><img src="img/p39_521_255_1251_674.png"></div><div class="cap" style="left:40px;top:545px;width:420px;font-size:15px"><b>架构：</b>Actor（LM）产生轨迹（短期记忆）→ Evaluator（LM）评估 → Self-reflection（LM）写出反思文本，存入经验（长期记忆）→ 影响下一次行动</div><div class="cap" style="left:475px;top:625px;width:760px;font-size:15px"><b>例子：</b>(a) 任务 → (b) 轨迹 → (c) 评估（规则 / LM 启发式；或自己生成的单元测试失败）→ (d) 反思（找出错因）→ (e) 下一条轨迹。左列：决策（在房间里找锅放到台面上）；右列：编程（括号匹配）</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p39</div><div class="pageno">39</div>
+</body></html>

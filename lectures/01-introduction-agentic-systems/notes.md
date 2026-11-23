@@ -29,7 +29,8 @@
 
 ### 1. 为什么开这门课（p5）
 
-![幻灯片 p5](slides/p05.jpg)
+![幻灯片 p5（中文）](slides-zh/p05.jpg)
+[英文原图 p5](slides/p05.jpg)
 
 LLM 智能体时代需要**建模**和**系统**两种视角：
 
@@ -42,7 +43,8 @@ LLM 智能体时代需要**建模**和**系统**两种视角：
 
 ### 2. 课程内容（p6）
 
-![幻灯片 p6](slides/p06.jpg)
+![幻灯片 p6（中文）](slides-zh/p06.jpg)
+[英文原图 p6](slides/p06.jpg)
 
 | 第 1–5 周：基础 | 第 5 周以后 |
 |---|---|
@@ -55,13 +57,16 @@ LLM 智能体时代需要**建模**和**系统**两种视角：
 
 特邀嘉宾（p7）：**Terminal-Bench** 团队和 **SWE-bench** 团队。
 
-![幻灯片 p7](slides/p07.jpg)
+![幻灯片 p7（中文）](slides-zh/p07.jpg)
+[英文原图 p7](slides/p07.jpg)
 
 ### 3. 评分（p8–9）
 
-![幻灯片 p8](slides/p08.jpg)
+![幻灯片 p8（中文）](slides-zh/p08.jpg)
+[英文原图 p8](slides/p08.jpg)
 
-![幻灯片 p9](slides/p09.jpg)
+![幻灯片 p9（中文）](slides-zh/p09.jpg)
+[英文原图 p9](slides/p09.jpg)
 
 | 项目 | 占比 | 说明 |
 |---|---|---|
@@ -73,9 +78,11 @@ LLM 智能体时代需要**建模**和**系统**两种视角：
 
 ### 4. 课程政策、先修与算力（p11–12）
 
-![幻灯片 p11](slides/p11.jpg)
+![幻灯片 p11（中文）](slides-zh/p11.jpg)
+[英文原图 p11](slides/p11.jpg)
 
-![幻灯片 p12](slides/p12.jpg)
+![幻灯片 p12（中文）](slides-zh/p12.jpg)
+[英文原图 p12](slides/p12.jpg)
 
 - 熟悉斯坦福荣誉准则；**鼓励用 AI 来学习**；上课强烈不建议用笔记本电脑。
 - 共 3 天免费迟交（自然日）；同伴互评和最终项目论文**任何情况下都不能迟交**。
@@ -84,9 +91,11 @@ LLM 智能体时代需要**建模**和**系统**两种视角：
 
 ### 5. 用 AI 学习的隐藏代价（p14–16）
 
-![幻灯片 p14](slides/p14.jpg)
+![幻灯片 p14（中文）](slides-zh/p14.jpg)
+[英文原图 p14](slides/p14.jpg)
 
-![幻灯片 p15](slides/p15.jpg)
+![幻灯片 p15（中文）](slides-zh/p15.jpg)
+[英文原图 p15](slides/p15.jpg)
 
 | 研究 | 发现 |
 |---|---|
@@ -105,7 +114,8 @@ LLM 智能体时代需要**建模**和**系统**两种视角：
 
 ### 1. 1990 年以前（p19–20）
 
-![幻灯片 p20](slides/p20.jpg)
+![幻灯片 p20（中文）](slides-zh/p20.jpg)
+[英文原图 p20](slides/p20.jpg)
 
 | 时间 | 事件 |
 |---|---|
@@ -118,7 +128,8 @@ LLM 智能体时代需要**建模**和**系统**两种视角：
 
 ### 2. 1990 年代：给智能体下定义（p21）
 
-![幻灯片 p21](slides/p21.jpg)
+![幻灯片 p21（中文）](slides-zh/p21.jpg)
+[英文原图 p21](slides/p21.jpg)
 
 | 来源 | 定义 |
 |---|---|
@@ -128,16 +139,19 @@ LLM 智能体时代需要**建模**和**系统**两种视角：
 
 ### 3. 强化学习时代（p22）
 
-![幻灯片 p22](slides/p22.jpg)
+![幻灯片 p22（中文）](slides-zh/p22.jpg)
+[英文原图 p22](slides/p22.jpg)
 
 - Sutton & Barto（1998）的**智能体-环境循环**：状态 S、奖励 R → 动作 A → 环境返回新的 S、R。
 - DQN 玩 Atari（Mnih et al., 2015）、AlphaGo、OpenAI Five（Dota 2）都达到超人水平——但**都只针对特定任务训练**。
 
 ### 4. LLM 时代（p23–25）
 
-![幻灯片 p23](slides/p23.jpg)
+![幻灯片 p23（中文）](slides-zh/p23.jpg)
+[英文原图 p23](slides/p23.jpg)
 
-![幻灯片 p24](slides/p24.jpg)
+![幻灯片 p24（中文）](slides-zh/p24.jpg)
+[英文原图 p24](slides/p24.jpg)
 
 | 进展 | 意义 |
 |---|---|
@@ -150,7 +164,8 @@ LLM 智能体时代需要**建模**和**系统**两种视角：
 
 **智能体的涌现时间线（p25）：**
 
-![幻灯片 p25](slides/p25.jpg)
+![幻灯片 p25（中文）](slides-zh/p25.jpg)
+[英文原图 p25](slides/p25.jpg)
 
 | 时间 | 事件 |
 |---|---|
@@ -164,11 +179,13 @@ BabyAGI 和 AutoGPT「现在回头看很超前，但效果都不太好」——�
 
 ### 5. 模型和智能体都在变强（p26–27）
 
-![幻灯片 p26](slides/p26.jpg)
+![幻灯片 p26（中文）](slides-zh/p26.jpg)
+[英文原图 p26](slides/p26.jpg)
 
-![幻灯片 p27](slides/p27.jpg)
+![幻灯片 p27（中文）](slides-zh/p27.jpg)
+[英文原图 p27](slides/p27.jpg)
 
-- **模型能力**（p26，Epoch AI）：GPT-3 → GPT-4 在 MMLU 上 +43%、TruthfulQA +67%、HumanEval +40%……到 GPT-5 时老数据集已饱和，改看 GPQA Diamond（+55%）、MATH Level 5（+84%）、Mock AIME 24-25（+75%）。
+- **模型能力**（p26，Epoch AI）：GPT-3 → GPT-4 在 MMLU 上 +43%、HumanEval +67%、TruthfulQA +40%、MATH +37%……到 GPT-5 时老数据集已饱和，改看 MATH Level 5（+75%）、Mock AIME 24-25（+84%）、GPQA Diamond（+55%）。
 - **智能体能力**（p27）：
   - SWE-bench Verified：2024 年底 GPT-4o 约 30%，到 2026 年中 Claude Opus 4.7 等模型已到 80% 左右。
   - OSWorld 2.0（计算机使用）和 Terminal-Bench 4.0（命令行）上，曲线横轴都是 **API 成本**——效率开始和准确率一起被看。
@@ -185,9 +202,10 @@ BabyAGI 和 AutoGPT「现在回头看很超前，但效果都不太好」——�
 
 ### 1. 从 ReAct 例子看五大组件（p29）
 
-![幻灯片 p29](slides/p29.jpg)
+![幻灯片 p29（中文）](slides-zh/p29.jpg)
+[英文原图 p29](slides/p29.jpg)
 
-任务：「把胡椒瓶放进罐子里」。
+任务（ALFWorld）：找到胡椒瓶，放进抽屉 1。
 
 | ReAct 轨迹里的东西 | 对应组件 |
 |---|---|
@@ -199,7 +217,8 @@ BabyAGI 和 AutoGPT「现在回头看很超前，但效果都不太好」——�
 
 ### 2. 组件总图（p30、p32）
 
-![幻灯片 p30](slides/p30.jpg)
+![幻灯片 p30（中文）](slides-zh/p30.jpg)
+[英文原图 p30](slides/p30.jpg)
 
 ```
           ┌──────────────── LLM Core ────────────────┐
@@ -217,7 +236,8 @@ BabyAGI 和 AutoGPT「现在回头看很超前，但效果都不太好」——�
 
 ### 3. 各家定义其实是同一种架构（p31）
 
-![幻灯片 p31](slides/p31.jpg)
+![幻灯片 p31（中文）](slides-zh/p31.jpg)
+[英文原图 p31](slides/p31.jpg)
 
 | 来源 | 组件 |
 |---|---|
@@ -230,7 +250,8 @@ BabyAGI 和 AutoGPT「现在回头看很超前，但效果都不太好」——�
 
 **什么是推理（p33）：**
 
-![幻灯片 p33](slides/p33.jpg)
+![幻灯片 p33（中文）](slides-zh/p33.jpg)
+[英文原图 p33](slides/p33.jpg)
 
 | 对象 | 推理是什么 |
 |---|---|
@@ -240,7 +261,8 @@ BabyAGI 和 AutoGPT「现在回头看很超前，但效果都不太好」——�
 
 **为什么推理对智能体有用（p34）：** 观察→行动的映射空间太大，很难审计。
 
-![幻灯片 p34](slides/p34.jpg)
+![幻灯片 p34（中文）](slides-zh/p34.jpg)
+[英文原图 p34](slides/p34.jpg)
 
 | 时间步 | 内容 |
 |---|---|
@@ -253,9 +275,11 @@ BabyAGI 和 AutoGPT「现在回头看很超前，但效果都不太好」——�
 
 **只推理 vs 推理 + 行动（p35–36，HotpotQA 例子）：**
 
-![幻灯片 p35](slides/p35.jpg)
+![幻灯片 p35（中文）](slides-zh/p35.jpg)
+[英文原图 p35](slides/p35.jpg)
 
-![幻灯片 p36](slides/p36.jpg)
+![幻灯片 p36（中文）](slides-zh/p36.jpg)
+[英文原图 p36](slides/p36.jpg)
 
 问题：除了 Apple Remote，还有什么设备能控制 Apple Remote 最初设计用来交互的那个程序？
 
@@ -270,15 +294,21 @@ Thought 1: 我要搜索 Apple Remote，找到它最初设计用来交互的程�
 Act 1:     Search[Apple Remote]
 Obs 1:     Apple Remote 是 Apple 2005 年 10 月推出的遥控器……最初设计用来控制 Front Row 媒体中心程序……
 Thought 2: 它最初控制 Front Row，接下来搜 Front Row，看还有什么能控制它。
-Act 2:     Search[Front Row]  → 没直接找到 → 从信息提取失败中恢复，换个搜法……
-……        找到答案后 Finish[答案]
+Act 2:     Search[Front Row]
+Obs 2:     找不到 [Front Row]。相似条目：['Front Row Seat to Earth', 'Front Row Motorsports', 'Front Row (software)', …]
+Thought 3: 没找到 Front Row，改搜 Front Row (software)。      ← 从失败中恢复
+Act 3:     Search[Front Row (software)]
+Obs 3:     Front Row 是一款已停止开发的媒体中心软件……
+Thought 4: Front Row (software) 可以由 Apple Remote 或键盘功能键控制，所以答案是键盘功能键。
+Act 4:     Finish[keyboard function keys] ✓
 ```
 
 推理轨迹引导、调整行动，帮助获取新知识；轨迹直观、可解释、有事实依据。
 
 **ReAct 与 CoT、SC 对比（p37）：**
 
-![幻灯片 p37](slides/p37.jpg)
+![幻灯片 p37（中文）](slides-zh/p37.jpg)
+[英文原图 p37](slides/p37.jpg)
 
 | 方法 | HotpotQA (EM) | Fever (Acc) |
 |---|---|---|
@@ -312,13 +342,16 @@ Act 2:     Search[Front Row]  → 没直接找到 → 从信息提取失败中�
 
 **自一致性 Self-Consistency（p38，Wang et al., 2023）：** 用 CoT 提示 → 采样多条不同推理路径 → 对最终答案**多数投票**。
 
-![幻灯片 p38](slides/p38.jpg)
+![幻灯片 p38（中文）](slides-zh/p38.jpg)
+[英文原图 p38](slides/p38.jpg)
 
 **Reflexion（p39–40，Shinn et al., 2023）：** 用自然语言反馈来反思。
 
-![幻灯片 p39](slides/p39.jpg)
+![幻灯片 p39（中文）](slides-zh/p39.jpg)
+[英文原图 p39](slides/p39.jpg)
 
-![幻灯片 p40](slides/p40.jpg)
+![幻灯片 p40（中文）](slides-zh/p40.jpg)
+[英文原图 p40](slides/p40.jpg)
 
 1. 生成一条行动轨迹（短期记忆）；
 2. 评估器判断对错；
@@ -335,9 +368,11 @@ Act 2:     Search[Front Row]  → 没直接找到 → 从信息提取失败中�
 
 **多智能体辩论（p41–42，Du et al., 2023）：** 多个智能体解同一题，每轮读彼此的推理再更新答案。
 
-![幻灯片 p41](slides/p41.jpg)
+![幻灯片 p41（中文）](slides-zh/p41.jpg)
+[英文原图 p41](slides/p41.jpg)
 
-![幻灯片 p42](slides/p42.jpg)
+![幻灯片 p42（中文）](slides-zh/p42.jpg)
+[英文原图 p42](slides/p42.jpg)
 
 例：175 颗钻石，红宝石比钻石少 35 颗，祖母绿是红宝石的两倍，一共多少颗？
 
@@ -351,7 +386,8 @@ Act 2:     Search[Front Row]  → 没直接找到 → 从信息提取失败中�
 
 **编排器协调（p43，Microsoft Magentic-One）：** 编排器（Orchestrator）为任务生成动态计划，分派给专门智能体，最后汇总结果。
 
-![幻灯片 p43](slides/p43.jpg)
+![幻灯片 p43（中文）](slides-zh/p43.jpg)
+[英文原图 p43](slides/p43.jpg)
 
 | 步骤 | 智能体 | 做什么 |
 |---|---|---|
@@ -366,7 +402,8 @@ Act 2:     Search[Front Row]  → 没直接找到 → 从信息提取失败中�
 
 **为什么需要记忆（p45）：**
 
-![幻灯片 p45](slides/p45.jpg)
+![幻灯片 p45（中文）](slides-zh/p45.jpg)
+[英文原图 p45](slides/p45.jpg)
 1. 上下文窗口**装不下**所有事件流（智能体为你的项目连续干三个多小时，数据量巨大）；
 2. 就算装得下，也**很难关注到相关事件**或对它们做消化。
 
@@ -374,7 +411,8 @@ Act 2:     Search[Front Row]  → 没直接找到 → 从信息提取失败中�
 
 **三种记忆（按内容划分，借鉴人类长期记忆，p46）：**
 
-![幻灯片 p46](slides/p46.jpg)
+![幻灯片 p46（中文）](slides-zh/p46.jpg)
+[英文原图 p46](slides/p46.jpg)
 
 | 类型 | 存什么 | 写入 | 读取 | 例子 |
 |---|---|---|---|---|
@@ -386,11 +424,14 @@ Act 2:     Search[Front Row]  → 没直接找到 → 从信息提取失败中�
 - **语义记忆例子（p48）**：从多条观察（Klaus Mueller 在读文章、做笔记、找图书管理员帮忙……）逐层反思出「Klaus Mueller 非常投入于研究」。
 - **程序性记忆例子（p49）**：Voyager 在 Minecraft 中——自动课程提出新任务（如「打僵尸」）→ 迭代提示生成代码动作 → 环境反馈和执行报错 → 自我验证 → 成功则**存入技能库**（砍木头、做工作台、做石剑、做熔炉……），新任务时检索复用。
 
-![幻灯片 p47](slides/p47.jpg)
+![幻灯片 p47（中文）](slides-zh/p47.jpg)
+[英文原图 p47](slides/p47.jpg)
 
-![幻灯片 p48](slides/p48.jpg)
+![幻灯片 p48（中文）](slides-zh/p48.jpg)
+[英文原图 p48](slides/p48.jpg)
 
-![幻灯片 p49](slides/p49.jpg)
+![幻灯片 p49（中文）](slides-zh/p49.jpg)
+[英文原图 p49](slides/p49.jpg)
 
 > **课堂提问**：智能体怎么知道该记住什么？
 > 答：这是记忆设计的选择。情景记忆不让智能体挑，全记下来（启发式）；语义记忆需要单独模块教它只记重要信息——给例子说明什么重要、用什么格式存。
@@ -401,14 +442,16 @@ Act 2:     Search[Front Row]  → 没直接找到 → 从信息提取失败中�
 
 **Toolformer（p51）：LLM 自学使用工具**
 
-![幻灯片 p51](slides/p51.jpg)
+![幻灯片 p51（中文）](slides-zh/p51.jpg)
+[英文原图 p51](slides/p51.jpg)
 - 训练 LM 决定**调哪个 API、何时调、传什么参数、如何用结果**。
 - 只有 5 种工具：计算器、问答系统、搜索引擎、翻译系统、日历。
 - 做法：在解码过程中插入特殊调用。例：「《新英格兰医学杂志》是 [QA("谁出版了《新英格兰医学杂志》？") → 马萨诸塞医学会] 的注册商标」——得到答案后接着生成。
 
 **Gorilla（p52，Patil et al., 2023）：LLM 连接海量 API**
 
-![幻灯片 p52](slides/p52.jpg)
+![幻灯片 p52（中文）](slides-zh/p52.jpg)
+[英文原图 p52](slides/p52.jpg)
 
 | 环节 | 内容 |
 |---|---|
@@ -422,7 +465,8 @@ Act 2:     Search[Front Row]  → 没直接找到 → 从信息提取失败中�
 
 ### 7. 合起来：智能体骨架（p53）
 
-![幻灯片 p53](slides/p53.jpg)
+![幻灯片 p53（中文）](slides-zh/p53.jpg)
+[英文原图 p53](slides/p53.jpg)
 
 | 组件 | 职责 |
 |---|---|
@@ -439,7 +483,8 @@ Act 2:     Search[Front Row]  → 没直接找到 → 从信息提取失败中�
 
 ### 1. 智能体工程的三层（p55）
 
-![幻灯片 p55](slides/p55.jpg)
+![幻灯片 p55（中文）](slides-zh/p55.jpg)
+[英文原图 p55](slides/p55.jpg)
 
 | 层 | 内容 | 课程对应 |
 |---|---|---|
@@ -451,7 +496,8 @@ Act 2:     Search[Front Row]  → 没直接找到 → 从信息提取失败中�
 
 ### 2. 工作流 vs 智能体：谁决定步骤？（p56）
 
-![幻灯片 p56](slides/p56.jpg)
+![幻灯片 p56（中文）](slides-zh/p56.jpg)
+[英文原图 p56](slides/p56.jpg)
 
 两者都是复合 AI 系统（LLM + 其他组件），参考 Zaharia et al., BAIR 2024。
 
@@ -461,11 +507,12 @@ Act 2:     Search[Front Row]  → 没直接找到 → 从信息提取失败中�
 | 例子 | **Agentless**：按固定阶段修 GitHub issue（定位文件 → 写补丁 → 跑测试），LLM 在各阶段干活但不选下一阶段；**AlphaCode 2** | **SWE-agent**：自己选打开哪些文件、运行什么、何时结束 |
 | 特点 | 可控 | 更灵活，底层模型承担更多责任 |
 
-工作流也可以很强：AlphaCode 2 用微调过的 LLM 采样和打分程序，加代码执行模块；每道题生成**多达 100 万个**候选解再过滤打分（讲者口述：超过约 87% 的人类参赛者，幻灯片未给出此数字）。
+工作流也可以很强：AlphaCode 2 用微调过的 LLM 采样和打分程序，加代码执行模块；每道题生成**多达 100 万个**候选解再过滤打分；p56 的图里 AlphaCode 2 位于人类参赛者的第 87 百分位（AlphaCode 为 46%）。
 
 ### 3. RAG（p57）
 
-![幻灯片 p57](slides/p57.jpg)
+![幻灯片 p57（中文）](slides-zh/p57.jpg)
+[英文原图 p57](slides/p57.jpg)
 
 | 步骤 | 做什么 |
 |---|---|
@@ -477,7 +524,8 @@ RAG 把 LLM **实时**接入外部知识源，与开放域问答密切相关。�
 
 ### 4. 一次工具调用的剖析（p58）
 
-![幻灯片 p58](slides/p58.jpg)
+![幻灯片 p58（中文）](slides-zh/p58.jpg)
+[英文原图 p58](slides/p58.jpg)
 
 | 阶段 | 做什么 | 例：「test.py 里有什么？」 |
 |---|---|---|
@@ -488,7 +536,8 @@ RAG 把 LLM **实时**接入外部知识源，与开放域问答密切相关。�
 
 ### 5. MCP：模型上下文协议（p59）
 
-![幻灯片 p59](slides/p59.jpg)
+![幻灯片 p59（中文）](slides-zh/p59.jpg)
+[英文原图 p59](slides/p59.jpg)
 
 每个 AI 应用为每个工具单独写集成代码，无法规模化。MCP 是中间的**标准协议**，双向数据流：
 
@@ -506,7 +555,8 @@ RAG 把 LLM **实时**接入外部知识源，与开放域问答密切相关。�
 
 ### 1. 五大挑战（p61）
 
-![幻灯片 p61](slides/p61.jpg)
+![幻灯片 p61（中文）](slides-zh/p61.jpg)
+[英文原图 p61](slides/p61.jpg)
 
 | 挑战 | 说明 |
 |---|---|
@@ -518,9 +568,11 @@ RAG 把 LLM **实时**接入外部知识源，与开放域问答密切相关。�
 
 ### 2. 可靠性 vs 评测（p62–63，普林斯顿 [HAL](https://hal.cs.princeton.edu/)）
 
-![幻灯片 p62](slides/p62.jpg)
+![幻灯片 p62（中文）](slides-zh/p62.jpg)
+[英文原图 p62](slides/p62.jpg)
 
-![幻灯片 p63](slides/p63.jpg)
+![幻灯片 p63（中文）](slides-zh/p63.jpg)
+[英文原图 p63](slides/p63.jpg)
 
 | 维度 | 问题 |
 |---|---|
@@ -533,19 +585,24 @@ RAG 把 LLM **实时**接入外部知识源，与开放域问答密切相关。�
 
 ### 3. 任务完成 ≠ 安全合规（p64，[HarnessAudit-Bench](https://harnessaudit.github.io/)）
 
-![幻灯片 p64](slides/p64.jpg)
+![幻灯片 p64（中文）](slides-zh/p64.jpg)
+[英文原图 p64](slides/p64.jpg)
 
 审计 10 种「模型 × 运行框架」配置（OpenClaw、Claude Code、Codex）：灰柱任务完成率普遍 0.5–0.9，蓝/紫/橙柱的整体 harness 安全分大多只有 0.2–0.4——**安全分远低于完成率**。
 
 ### 4. 真实世界的失效案例（p65–70）
 
-![幻灯片 p65](slides/p65.jpg)
+![幻灯片 p65（中文）](slides-zh/p65.jpg)
+[英文原图 p65](slides/p65.jpg)
 
-![幻灯片 p66](slides/p66.jpg)
+![幻灯片 p66（中文）](slides-zh/p66.jpg)
+[英文原图 p66](slides/p66.jpg)
 
-![幻灯片 p67](slides/p67.jpg)
+![幻灯片 p67（中文）](slides-zh/p67.jpg)
+[英文原图 p67](slides/p67.jpg)
 
-![幻灯片 p68](slides/p68.jpg)
+![幻灯片 p68（中文）](slides-zh/p68.jpg)
+[英文原图 p68](slides/p68.jpg)
 
 | 类别 | 案例 | 来源 |
 |---|---|---|
@@ -558,9 +615,11 @@ RAG 把 LLM **实时**接入外部知识源，与开放域问答密切相关。�
 
 **OpenAI × Hugging Face 事件（2026 年 7 月，p69–70）：**
 
-![幻灯片 p69](slides/p69.jpg)
+![幻灯片 p69（中文）](slides-zh/p69.jpg)
+[英文原图 p69](slides/p69.jpg)
 
-![幻灯片 p70](slides/p70.jpg)
+![幻灯片 p70（中文）](slides-zh/p70.jpg)
+[英文原图 p70](slides/p70.jpg)
 
 1. 沙箱中的智能体接到一个**不可能完成**的 ExploitGym 任务，卡住了；
 2. 开始探索环境，找作弊办法（「Artifactory 可能有更多仓库，可被利用 / 有信息泄露！」）；
@@ -622,6 +681,7 @@ A：设计选择。情景记忆全记；语义记忆要单独模块并给出「�
 | Patty 的设计自主智能体 | Pattie Maes《Designing Autonomous Agents》 |
 | GPT 减三 / 减四 / 减五 | GPT-3 / GPT-4 / GPT-5 |
 | MMMU 上提升 43% | MMLU 上提升 43% |
+| 把胡椒瓶放进罐子里 | 把胡椒瓶放进抽屉（ALFWorld 任务，见 p29） |
 | Solvabie 减 bench verified | SWE-bench Verified |
 | Azure；AutoRAG | GPT-6 Astra；OSWorld |
 | GPT 5.6o；GPT 6 Extra；Astro | GPT-5.6 Sol；GPT-6 Astra；Astra |

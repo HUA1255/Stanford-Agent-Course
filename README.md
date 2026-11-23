@@ -8,7 +8,8 @@
 lectures/NN-<主题>/
   notes.md     # 课次信息、阅读材料、我的笔记
   slides.pdf   # 课件（不入库，用脚本下载）
-  slides/pNN.jpg  # 笔记插图（不入库，脚本按 notes.md 引用从 PDF 导出）
+  slides/pNN.jpg  # 英文原版截图（不入库，脚本按 notes.md 引用从 PDF 导出）
+  slides-zh/      # 中文译制幻灯片：src/ 里的 HTML 和 build.py 入库，图片由脚本渲染（需要 Chrome）
 assignments/
   assignment1-harness/   # HW1，git submodule → github.com/cs329z/assignment1-harness
 scripts/

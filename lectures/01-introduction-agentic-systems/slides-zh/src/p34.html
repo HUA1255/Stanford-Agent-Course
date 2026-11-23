@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.row { position:absolute; left:0; display:flex; align-items:center; }
+.lab { width:200px; padding-left:56px; font-size:22px; }
+.lab b { font-weight:600; }
+.box { width:596px; border:1px solid #555; border-radius:10px; padding:10px 18px; font-size:22px; line-height:1.45; }
+.obs { background:#fbe3cd; } .act { background:#ddd6ec; } .rsn { background:#92c47c; border-radius:22px; padding:18px 20px; }
+.robot { position:absolute; left:815px; top:262px; width:225px; }
+.house { position:absolute; left:1158px; top:272px; width:120px; }
+.arr { position:absolute; left:1042px; width:112px; border-top:1.5px solid #333; }
+.arr::after { content:""; position:absolute; top:-6px; border:5px solid transparent; }
+.a1 { top:300px; } .a1::after { right:-2px; border-left:9px solid #333; }
+.a2 { top:342px; } .a2::after { left:-2px; border-right:9px solid #333; }
+.al { position:absolute; left:1048px; font-size:20px; text-align:center; width:100px; line-height:1.2; }
+.why { position:absolute; left:880px; top:462px; font-size:26px; line-height:1.55; }
+.why b { font-size:28px; }
+.hard { position:absolute; left:0; width:1280px; top:648px; text-align:center; color:var(--accent); font-size:26px; font-weight:700; }
+</style></head><body>
+<h1>推理为什么对智能体有帮助？<span class="en">Why is reasoning helpful for agents?</span></h1>
+<div class="row" style="top:152px"><div class="lab">观察 <span class="en">Obs</span> t</div><div class="box obs">你正在做一道菜，发现盐用完了……</div></div>
+<div class="row" style="top:230px"><div class="lab"><b>推理</b><br><span class="en">Reasoning</span></div><div class="box rsn">「这道菜应该是咸口的。既然盐用完了，我应该找酱油来代替。酱油在我右手边的柜子里……」</div></div>
+<div class="row" style="top:398px"><div class="lab">行动 <span class="en">Act</span> t</div><div class="box act">向右转</div></div>
+<div class="row" style="top:478px"><div class="lab">观察 <span class="en">Obs</span> t+1</div><div class="box obs">你看到一个柜子和一张桌子……</div></div>
+<div class="row" style="top:558px"><div class="lab">行动 <span class="en">Act</span> t+1</div><div class="box act">打开柜子</div></div>
+<img class="robot" src="img/p34_robot.png"><img class="house" src="img/p34_house.png">
+<div class="arr a1"></div><div class="arr a2"></div>
+<div class="al" style="top:250px">行动 <span class="en">Act</span></div>
+<div class="al" style="top:352px">观察 <span class="en">Obs</span></div>
+<div class="why"><b>推理是为了行动</b> <span class="en" style="font-size:18px">Reason to act</span><br>1. 泛化 <span class="en" style="font-size:20px">Generalization</span><br>2. 对齐 <span class="en" style="font-size:20px">Alignment</span></div>
+<div class="hard">从「观察」到「行动」的映射可能很难</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p34</div><div class="pageno">34</div>
+</body></html>
