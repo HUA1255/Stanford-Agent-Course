@@ -6,11 +6,13 @@
 用法：
   python3 -I fix_transcript.py 勘误表.tsv transcript.md --dry-run   # 只报告每条命中次数和未命中（MISS）
   python3 -I fix_transcript.py 勘误表.tsv transcript.md transcript.srt
+  python3 -I fix_transcript.py 勘误表.tsv transcript.md transcript.srt --source=本地语音识别
 
 行为：
   - 第一次改某文件前，自动备份为 <名>.原始.<扩展名>（已存在则不覆盖）。
   - .srt 只改字幕文字行，不动序号和时间轴。
-  - .md 在第一个一级标题下插入一段订正说明（已有则不重复插）。
+  - .md 在第一个一级标题下插入一段订正说明（已有则不重复插）；
+    --source= 写明文字来源（默认「自动字幕」；本地转录的稿子用「本地语音识别」）。
   - 字幕每条很短，长短语常被拆在相邻两条里而 MISS：用 grep -n -B1 -A1 找到后手工改。
 """
 import sys, os, re, shutil
@@ -47,20 +49,21 @@ def apply(text, rules, srt=False):
     return body, hits
 
 
-def add_note(text):
+def add_note(text, source):
     if "订正说明" in text:
         return text
     m = re.search(r"^# .*\n", text, re.M)
     if not m:
         return text
-    note = (f"\n> 订正说明：本稿由自动字幕转写，已对照课程幻灯片订正人名、术语和明显听写错误；"
+    note = (f"\n> 订正说明：本稿由{source}转写，已对照课程幻灯片订正人名、术语和明显听写错误；"
             f"无法辨认处标为 {UNCLEAR}。原始版本见同文件夹的 transcript.原始.md。\n")
     return text[:m.end()] + note + text[m.end():]
 
 
 def main():
-    args = [a for a in sys.argv[1:] if a != "--dry-run"]
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
     dry = "--dry-run" in sys.argv
+    source = next((a.split("=", 1)[1] for a in sys.argv[1:] if a.startswith("--source=")), "自动字幕")
     rules = load_rules(args[0])
     for path in args[1:]:
         srt = path.endswith(".srt")
@@ -79,7 +82,7 @@ def main():
             shutil.copy2(path, backup)
             print("  已备份:", backup)
         if not srt:
-            new = add_note(new)
+            new = add_note(new, source)
         open(path, "w", encoding="utf-8").write(new)
         print("  已写入")
 

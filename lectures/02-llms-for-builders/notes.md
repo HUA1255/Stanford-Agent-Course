@@ -200,7 +200,8 @@ $$P(x_{1:T}) = \prod_{t=1}^{T} P(x_t \mid x_{<t})$$
 > - 图里三个小圆点是什么？——偏置，形状匹配后加到各个位置上，对所有输入都相同。
 > - Q、K、V 的权重怎么来的？——先随机初始化再训练，所以第一次运行时输出完全不知所云。
 > - 为什么一定要因果掩码？——训练时虽然整句都在，双向注意力也做得到；但生成时看不到后面的词，否则预测 the 后面的词时就已经把 class 当作条件了。掩码是为了让**训练和生成保持一致**。
-> - 有了掩码按顺序排列，为什么还要位置嵌入？——这些运算本身识别不出位置，没有位置嵌入，token 顺序就会混淆。（这段讨论后半部分转录不清，略。）
+> - 有了掩码按顺序排列，为什么还要位置嵌入？——注意力的乘法本身识别不出位置：没有位置嵌入，模型只知道 the 和 was 互相关注，却不知道 was 在 class 前面，token 顺序就会混淆。
+> - 追问：不加位置嵌入，模型能不能靠因果掩码自己「数」出位置——第一个 token 只看到 1 个，第二个看到 2 个，依此递推？——大意是也能起一点作用，但效果很差。（这段问答转录较乱，只记大意。）
 
 ### 4. 注意力 vs. 循环（p61–62）
 
@@ -692,7 +693,7 @@ A：可以，讲者想不到它会让 KV 缓存失效。
 A：训练本身不用；强化学习要生成轨迹，会用一个特定温度。它没有梯度信号，不是学出来的参数。
 
 **Q：有了因果掩码，为什么还要位置嵌入？**
-A：注意力的运算本身识别不出位置，没有位置嵌入 token 顺序就会混淆。
+A：注意力的运算本身识别不出位置，没有位置嵌入，模型不知道 was 在 class 前面，token 顺序就会混淆。有学生追问能否靠因果掩码「数」出位置，回答大意是能起一点作用，但效果很差。
 
 **Q：持续几天、几周的长程任务怎么训练？**
 A：长上下文扩展（预训练用更长文档，让位置嵌入学会更长的位置），加上强化学习环境——很多公司专门做这个，把代码仓库改造成耗时长、难度高的任务。
@@ -714,28 +715,24 @@ A：凭感觉的区分，主要是数据分布；对数据内容的了解程度�
 
 ## 转录稿勘误（对照幻灯片）
 
+本讲转录稿用本地语音识别（beebox），以下是有代表性的错误；完整勘误规则共 97 条，其中数字格式 26 条。
+
 | 转录稿 | 应为 |
 |---|---|
-| cs329ZIA证工程；A证 / A帧 / A阵 | CS329Z 智能体工程；agent |
-| 大圆模型 / 大元模型；技术站 | 大模型；技术栈 |
-| 低质适配 | 低秩适配（LoRA） |
-| 概率连成 | 概率连乘 |
-| BGAN / BGON；接头还是as | begin；接 to 还是 as |
-| 数搜索 | 束搜索 |
-| KB缓存；KV1 | KV 缓存 |
-| 英国注意力野马；位置前入下降 | 因果注意力掩码；位置嵌入向量 |
-| lama、mama；DOTNET | Llama、Mamba；DeltaNet |
-| KIMIK3 / km k3 | Kimi K3 |
-| reza parts traveler戳；common crow；DCLMM | Resiliparse、Trafilatura；Common Crawl；DCLM |
-| instruct gt；CHHPT / XGPT / 叉GBT | InstructGPT；ChatGPT |
-| QW2.5；WE减bench verified | Qwen2.5；SWE-bench Verified |
-| 长城任务；GDP well | 长程任务；GDPval |
-| whom evo；xx s | HumanEval；XSum |
-| GPTASTRA发布agent终极靠；gp toss | GPT-6 Astra 发布时用的 Agents' Last Exam；GPT-OSS |
-| ink模型；答错还超出预算就得一分 | Inkling 模型；得负一分 |
-| 字一致性；推理式扩展 | 自一致性；推理时扩展 |
-| SJM库；DSP / DSY；SARA | SGLang；DSPy；Sarah |
-| 点击；two former；batch调用 | 点积；Toolformer；bash 调用 |
-| 窝囊 / 欧洛尼；gt5mini | OOLONG；GPT-5 mini |
-| 框架任务税；拍；BH工具；cloud fable | harness tax；Pi；bash 工具；Claude Fable 5 |
-| YAO格式 | YAML 格式 |
+| CS 三百二十九 ZI Agent 工程；CS 二百二十四 N | CS329Z AI Agent 工程；CS224N |
+| 百分之三十；十二点八万；GPT 五 mini（数字一律写成汉字） | 30%；12.8 万；GPT-5 mini |
+| 技术站；树搜索；KB 缓存 | 技术栈；束搜索；KV 缓存 |
+| began；街头还是 as；nab 的概率峰值 | begin；接 to 还是 as；nap |
+| Mama | Mamba |
+| 将 Q 与 V……再乘 k（讲者口误） | 将 K 与 V 相乘……再乘 Q |
+| Commoncrawl；Marian | Common Crawl；Marin |
+| WE-Jam Bench Verified；GDP well | SWE-bench Verified；GDPval |
+| human eval；xsm；少量本示例 | HumanEval；XSum；少样本示例 |
+| 屋顶线新的模型；推理式扩展 | 屋顶线性能模型；推理时扩展 |
+| GPT Ultra 发布 Agent 终极考 | GPT-6 Astra 发布时用的 Agents' Last Exam |
+| Inky 模型；字一致性 | Inkling 模型；自一致性 |
+| SGM 库 / SGLand；计算点击 | SGLang；点积 |
+| TwoFormer | Toolformer |
+| Wallang / Oloony | OOLONG |
+| 滴滴 / 第一 | Diyi |
+| 框架任务 suite | 框架税（Harness Tax） |
