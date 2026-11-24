@@ -8,6 +8,8 @@
 > - Zaharia et al., [The Shift from Models to Compound AI Systems](https://bair.berkeley.edu/blog/2024/02/18/compound-ai-systems/), BAIR Blog 2024
 > - Lilian Weng, [LLM Powered Autonomous Agents](https://lilianweng.github.io/posts/2023-06-23-agent/), Lil'Log 2023
 > - Kapoor et al., [AI Agents That Matter](https://arxiv.org/abs/2407.01502), TMLR 2025
+>
+> 同系列：上一讲：无（第一讲） · [下一讲：Lecture 2 面向智能体开发者的大模型](../02-llms-for-builders/notes.md)
 
 ## 总结
 
