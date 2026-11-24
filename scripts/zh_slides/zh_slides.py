@@ -262,10 +262,16 @@ def _pages(spec):
     return out
 
 
+def _nums(paths):
+    """pNN.jpg / pNNN.html → 页码列表（页码可以是两位或三位）。"""
+    stems = (os.path.splitext(os.path.basename(p))[0][1:] for p in paths)
+    return sorted(int(s) for s in stems if s.isdigit())
+
+
 def check(slides_zh, out, spec=None):
     """左原版、右中文的逐页对照图，每张 4 页，存为 <输出目录>/对照_N.png。"""
     doc = pymupdf.open(_find_pdf(slides_zh))
-    have = sorted(int(os.path.basename(p)[1:3]) for p in glob.glob(os.path.join(slides_zh, "p[0-9][0-9].jpg")))
+    have = _nums(glob.glob(os.path.join(slides_zh, "p*.jpg")))
     pages = [n for n in (_pages(spec) if spec else have) if n in have]
     os.makedirs(out, exist_ok=True)
     W, H, per = 640, 360, 4
@@ -384,7 +390,7 @@ def layout(slides_zh, nums=None):
     from concurrent.futures import ThreadPoolExecutor
     if not os.path.exists(CHROME):
         sys.exit("版面检查需要 Google Chrome：" + CHROME)
-    have = sorted(int(os.path.basename(p)[1:3]) for p in glob.glob(os.path.join(slides_zh, "src", "p[0-9][0-9].html")))
+    have = _nums(glob.glob(os.path.join(slides_zh, "src", "p*.html")))
     nums = [n for n in (nums or have) if n in have]
     with ThreadPoolExecutor(4) as ex:
         results = dict(zip(nums, ex.map(lambda n: _layout_one(slides_zh, n), nums)))
