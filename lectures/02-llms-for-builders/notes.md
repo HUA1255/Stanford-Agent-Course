@@ -8,7 +8,7 @@
 > - Katharopoulos et al., [Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention](https://arxiv.org/abs/2006.16236), ICML 2020
 > - Anthropic, [Effective context engineering for AI agents](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)
 >
-> 同系列：[上一讲：Lecture 1 什么是智能体系统？](../01-introduction-agentic-systems/notes.md) · 下一讲：Lecture 3 检索增强生成（RAG）（尚未整理）
+> 同系列：[上一讲：Lecture 1 什么是智能体系统？](../01-introduction-agentic-systems/notes.md) · [下一讲：Lecture 3 RAG 与智能体](../03-retrieval-augmented-generation/notes.md)
 
 ## 总结
 
