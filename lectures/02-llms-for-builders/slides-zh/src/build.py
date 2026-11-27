@@ -558,4 +558,292 @@ page(175, "总结", "Summary",
                          "语言模型推理（预填充 / 解码、推理时扩展）",
                          "面向智能体的 LLM（结构化输入输出、上下文工程）"], 28))
 
+# ==================== 全量译制补页（原 PPT 每一页都有中文版） ====================
+# 分节页、动画逐帧页、标题页等。动画帧沿用 p48 / p60 的做法：整页原图 + 盖住英文大标题 + 右侧中文说明；
+# 图里的红字标注按 PDF 文字位置盖上中文。
+
+
+def _spans(n):
+    """原 PDF 第 n 页的文字片段：(文字, 字号, 1280 宽坐标框)。"""
+    out = []
+    for b in d.doc[n - 1].get_text("dict")["blocks"]:
+        for ln in b.get("lines", []):
+            for sp in ln["spans"]:
+                if sp["text"].strip():
+                    out.append((sp["text"].strip(), sp["size"], [v / d.S for v in sp["bbox"]]))
+    return out
+
+
+def _union(rs, pad=5):
+    return (int(min(r[0] for r in rs)) - pad, int(min(r[1] for r in rs)) - pad,
+            int(max(r[2] for r in rs)) + pad, int(max(r[3] for r in rs)) + pad)
+
+
+def tcover(n):
+    """盖住原页的英文大标题（字号 ≥ 80 的文字）；逐行盖，不殃及标题旁边的连线。"""
+    return [_union([r], 3) + ("", "") for t, s, r in _spans(n) if s >= 80]
+
+
+LABST = "color:var(--accent);line-height:1.2;text-align:center;display:flex;align-items:center;justify-content:center;"
+
+
+def lab(n, keys, zh, size=17, color=None, pad=5, extra=""):
+    """把原图里的标注（中号字，以 keys 中任一开头的文字行）盖成中文。"""
+    rs = [r for t, s, r in _spans(n) if 40 <= s < 80 and any(t.startswith(k) for k in keys)]
+    assert rs, (n, keys)
+    st = LABST + f"font-size:{size}px;" + (f"color:{color};" if color else "") + extra
+    return _union(rs, pad) + (zh, st)
+
+
+def clr(n):
+    """红框标注「Clear Unimportant Memory」：连原红框一起盖掉，重画一个闭合红框。"""
+    return lab(n, ["Clear", "Unimportant", "Memory"], "清除不重要的<br>中间结果", 17, "#111", pad=15,
+               extra="border:3px solid var(--accent);box-sizing:border-box;")
+
+
+FOOT = (40, 668, 420, 702, "", "")  # 盖住原页左下角的课程页脚
+
+
+def step(n, zh, en_title, note, labels=(), size=17, cover_title=True, box=None, foot=True):
+    """动画逐帧页：整页原图（盖住英文标题、标注换中文）+ 右侧说明。"""
+    covers = (tcover(n) if cover_title else []) + list(labels) + ([FOOT] if foot else [])
+    page(n, zh, en_title, whole(n, 40, 120, 950, covers, box=box or FRAME) + at(1010, 125, 245, note, f"font-size:{size}px"))
+
+
+def bigtitle(zh, en_title, y=250):
+    return at(60, y, 1160, zh + "<br>" + en(en_title, 26), "font-size:54px;font-weight:700;text-align:center;line-height:1.35")
+
+
+TABS = [("什么是语言模型？", "Language Models?"), ("语言模型架构", "Architecture"), ("训练", "Training"),
+        ("推理", "Inference"), ("面向智能体的 LLM", "LLMs for Agents")]
+
+
+def divider(n, zh, en_title, active):
+    """大节分隔页：大标题 + 底部五段进度条（当前节红色）。"""
+    bar = ""
+    for i, (a, b) in enumerate(TABS):
+        x = 60 + i * 236
+        c = "var(--accent)" if i == active else "#111"
+        bar += f'<div class="abs" style="left:{x}px;top:560px;width:220px;border-top:5px solid {c}"></div>'
+        bar += at(x, 574, 220, a + "<br>" + en(b, 14), "font-size:18px;text-align:center;line-height:1.35")
+    page(n, "", "", bigtitle(zh, en_title, 230) + bar)
+
+
+def section(n, zh, en_title, extra=""):
+    """小节标题页（原页只有一行标题）。"""
+    page(n, "", "", bigtitle(zh, en_title, 270) + extra)
+
+
+FRAME = (0, 0, 1280, 669)  # 比 whole() 默认多留 4px，token 方框底边不被裁掉（页脚从 671 开始）
+CREDIT = src_line("图片来源：DeltaNet Explained (Part III) | Songlin Yang")
+
+# ---------------- 开场 ----------------
+page(1, "CS 329Z：AI 智能体工程", "CS 329Z: Engineering AI Agents",
+     fig(1, (1041, 32, 1236, 227), 1060, 40, 170)
+     + at(60, 250, 1160, "面向开发者的大语言模型", "font-size:60px;font-weight:700;color:var(--accent);text-align:center")
+     + at(60, 340, 1160, en("LLMs for Builders", 28), "text-align:center")
+     + at(60, 470, 1160, "Diyi Yang、Michael Ryan、John Yang", "font-size:32px;text-align:center"))
+
+page(5, "本讲概览", "Lecture Overview",
+     bul(60, 160, 1160, ["什么是语言模型？ " + en("What is a Language Model?", 18), "语言模型架构 " + en("Language Model Architecture", 18),
+                         "训练 " + en("Training", 18), "推理 " + en("Inference", 18), "面向智能体的 LLM " + en("LLMs for Agents", 18)], 30))
+
+# ---------------- 一、什么是语言模型 ----------------
+divider(6, "什么是语言模型？", "What is a Language Model?", 0)
+
+page(7, "语言模型的定义", "（原页无标题）",
+     whole(7, 50, 125, 1180, [(38, 500, 348, 583, "一串 token<br>的概率", LABST + "color:#1a73b8;font-size:22px"),
+                              (350, 518, 464, 566, "等于", LABST + "color:#111;font-size:22px"),
+                              (477, 500, 755, 583, "从第一个到最后一个<br>token 的乘积", LABST + "font-size:22px"),
+                              (755, 500, 1254, 583, "每个 token 在给定前面所有<br>token 条件下的概率", LABST + "color:#1a7a1a;font-size:22px")],
+           box=(0, 130, 1280, 600)))
+
+page(9, "这就是语言模型", "（原页无标题）",
+     whole(9, 50, 125, 1180, [(115, 505, 425, 590, "这就是<br>语言模型", LABST + "font-size:26px")], box=(0, 130, 1280, 600))
+     + at(60, 590, 1160, "被圈出的 P(x<sub>1:T</sub>)，即整串 token 的概率，就是语言模型要建模的东西", cls="cap", style="text-align:center;font-size:18px"))
+
+section(10, "生成式 vs. 判别式模型", "Generative vs. Discriminative Models")
+
+page(12, "小测验", "Knowledge Check",
+     at(60, 130, 1160, "按下式对 token 序列的概率建模的语言模型，是<b>生成式</b>还是<b>判别式</b>的？", "font-size:28px")
+     + fig(12, (100, 205, 1150, 520), 170, 200, 940)
+     + at(60, 530, 1160, "这不是脑筋急转弯，只是这里的记号容易让人绕进去。", "font-size:26px;text-align:center"))
+
+section(14, "语言模型采样", "Language Model Sampling")
+
+
+def _tree(n):
+    page(n, "下一个 token 的候选", "（原页无标题）",
+         whole(n, 40, 120, 900, [FOOT], box=(0, 0, 1280, 705))
+         + at(1010, 140, 245, "<p>给定前文 <b>The class was about</b>，模型对下一个 token 给出一组候选：</p>"
+              "<p>to、as、the、a、two、how、getting、three、time、“ ……</p>", "font-size:18px"))
+
+
+_tree(15)
+
+page(16, "每个候选的条件概率", "（原页无标题）",
+     whole(16, 40, 120, 950, [FOOT], box=FRAME)
+     + at(1010, 130, 245, "<p>P(to | The, class, was, about) = 0.3171</p><p>as 0.0491 · the 0.036 · a 0.033 · two 0.0147 · how 0.0124 · "
+          "getting 0.0101 · three 0.01 · time 0.0091 · “ 0.0081</p><p>每个候选都是「给定前面四个 token」时的条件概率。</p>", "font-size:17px"))
+
+
+def _bars(n, note):
+    page(n, "下一个 token 的概率分布", "（原页无标题）", whole(n, 40, 120, 950, [FOOT], box=FRAME) + at(1010, 140, 245, note, "font-size:18px"))
+
+
+_bars(17, "<p>把各候选的概率画成条形图。</p><p>橙框：概率最高的 <b>to</b>（0.3171）。</p>")
+
+page(19, "采样结果", "（原页无标题）",
+     whole(19, 40, 120, 950, [FOOT], box=FRAME)
+     + at(1010, 140, 245, "<p>一步步采样下去，得到：</p><p><b>The class was about to begin.</b></p><p>（p18：被选中的 begin 并不是概率最高的候选）</p>", "font-size:18px"))
+
+page(23, "延伸阅读", "Further Reading",
+     bul(60, 150, 1160, ["<b>大语言模型的解码策略</b> " + en("Decoding Strategies in Large Language Models", 18)
+                         + "<br><span class='mono' style='font-size:20px'>https://huggingface.co/blog/mlabonne/decoding-strategies</span>",
+                         "<b>分词器</b> " + en("Tokenizers", 18) + "<br><span class='mono' style='font-size:20px'>https://huggingface.co/learn/llm-course/en/chapter2/4</span>",
+                         "<b>生成模型</b> " + en("Generative Models", 18) + "<br><span class='mono' style='font-size:20px'>https://deepgenerativemodels.github.io/notes/introduction/</span>"], 27))
+
+# ---------------- 二、语言模型架构 ----------------
+divider(24, "语言模型架构", "Language Model Architecture", 1)
+section(26, "Transformer", "Transformers", CREDIT)
+
+DEC = ("仅解码器 Transformer", "Decoder-only Transformer")
+step(28, *DEC, "<p>输入是一串 token：<b>The、class、was、about</b>。</p><p>接下来 p28–60 一步步搭出仅解码器 Transformer。</p>")
+step(29, *DEC, "<p>每个 token 先查表得到一个<b>词向量</b>（Embedding，彩色圆点组成的向量，每种颜色对应一个 token）。</p>",
+     [lab(29, ["Embedding"], "词向量", 20)])
+step(30, *DEC, "<p>再加上<b>位置向量</b>（Positional Embedding，黑点向量）：词向量 + 位置向量，模型才知道每个 token 在第几位。</p>",
+     [lab(30, ["Positional", "Embedding"], "位置向量", 20)])
+step(31, *DEC, "<p>把各位置的向量堆叠成一个矩阵（每行对应一个 token），送进后面的层。</p>")
+
+page(32, "", "",
+     at(60, 250, 1160, "<span class='red'>重要！</span>注意力这里要<i style='color:#1a8be0'>仔细听</i>！", "font-size:52px;font-weight:700;text-align:center")
+     + at(60, 340, 1160, en("Important! Pay Close Attention Here!", 22), "text-align:center")
+     + at(60, 410, 1160, "这里跟不上的话，本讲后面的大部分内容都会很难懂！", "font-size:32px;font-weight:600;text-align:center")
+     + at(60, 470, 1160, en("If you get lost here much of the rest of the lecture will be very confusing!", 18), "text-align:center"))
+
+ATT = ("注意力层", "Attention Layer")
+step(33, *ATT, "<p>注意力层的输入：上一步堆叠好的矩阵（每行对应一个 token）。</p>")
+step(34, *ATT, "<p>先做<b>层归一化</b>（Layer Norm）。</p>")
+step(35, *ATT, "<p>分别乘以三个权重矩阵 W<sub>Q</sub>、W<sub>K</sub>、W<sub>V</sub>，得到<b>查询 Q、键 K、值 V</b> 三组激活值（K 画成转置 K<sup>T</sup>）。</p>",
+     [lab(35, ["Matrix", "Multiply", "obtain", "activations"], "矩阵乘法，<br>得到 Q、K、V<br>激活值", 18)])
+step(36, *ATT, "<p>左边是注意力公式 Attention(Q, K, V) = softmax(QK<sup>T</sup>/√d<sub>k</sub>)V，灰色部分还没讲到。</p>"
+     "<p>第一步：<b>Q × K<sup>T</sup></b>，得到每对 token 之间的打分矩阵。</p>")
+step(37, *ATT, "<p>加上<b>因果注意力掩码</b>：每个 token 只能看自己和前面的 token，表示「未来」的右上角被涂黑。</p>",
+     [lab(37, ["Causal", "Attention", "Mask"], "因果<br>注意力<br>掩码", 18)])
+step(38, *ATT, "<p>打分除以 <b>√d<sub>k</sub></b>（d<sub>k</sub> 是键向量的维度）。</p>")
+step(39, *ATT, "<p>做 <b>Softmax</b>：每一行变成一组和为 1 的注意力权重。</p>")
+step(40, *ATT, "<p>注意力权重 <b>× V</b>：按权重把各 token 的值向量加权求和。公式至此完整。</p>")
+step(41, *ATT, "<p>再乘输出矩阵 <b>W<sub>O</sub></b>，投影回模型维度。</p>",
+     [lab(41, ["Matrix", "Multiply", "project", "to model", "dimensions"], "矩阵乘法，<br>投影回<br>模型维度", 18)])
+step(42, *ATT, "<p><b>残差连接</b>：把注意力层的结果加回到它的输入上。</p>",
+     [lab(42, ["Residual", "Connection"], "残差连接", 20)])
+step(43, "注意力层 → 多头注意力层", "Attention Layer → Multi-Head Attention Layer",
+     "<p>以上就是一个（单头）注意力层。</p><p>接下来把它扩展成<b>多头注意力层</b>，分三步。</p>", cover_title=False)
+
+MHA = ("多头注意力层", "Multi-Head Attention Layer")
+step(44, *MHA, "<p>第 1 步：<b>多组权重矩阵</b>（下一页展开成多份）。</p>", [lab(44, ["1. Multiple", "Weight", "Matrices"], "1. 多组<br>权重矩阵", 20)])
+step(45, *MHA, "<p>每个头各有一组 W<sub>Q</sub>、W<sub>K</sub>、W<sub>V</sub>（图中层叠的方块），各自独立算一遍注意力。</p>",
+     [lab(45, ["1. Multiple", "Weight", "Matrices"], "1. 多组<br>权重矩阵", 20)])
+step(46, *MHA, "<p>第 2 步：把各个头的注意力输出<b>拼接</b>起来（右上角变宽的矩阵）。</p>",
+     [lab(46, ["1. Multiple", "Weight", "Matrices"], "1. 多组<br>权重矩阵", 20),
+      lab(46, ["2. Concatenate", "Attention", "Outputs"], "2. 拼接各头的<br>注意力输出", 18)])
+step(47, *MHA, "<p>第 3 步：用一个<b>更大的投影矩阵</b> W<sub>O</sub> 把拼接结果投影回模型维度，再经残差连接加回输入。</p>",
+     [lab(47, ["1. Multiple", "Weight", "Matrices"], "1. 多组<br>权重矩阵", 20),
+      lab(47, ["2. Concatenate", "Attention", "Outputs"], "2. 拼接各头的<br>注意力输出", 18),
+      lab(47, ["3. Bigger", "Projection"], "3. 更大的<br>投影矩阵", 18)], cover_title=False)
+
+step(49, *DEC, "<p>回到全局视角：粉色大块就是刚搭好的整个多头注意力层，下一页把它收成一个方块。</p>", cover_title=False)
+step(50, *DEC, "<p>粉色方块：<b>多头因果自注意力层</b>（Multi-head, Causal Self-Attention Layer）。输入先经 Layer Norm 再送进它。</p>")
+step(51, *DEC, "<p>注意力层的输出再做一次 <b>Layer Norm</b>。</p>")
+step(52, *DEC, "<p><b>残差连接</b>：把注意力层的输入加到它的输出上（左侧带 + 的箭头），再进入 Layer Norm。</p>")
+step(53, *DEC, "<p>接着是<b>前馈层</b>（Feed Forward），输出蓝色向量。</p>")
+step(54, *DEC, "<p>第二条<b>残差连接</b>：把前馈层的输入加到它的输出上（右侧带 + 的箭头）。</p>")
+step(55, *DEC, "<p>红色大块 = 上面这一整套：Layer Norm → 多头因果自注意力 → 残差 → Layer Norm → 前馈层 → 残差。</p>")
+step(56, *DEC, "<p>这一整套叫一个 <b>Transformer 块</b>（Transformer Block），重复堆叠 <b>N</b> 次（x N）。</p>")
+step(57, *DEC, "<p>N 个块之后再做一次 Layer Norm，接 <b>LM Head</b>（语言模型输出头）。</p>")
+step(58, *DEC, "<p>LM Head 为每个位置输出一个打分向量（深红色）。</p>")
+step(59, *DEC, "<p>对它做 <b>Softmax</b>，得到每个位置上下一个 token 的概率分布。</p>")
+
+section(63, "线性注意力", "Linear Attention", CREDIT)
+step(64, "注意力层 → 线性注意力", "Attention Layer → Linear Attention",
+     "<p>从刚才的注意力层出发，看它怎样变成<b>线性注意力</b>。</p><p>为了看清楚，先只看第一个 token：The。</p>")
+LIN = ("线性注意力", "Linear Attention")
+step(65, *LIN, "<p>这是标准 Softmax 注意力的完整计算过程：Q × K<sup>T</sup> → ÷√d<sub>k</sub> → Softmax → × V → W<sub>O</sub> → 残差。</p>")
+step(66, *LIN, "<p><b>去掉 Softmax</b>：Q × K<sup>T</sup> 之后不再做 ÷√d<sub>k</sub> 和 Softmax，只剩矩阵乘法。</p>",
+     [lab(66, ["“Drop"], "「去掉 Softmax」", 20)])
+step(68, *LIN, "<p>重新从头看：输入经 Layer Norm，由 W<sub>Q</sub>、W<sub>K</sub>、W<sub>V</sub> 得到 Q、K、V。</p>")
+step(69, *LIN, "<p>换个结合顺序：<b>先算 K<sup>T</sup> × V</b>，得到状态 <b>S<sub>1</sub></b>。</p><p>红框：此时只处理了第一个 token。</p>", box=(0, 0, 1280, 692), foot=False)
+step(70, *LIN, "<p>再用 <b>Q 乘状态 S<sub>1</sub></b>，得到这个位置的输出。</p>")
+step(71, *LIN, "<p>输出经 W<sub>O</sub> 投影回模型维度，再经残差连接加回输入。</p>")
+
+UPD = ("线性注意力：更新规则", "Linear Attention Update Rule")
+CLR = "清除不重要的<br>中间结果"
+step(72, *UPD, "<p>下面看新 token 到来时，状态怎样<b>更新</b>。</p>")
+step(73, *UPD, "<p>清除不重要的中间结果：只需留下状态 S<sub>1</sub>。</p>", [clr(73)])
+step(75, *UPD, "<p>下一个 token <b>class</b> 进来：同样先经 Layer Norm。上一步只留下了状态 S<sub>1</sub>。</p>")
+step(76, *UPD, "<p>算出 class 的 Q、K、V。</p>")
+step(77, *UPD, "<p>算出 class 的 K<sup>T</sup> × V。</p>")
+step(78, *UPD, "<p>把它<b>加到旧状态 S<sub>1</sub> 上</b>，得到新状态 S<sub>2</sub>；再用 Q 乘 S<sub>2</sub>。</p>")
+step(79, *UPD, "<p>得到 class 位置的输出，经 W<sub>O</sub> 投影、残差相加。</p>")
+step(80, *UPD, "<p>再次清除中间结果，只留下状态 S<sub>2</sub>。</p>", [clr(80)])
+step(81, *UPD, "<p>第三个 token <b>was</b>：S<sub>2</sub> 加上 was 的 K<sup>T</sup>V 得到 S<sub>3</sub>，依此类推。</p>"
+     "<p>每来一个 token，只和这个压缩后的状态交互（p82）。</p>")
+section(86, "汇总", "Bringing it together", CREDIT)
+
+# ---------------- 三、训练 ----------------
+divider(92, "LLM 训练", "LLM Training", 2)
+section(93, "定义损失", "Defining the Loss")
+
+page(94, "训练数据（示例）", "Training Data (Example)",
+     whole(94, 40, 120, 950, [c for c in tcover(94) if c[1] < 150] + [FOOT], box=FRAME)
+     + at(1010, 140, 245, "<p>一段训练文本：</p><p>「这门课讲的是智能体如何工作，以及如何构建能<b>使用工具、检索信息、跨多个步骤完成任务</b>的 AI 系统……」</p>", "font-size:18px"))
+
+_tree(95)
+_bars(96, "<p>训练时我们知道真实文本是：</p><p><b>The class was about how agents work…</b></p><p>左边是模型在 “about” 之后给出的下一个 token 分布。</p>")
+_bars(97, "<p>红框：真实的下一个 token 是 <b class='red'>how</b>，模型只给了它 <b>0.0124</b> 的概率。</p>")
+page(98, "只看真实 token 的概率", "（原页无标题）",
+     whole(98, 40, 120, 950, [FOOT], box=FRAME)
+     + at(1010, 140, 245, "<p>只保留真实 token：P(<b class='red'>how</b>) = 0.0124。</p><p>训练要做的，就是把真实下一个 token 的概率调高（下一页起：交叉熵损失）。</p>", "font-size:18px"))
+
+section(101, "预训练", "Pretraining")
+page(105, "数据：DCLM 数据示例", "Data — Examples of Data from DCLM",
+     whole(105, 40, 120, 950, tcover(105) + [_union([r for t, s, r in _spans(105) if t.startswith("Examples of Data")]) + ("", ""), FOOT], box=FRAME)
+     + at(1010, 140, 245, "<p>DCLM 数据集里的几份网页文本，叠放展示：</p><p>Fortran 内置函数 EOSHIFT 的文档、AnimeSuki 动漫论坛的帖子、美国烹饪学院（Culinary Institute of America）烘焙课的报道……</p>"
+          "<p>预训练数据就是这样五花八门的原始网页文字。</p>", "font-size:17px"))
+section(108, "中期训练", "Midtraining")
+section(112, "后训练", "Posttraining")
+
+# ---------------- 四、推理 ----------------
+divider(119, "LLM 推理", "LLM Inference", 3)
+section(120, "预填充与解码", "Prefill and Decode")
+step(124, "预填充", "Prefill", "<p><b>预填充</b>：把提示里的全部 token（The class was about）一次性并行送进注意力层计算。</p>")
+DECD = ("解码", "Decode")
+step(125, *DECD, "<p><b>解码</b>：一个一个地生成 token。先算第一个 token The。</p>")
+step(126, *DECD, "<p>清除不重要的中间结果：<b>K 和 V 保留下来</b>（K<sup>T</sup>、V 里的点还在）。</p>",
+     [clr(126)])
+step(127, *DECD, "<p>下一个 token class：只为它算新的 q、k、v，k、v 接到保留的 K、V 后面，再和全部 K、V 做注意力。</p>")
+step(128, *DECD, "<p>再次清除中间结果，K、V 继续保留（现在有 2 个 token）。</p>",
+     [clr(128)])
+step(129, *DECD, "<p>第三个 token was：同样只算新 token，K、V 再加一列。</p>")
+step(130, *DECD, "<p>清除中间结果，K、V 保留 3 个 token。</p>", [clr(130)])
+step(131, *DECD, "<p>第四个 token about。</p>")
+step(132, *DECD, "<p>清除中间结果，K、V 保留 4 个 token。</p>", [clr(132)])
+step(133, "KV 缓存", "（原页无标题）",
+     "<p>这些保留下来的 K 和 V 就是 <b>KV 缓存</b>：每个已处理 token 的键和值。生成新 token 时直接复用，不用重算。</p>",
+     [lab(133, ["KV Cache"], "KV 缓存", 22)], cover_title=False)
+section(138, "推理时扩展（测试时扩展）", "Inference Time Scaling (Test Time Scaling)")
+
+# ---------------- 五、面向智能体的 LLM ----------------
+divider(149, "面向智能体的 LLM", "LLMs for Agents", 4)
+page(150, "智能体：关键组件", "Agents: Key Components",
+     zh_slides.components("检索、计算器、代码、搜索、文件操作……", hl="core"))
+section(151, "结构化输入输出", "Structured I/O")
+section(160, "上下文工程", "Context Engineering")
+step(168, "按顺序追加：避免让 KV 缓存失效", "Add sequentially",
+     "<p>新内容<b>按顺序追加</b>到上下文末尾，前面 token 的 K、V 就能继续复用。</p><p>如果改动了前面的内容，从改动处往后的 KV 缓存都得重算。</p>",
+     [lab(168, ["Avoid invalidating"], "", 18)])
+divider(174, "总结", "Summary", None)
+section(176, "周三见，下一讲：RAG！", "See you on Wednesday for RAG!")
+
+
 d.run()

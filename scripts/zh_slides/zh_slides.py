@@ -93,6 +93,28 @@ def agenda(items, done=0, objective=None, objective_en=None, top=160, gap=22, si
     return h
 
 
+def components(tools, hl=None, done=()):
+    """智能体关键组件总图（Agents: Key Components）正文。tools：工具框里的斜体说明；
+    hl：本节要讲的组件（红框），done：已讲过的组件（灰框）；取值 plan / mem / core / tools。"""
+    frames = {"plan": (50, 130, 360, 80), "mem": (440, 130, 390, 80), "core": (50, 270, 780, 85), "tools": (50, 415, 780, 100)}
+    frame = lambda k, c: (lambda x, y, w, h: f'<div class="abs" style="left:{x - 7}px;top:{y - 7}px;width:{w + 14}px;height:{h + 14}px;border:4px solid {c};border-radius:16px"></div>')(*frames[k])
+    box = lambda x, y, w, h, bg, html: f'<div class="abs" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;background:{bg};border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:24px">{html}</div>'
+    vline = lambda x, y1, y2: f'<div class="abs" style="left:{x}px;top:{y1}px;height:{y2 - y1}px;border-left:2px solid #222"></div><div class="abs" style="left:{x - 6}px;top:{y2 - 4}px;font-size:12px">▼</div>'
+    h = box(50, 130, 360, 80, "#8fd3f4", "<b>规划与推理</b>" + en("Planning &amp; Reasoning", 16))
+    h += box(440, 130, 390, 80, "#bfe3a3", "<b>记忆</b>" + en("Memory", 16))
+    h += box(50, 270, 780, 85, "#fbe0d3", "<b>LLM 核心</b>" + en("LLM Core", 16))
+    h += box(50, 415, 780, 100, "#c9e8f5", f"<b>工具</b> <span class='en' style='font-size:16px'>Tools</span><i style='font-size:21px'>{tools}</i>")
+    h += box(50, 575, 780, 70, "#d9cdea", "<div><b>智能体行动：</b><i>工具调用、交互、回复用户</i></div>")
+    h += box(1000, 130, 240, 515, "#f6dede", "<b>环境</b><b style='font-size:20px'>（外部世界）</b>" + en("Environment", 16) + "<br><i style='font-size:21px;line-height:1.6'>桌面操作系统、<br>网页浏览器、<br>手机应用、<br>游戏、<br>数据库等</i>")
+    h += vline(230, 210, 268) + vline(635, 210, 268) + vline(440, 355, 413) + vline(440, 515, 573)
+    h += '<div class="abs" style="left:845px;top:300px;width:145px;border-top:2px solid #222"></div><div class="abs" style="left:838px;top:290px;font-size:14px">◀</div>'
+    h += at(855, 255, 140, "观察 " + en("observe", 16), "font-size:22px;text-align:center")
+    h += '<div class="abs" style="left:845px;top:610px;width:145px;border-top:2px solid #222"></div><div class="abs" style="left:982px;top:600px;font-size:14px">▶</div>'
+    h += at(855, 565, 140, "行动 " + en("act", 16), "font-size:22px;text-align:center")
+    h += "".join(frame(k, "#777") for k in done) + (frame(hl, "#c00000") if hl else "")
+    return h
+
+
 def src_line(text):
     """左下角来源行。"""
     return f'<div class="src">{text}</div>'
