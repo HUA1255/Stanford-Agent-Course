@@ -65,6 +65,25 @@ def formula(n, box, x, y, w):
     return fig(n, box, x, y, w)
 
 
+# ---------------- 开场：标题页、本讲概览 ----------------
+page(1, "CS 329Z：AI 智能体工程", "CS 329Z: Engineering AI Agents",
+     fig(1, (1041, 32, 1236, 227), 1060, 40, 170)
+     + at(60, 250, 1160, "RAG + 智能体", "font-size:64px;font-weight:700;color:var(--accent);text-align:center")
+     + at(60, 345, 1160, en("RAG + Agents", 28), "text-align:center")
+     + at(60, 470, 1160, "Diyi Yang", "font-size:32px;text-align:center"))
+
+AGENDA = [("为什么需要 RAG", "Why RAG", 5), ("RAG 流程", "The RAG pipeline", 10),
+          ("索引：分块、上下文增强检索", "Indexing: chunking, contextual retrieval", 15),
+          ("检索：BM25、DPR、ColBERT", "Retrieval: BM25, DPR, ColBERT", 20),
+          ("智能体式 RAG：Self-RAG、Search-R1", "Agentic RAG: Self-RAG, Search-R1", 10), ("失效模式", "Failure modes", 15)]
+FULL = [("课程项目", "Project", 5)] + AGENDA
+page(3, "本讲概览", "Lecture Overview", zh_slides.agenda(FULL, 0, top=140, gap=14))
+page(9, "本讲概览", "Lecture Overview", zh_slides.agenda(
+    FULL, 0, "了解 RAG 流程是怎样搭起来的、会在哪里出问题，该索引什么，以及怎样检索",
+    "learn how the RAG pipeline is built and where it breaks, what to index, and how to search it", top=140, gap=14))
+for _n, _done in ((15, 1), (22, 2), (39, 3), (55, 4), (62, 5)):
+    page(_n, "本讲概览", "Lecture Overview", zh_slides.agenda(AGENDA, _done, top=150, gap=26))
+
 # ---------------- 一、课程项目 ----------------
 page(2, "通知", "Announcements",
      bul(60, 160, 1160, ["候补名单与旁听 Waitlist and Audit",

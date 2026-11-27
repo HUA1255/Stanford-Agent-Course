@@ -58,16 +58,9 @@ AGENDA = [("课程安排", "Course logistics", 10), ("智能体简史", "History
 
 
 def agenda(n, done, objective=False):
-    """本讲概览页：前 done 项已讲完（灰色），其余正常；objective 时附学习目标。"""
-    lis = "".join(f'<li style="color:var(--accent);margin-bottom:22px"><span style="color:{"#bbb" if i < done else "var(--ink)"}">{zh}（{m} 分钟）'
-                  f' <span class="en" style="font-size:19px;{"color:#ccc" if i < done else ""}">{e}</span></span></li>'
-                  for i, (zh, e, m) in enumerate(AGENDA))
-    body = f'<ul class="bul" style="left:60px;top:160px;width:1160px">{lis}</ul>'
-    if objective:
-        body += at(60, 560, 1160, "<b class='red'>学习目标：</b>熟悉建立在 LLM 之上的智能体循环、智能体的关键组件，以及智能体训练与评测中的开放问题"
-                   + "<br>" + en("Learning Objective: get familiar with an agent loop on top of LLMs, key components of agents, and open problems about agent training and eval", 17),
-                   "font-size:24px;line-height:1.5")
-    page(n, "本讲概览", "Lecture Overview", body)
+    page(n, "本讲概览", "Lecture Overview", zh_slides.agenda(
+        AGENDA, done, "熟悉建立在 LLM 之上的智能体循环、智能体的关键组件，以及智能体训练与评测中的开放问题" if objective else None,
+        "get familiar with an agent loop on top of LLMs, key components of agents, and open problems about agent training and eval"))
 
 
 agenda(4, 0)

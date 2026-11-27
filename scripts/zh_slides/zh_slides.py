@@ -80,6 +80,19 @@ def bul(x, y, w, items, size=None):
     return f'<ul class="bul" style="left:{x}px;top:{y}px;width:{w}px">' + "".join(lis) + "</ul>"
 
 
+def agenda(items, done=0, objective=None, objective_en=None, top=160, gap=22, size=None):
+    """「本讲概览」正文：items 为 [(中文, English, 分钟), …]；前 done 项已讲完（灰色）；objective 为学习目标。"""
+    st = f"font-size:{size}px;" if size else ""
+    lis = "".join(f'<li style="color:var(--accent);margin-bottom:{gap}px;{st}"><span style="color:{"#bbb" if i < done else "var(--ink)"}">{zh}（{m} 分钟）'
+                  f' <span class="en" style="font-size:19px;{"color:#ccc" if i < done else ""}">{e}</span></span></li>'
+                  for i, (zh, e, m) in enumerate(items))
+    h = f'<ul class="bul" style="left:60px;top:{top}px;width:1160px">{lis}</ul>'
+    if objective:
+        h += at(60, 560, 1160, "<b class='red'>学习目标：</b>" + objective + ("<br>" + en("Learning Objective: " + objective_en, 17) if objective_en else ""),
+                "font-size:24px;line-height:1.5")
+    return h
+
+
 def src_line(text):
     """左下角来源行。"""
     return f'<div class="src">{text}</div>'
