@@ -5,8 +5,9 @@
 - 已存在的 PDF 默认跳过；--force 重新下载。
 - 尚未发布的课件（slides_expected）会尝试下载，404 则跳过。
 - 已存在的 notes.md 不会被覆盖。
-- notes.md 里引用的幻灯片截图 slides/pNN.jpg 若不存在，会从 slides.pdf 重新导出（需要 pymupdf）。
-- notes.md 里引用的中文译制图 slides-zh/pNN.jpg 若不存在，会运行 slides-zh/src/build.py 重建
+- 课次文件夹里各 .md（notes.md、script.md 等）引用的幻灯片截图 slides/pNN.jpg 若不存在，
+  会从 slides.pdf 重新导出（需要 pymupdf）。
+- 同样，各 .md 引用的中文译制图 slides-zh/pNN.jpg 若不存在，会运行 slides-zh/src/build.py 重建
   （共享库在 scripts/zh_slides/；需要 pymupdf 和 Google Chrome）。
 下载使用 curl，沿用环境变量 HTTP(S)_PROXY。
 """
@@ -39,12 +40,17 @@ def download(url, dest):
     return f"ok ({dest.stat().st_size / 1e6:.1f} MB)"
 
 
+def referenced(d, pattern):
+    """课次文件夹里所有 .md 中匹配 pattern 的引用（去重）。"""
+    return {m for f in sorted(d.glob("*.md")) for m in re.findall(pattern, f.read_text(encoding="utf-8"))}
+
+
 def render_referenced(d):
-    """导出 notes.md 中引用但本地缺失的 slides/pNN.jpg（宽 1280、JPEG 质量 80，与 slides.py --render 一致）。"""
-    notes, pdf = d / "notes.md", d / "slides.pdf"
-    if not (notes.exists() and pdf.exists()):
+    """导出各 .md 中引用但本地缺失的 slides/pNN.jpg（宽 1280、JPEG 质量 80，与 slides.py --render 一致）。"""
+    pdf = d / "slides.pdf"
+    if not pdf.exists():
         return
-    want = sorted({int(n) for n in re.findall(r"slides/p(\d+)\.jpg", notes.read_text(encoding="utf-8"))})
+    want = sorted(int(n) for n in referenced(d, r"slides/p(\d+)\.jpg"))
     missing = [n for n in want if not (d / "slides" / f"p{n:02d}.jpg").exists()]
     if not missing:
         return
@@ -63,11 +69,11 @@ def render_referenced(d):
 
 
 def render_zh(d):
-    """重建 notes.md 引用但缺失的中文译制图：build.py 生成 HTML、裁图，并用 Chrome 渲染缺失的页。"""
-    notes, zh = d / "notes.md", d / "slides-zh"
-    if not (notes.exists() and (zh / "src" / "build.py").exists() and (d / "slides.pdf").exists()):
+    """重建各 .md 引用但缺失的中文译制图：build.py 生成 HTML、裁图，并用 Chrome 渲染缺失的页。"""
+    zh = d / "slides-zh"
+    if not ((zh / "src" / "build.py").exists() and (d / "slides.pdf").exists()):
         return
-    want = set(re.findall(r"slides-zh/(p\d+)\.jpg", notes.read_text(encoding="utf-8")))
+    want = referenced(d, r"slides-zh/(p\d+)\.jpg")
     missing = sorted(p for p in want if not (zh / f"{p}.jpg").exists())
     if not missing:
         return
