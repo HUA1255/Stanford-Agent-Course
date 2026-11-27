@@ -18,6 +18,12 @@
 （← → / 空格 / 点击左右半边 / 滑动翻页，Home / End，E 切换 ../slides/ 下的英文原图，F 全屏，#p37 直达某页）。
 渲染完会自动对渲染过的页做版面检查（见下），有错误时 build.py 以退出码 1 结束。
 
+全量译制（覆盖检查）：中文版必须覆盖原 PDF 的每一页，页码与原版一一对应。build.py 每次运行都会列出
+还没写的页；全量渲染（不带页码参数）时只要有缺页就以退出码 1 结束。
+唯一允许不译的是「和前面重复的组件总图」：用 d.skip(18, same_as=3) 声明，覆盖检查放行，
+翻页浏览页在 p18 的位置显示 p3 的中文版（声明记在生成物 src/skips.json 里）。也可以单独查：
+    python3 -I zh_slides.py coverage <条目>/slides-zh
+
 版面检查（在 Chrome 里实测文字位置，找出机器能判定的排版错误）：
     python3 -I zh_slides.py layout <条目>/slides-zh [5,6,29-31]
   错误：两块文字互相重叠；文字超出 1280×720 画面；文字被某个 overflow:hidden 的容器裁掉。
@@ -124,7 +130,7 @@ const $ = id => document.getElementById(id);
 const pad = n => String(n).padStart(2, "0");
 let i = 0, showEn = false, hasEn = true;
 
-PAGES.forEach(n => { const o = document.createElement("option"); o.value = n; o.textContent = "p" + n; $("sel").appendChild(o); });
+PAGES.forEach(([n, m]) => { const o = document.createElement("option"); o.value = n; o.textContent = "p" + n + (n === m ? "" : `（同 p${m}）`); $("sel").appendChild(o); });
 
 function fit() {
   const st = $("stage"), s = Math.min(st.clientWidth / 1280, st.clientHeight / 720) * 0.97;
@@ -132,8 +138,8 @@ function fit() {
 }
 function show(k) {
   i = Math.max(0, Math.min(PAGES.length - 1, k));
-  const n = PAGES[i];
-  $("zh").src = `src/p${pad(n)}.html`;
+  const [n, m] = PAGES[i];
+  $("zh").src = `src/p${pad(m)}.html`;
   $("en").src = `../slides/p${pad(n)}.jpg`;
   $("en").hidden = !(showEn && hasEn);
   $("sel").value = n;
@@ -153,7 +159,8 @@ $("en").onerror = () => { hasEn = false; showEn = false; $("en").hidden = true; 
 $("en").onload = () => { hasEn = true; $("lang").disabled = false; };
 $("prev").onclick = () => show(i - 1);
 $("next").onclick = () => show(i + 1);
-$("sel").onchange = e => show(PAGES.indexOf(+e.target.value));
+const idx = n => PAGES.findIndex(p => p[0] === n);
+$("sel").onchange = e => show(idx(+e.target.value));
 $("lang").onclick = toggleEn;
 $("full").onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
 document.addEventListener("keydown", e => {
@@ -177,7 +184,7 @@ $("stage").addEventListener("click", e => show(i + (e.clientX > innerWidth / 2 ?
 addEventListener("resize", fit);
 fit();
 const h = /^#p(\\d+)$/.exec(location.hash);
-show(h && PAGES.includes(+h[1]) ? PAGES.indexOf(+h[1]) : 0);
+show(h && idx(+h[1]) >= 0 ? idx(+h[1]) : 0);
 </script>
 </body></html>
 """
@@ -192,6 +199,7 @@ class Deck:
         self.doc = pymupdf.open(self.pdf)
         self.S = self.doc[0].rect.width / 1280
         self.pages = {}
+        self.skips = {}   # 页码 → 与之重复、沿用其中文版的前面某页
         os.makedirs(os.path.join(self.src, "img"), exist_ok=True)
 
     def crop(self, n, r, name=None, dpi=200):
@@ -214,6 +222,10 @@ class Deck:
 <div class="zh-mark">中文译制 · 原幻灯片 p{n}</div><div class="pageno">{n}</div>
 </body></html>"""
 
+    def skip(self, n, same_as):
+        """声明第 n 页是和前面第 same_as 页重复的组件总图，不单独译制。"""
+        self.skips[n] = same_as
+
     def write(self):
         shutil.copyfile(os.path.join(LIB, "zh_slide.css"), os.path.join(self.src, "slide.css"))
         for n, html in self.pages.items():
@@ -223,7 +235,12 @@ class Deck:
                  if int(os.path.basename(p)[1:-5]) not in self.pages]
         for p in stale:
             os.remove(p)
-        viewer = VIEWER.replace("__TITLE__", html_escape(self.title)).replace("__PAGES__", str(sorted(self.pages)))
+        # 浏览页按原 PDF 顺序排：[页码, 中文 HTML 的页码]；重复页指向它沿用的那一页
+        seq = sorted([[n, n] for n in self.pages] + [[n, m] for n, m in self.skips.items()])
+        import json
+        with open(os.path.join(self.src, "skips.json"), "w", encoding="utf-8") as f:
+            json.dump({str(n): m for n, m in sorted(self.skips.items())}, f)
+        viewer = VIEWER.replace("__TITLE__", html_escape(self.title)).replace("__PAGES__", str(seq))
         with open(os.path.join(self.root, "index.html"), "w", encoding="utf-8") as f:
             f.write(viewer)
         print(f"生成 HTML {len(self.pages)} 页" + (f"，删除过期 {len(stale)} 页" if stale else "") + "；翻页浏览：slides-zh/index.html")
@@ -242,14 +259,31 @@ class Deck:
             os.remove(png)
         print(f"渲染 {len(nums)} 页 → {self.root}/pNN.jpg")
 
+    def missing(self):
+        """原 PDF 里还没有登记中文页的页码。"""
+        return [n for n in range(1, len(self.doc) + 1) if n not in self.pages and n not in self.skips]
+
     def run(self):
         args = sys.argv[1:]
+        extra = sorted(n for n in self.pages if n > len(self.doc))
+        if extra:
+            sys.exit(f"页码超出原 PDF（共 {len(self.doc)} 页）：{_spec(extra)}")
+        for n, m in self.skips.items():
+            if n in self.pages or m not in self.pages or m >= n:
+                sys.exit(f"skip({n}, same_as={m}) 不成立：第 {n} 页不能同时有中文版，且第 {m} 页必须在它前面、已有中文版")
         self.write()
+        miss = self.missing()
+        if miss:
+            print(f"✗ 覆盖检查：原 PDF 共 {len(self.doc)} 页，还缺 {len(miss)} 页没有中文版：{_spec(miss)}")
+        else:
+            print(f"覆盖检查：原 PDF {len(self.doc)} 页全部有中文版"
+                  + (f"（其中 {len(self.skips)} 页是重复的组件总图，沿用前面的中文版：" + "，".join(f"p{n}=p{m}" for n, m in sorted(self.skips.items())) + "）" if self.skips else ""))
         if "--no-render" not in args:
             only = [a for a in args if a.startswith("p")]
             self.render(only)
             nums = sorted(self.pages) if not only else sorted(int(p.lstrip("p")) for p in only)
-            if not layout(self.root, nums):
+            ok = layout(self.root, nums)
+            if not ok or (miss and not only):
                 sys.exit(1)
 
 
@@ -260,6 +294,32 @@ def _pages(spec):
         a, _, b = part.partition("-")
         out += range(int(a), int(b or a) + 1)
     return out
+
+
+def _spec(nums):
+    """[1,2,3,5] → '1-3,5'。"""
+    out, nums = [], sorted(nums)
+    for n in nums:
+        if out and n == out[-1][1] + 1:
+            out[-1][1] = n
+        else:
+            out.append([n, n])
+    return ",".join(f"{a}" if a == b else f"{a}-{b}" for a, b in out)
+
+
+def coverage(slides_zh):
+    """对照原 PDF 页数，列出 slides-zh 里还没有渲染图（pNN.jpg）或 HTML 的页；全部齐全时返回 True。"""
+    total = len(pymupdf.open(_find_pdf(slides_zh)))
+    jpg = set(_nums(glob.glob(os.path.join(slides_zh, "p*.jpg"))))
+    html = set(_nums(glob.glob(os.path.join(slides_zh, "src", "p*.html"))))
+    import json
+    sk = os.path.join(slides_zh, "src", "skips.json")
+    skips = {int(k): v for k, v in json.load(open(sk, encoding="utf-8")).items()} if os.path.exists(sk) else {}
+    miss = [n for n in range(1, total + 1) if n not in skips and (n not in jpg or n not in html)]
+    print(f"覆盖检查：原 PDF {total} 页，中文 HTML {len(html)} 页、渲染图 {len(jpg)} 页"
+          + (f"，重复页沿用 {len(skips)} 页" if skips else "")
+          + (f"；缺 {len(miss)} 页：{_spec(miss)}" if miss else "；全部齐全"))
+    return not miss
 
 
 def _nums(paths):
@@ -425,6 +485,8 @@ if __name__ == "__main__":
         check(sys.argv[2], sys.argv[3], sys.argv[4] if len(sys.argv) > 4 else None)
     elif len(sys.argv) == 4 and sys.argv[1] == "boxes":
         boxes(sys.argv[2], sys.argv[3])
+    elif len(sys.argv) == 3 and sys.argv[1] == "coverage":
+        sys.exit(0 if coverage(sys.argv[2]) else 1)
     elif len(sys.argv) in (3, 4) and sys.argv[1] == "layout":
         sys.exit(0 if layout(sys.argv[2], _pages(sys.argv[3]) if len(sys.argv) == 4 else None) else 1)
     else:

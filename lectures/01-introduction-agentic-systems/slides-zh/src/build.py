@@ -36,6 +36,52 @@ NAMED = {"p08_robot": (8, 740, 130, 1150, 612), "p34_robot": (34, 815, 262, 1040
 for _name, (_n, *_r) in NAMED.items():
     crop(_n, _r, name=_name, dpi=220)
 
+# ---------------- 开场：标题、教师、联系方式、本讲概览 ----------------
+page(1, "CS 329Z：AI 智能体工程", "CS 329Z: Engineering AI Agents",
+     fig(1, (1041, 32, 1236, 227), 1060, 40, 170)
+     + at(60, 250, 1160, "智能体系统导论", "font-size:64px;font-weight:700;color:var(--accent);text-align:center")
+     + at(60, 345, 1160, en("Intro to Agentic Systems", 28), "text-align:center")
+     + at(60, 470, 1160, "Diyi Yang、Michael Ryan、John Yang", "font-size:32px;text-align:center"))
+
+page(2, "欢迎来到 CS329Z：AI 智能体工程", "Welcome to CS329Z: Engineering AI Agents",
+     fig(2, (133, 218, 1083, 693), 205, 125, 870)
+     + at(205, 570, 870, "授课教师 " + en("Instructors", 18) + "：Diyi Yang、Michael Ryan、John Yang", "font-size:24px;text-align:center"))
+
+page(3, "欢迎来到 CS329Z：AI 智能体工程", "Welcome to CS329Z: Engineering AI Agents",
+     bul(60, 160, 1160, [("<b>联系方式</b> " + en("Contact", 20), ["在 Ed 上发帖", "其他问题发邮件至 <span class='mono'>cs329z-staff@lists.stanford.edu</span>"]),
+                         "<b>课程网站</b> " + en("Website", 20) + "：<span class='mono' style='font-size:24px'>http://web.stanford.edu/class/cs329z</span>",
+                         "<b>Ed 讨论区</b> " + en("Ed Discussion", 20) + "：<span class='mono' style='font-size:24px'>https://edstem.org/us/courses/106723/discussion</span>"], 27))
+
+AGENDA = [("课程安排", "Course logistics", 10), ("智能体简史", "History of agents", 15), ("智能体架构", "Agent architectures", 20),
+          ("复合 AI 系统：RAG、工具使用、MCP", "Compound AI systems: RAG, tool use, MCP", 10),
+          ("关键挑战：训练、评测、安全", "Key challenges: training, eval, safety", 15)]
+
+
+def agenda(n, done, objective=False):
+    """本讲概览页：前 done 项已讲完（灰色），其余正常；objective 时附学习目标。"""
+    lis = "".join(f'<li style="color:var(--accent);margin-bottom:22px"><span style="color:{"#bbb" if i < done else "var(--ink)"}">{zh}（{m} 分钟）'
+                  f' <span class="en" style="font-size:19px;{"color:#ccc" if i < done else ""}">{e}</span></span></li>'
+                  for i, (zh, e, m) in enumerate(AGENDA))
+    body = f'<ul class="bul" style="left:60px;top:160px;width:1160px">{lis}</ul>'
+    if objective:
+        body += at(60, 560, 1160, "<b class='red'>学习目标：</b>熟悉建立在 LLM 之上的智能体循环、智能体的关键组件，以及智能体训练与评测中的开放问题"
+                   + "<br>" + en("Learning Objective: get familiar with an agent loop on top of LLMs, key components of agents, and open problems about agent training and eval", 17),
+                   "font-size:24px;line-height:1.5")
+    page(n, "本讲概览", "Lecture Overview", body)
+
+
+agenda(4, 0)
+agenda(17, 1, objective=True)
+agenda(28, 2)
+agenda(54, 3)
+agenda(60, 4)
+
+page(71, "本讲小结", "Lecture Summary",
+     bul(60, 150, 1160, ["✅ 课程安排 " + en("Course logistics", 18), "✅ 智能体简史 " + en("History of agents", 18),
+                         ("✅ 智能体架构 " + en("Agent architectures", 18), ["LLM 核心、规划与推理、记忆、工具、环境"]),
+                         "✅ 复合 AI 系统：RAG、工具使用、MCP " + en("Compound AI systems: RAG, tool use, MCP", 18),
+                         ("✅ 关键挑战 " + en("Key challenges", 18), ["可靠性、训练、长程任务、安全、评测"])], 28))
+
 # ---------------- 一、课程安排 ----------------
 page(5, "为什么开设 CS329Z：AI 智能体工程", "Why CS329Z: Engineering AI Agents",
      at(60, 150, 1160, "LLM 智能体时代，需要同时具备<span class='red'>建模</span>和<span class='red'>系统</span>两种视角", "font-size:28px")
@@ -77,6 +123,15 @@ page(12, "先修要求与算力", "Prerequisites and Compute",
                          "你需要掌握<b>基础 LLM 知识</b>：理解 train/dev/test 划分、预训练、微调、对齐、提示等概念。（本课不会讲这些！）",
                          "算力：Laude Institute 提供 200 美元，Thinking Machines 提供 250 美元"], 27))
 
+page(10, "教师答疑时间", "Instructor Office Hours",
+     fig(10, (43, 138, 1087, 691), 40, 125, 800)
+     + at(870, 135, 370, """<p class="h">网址</p><p class="mono" style="font-size:15px">cs329z.stanford.edu/logistics.html#office-hours</p>
+<p class="h">左图：课程网站的每周答疑安排</p><p>Week 周次 · Staff 答疑教师 · Date &amp; Time 日期与时间 · Location 地点</p>
+<p>第 1 周没有答疑（No office hours）；第 2–5 周由 John Yang、Diyi Yang、Michael Ryan 轮流，地点在 Gates 3B Lounge 或 Gates 370</p>"""))
+
+page(13, "选课与候补名单", "Enrollment and Waitlist",
+     bul(60, 170, 1160, ["很遗憾，本课程已经满员", "前两周经常会空出名额", "课件和课程视频会在网上公开"], 30))
+
 page(14, "AI 辅助学习：作业更好，考试更差", "（原页无标题）",
      fig(14, (100, 0, 1180, 720), 30, 110, 850)
      + at(905, 130, 330, """<p class="h">上图：作业成绩</p><p>（不用 AI 的平均分 = 100）<br>用 AI 的学生作业分明显更高</p>
@@ -91,7 +146,21 @@ page(15, "AI 辅助如何影响编程速度与技能形成", "How AI assistance 
 <p class="h">右图：测验得分（%）</p><p>AI 组明显更低（p = 0.010，显著）</p>
 <p style="font-size:14px;color:#555">Shen &amp; Tamkin（Anthropic, 2026）：52 名工程师学习一个新的 Python 库的随机对照实验</p>"""))
 
+page(16, "用 AI 学会学习", "（原页无标题）",
+     at(120, 250, 1040, "用 AI 来学习如何学习 : )<br>" + en("Use AI to learn how to learn : )", 22), "font-size:44px;line-height:1.5")
+     + at(120, 420, 1040, "关键在于你，和你的 CS329Z<br>" + en("It’s about you and your CS329Z", 22), "font-size:44px;line-height:1.5"))
+
 # ---------------- 二、智能体简史 ----------------
+page(18, "智能体", "Agents",
+     fig(18, (43, 168, 427, 478), 56, 130, 380) + fig(18, (43, 516, 526, 680), 56, 460, 420) + fig(18, (568, 12, 1237, 720), 670, 110, 540)
+     + at(56, 615, 560, "左下：Gemini、Cursor、OpenAI Codex、Claude 等智能体产品；右图：Claude 的 Cowork 模式界面", cls="cap"))
+
+page(19, "智能体简史（1990 年以前）", "History of Agents (before 1990)",
+     bul(60, 130, 1160, ["「agent」一词源自拉丁语 <i>agens</i>，15 世纪晚期；意为<i>「行动者」</i>（one who acts）",
+                         "人工智能领域最早有记录的用法：Hewitt、Bishop 和 Steiger，1973 年"], 26)
+     + fig(19, (168, 272, 1051, 660), 260, 255, 760)
+     + at(260, 620, 760, "论文首页：《A Universal Modular ACTOR Formalism for Artificial Intelligence》，IJCAI 1973", "text-align:center", cls="cap"))
+
 page(20, "智能体简史（1990 年以前）", "History of Agents (before 1990)",
      bul(60, 140, 1170, ["「agent」一词源自拉丁语 <i>agens</i>，15 世纪晚期；意为<i>「行动者」</i>（one who acts）",
                          "人工智能领域最早有记录的用法：Hewitt、Bishop 和 Steiger，1973 年",
@@ -169,7 +238,10 @@ page(29, "智能体的解剖", "Anatomy of an Agent",
      + at(50, 555, 520, "（ReAct：Yao et al., 2022）ALFWorld 例子：先想胡椒瓶可能在柜子或台面上，逐个查找，拿到后放进抽屉 1 ✓", cls="cap"))
 
 
-def components(tools):
+def components(tools, hl=None, done=()):
+    """组件总图。hl：本节要讲的组件（红框），done：已讲过的组件（灰框）；取值 plan / mem / tools。"""
+    frames = {"plan": (50, 130, 360, 80), "mem": (440, 130, 390, 80), "tools": (50, 415, 780, 100)}
+    frame = lambda k, c: (lambda x, y, w, h: f'<div class="abs" style="left:{x - 7}px;top:{y - 7}px;width:{w + 14}px;height:{h + 14}px;border:4px solid {c};border-radius:16px"></div>')(*frames[k])
     box = lambda x, y, w, h, bg, html: f'<div class="abs" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px;background:{bg};border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:24px">{html}</div>'
     vline = lambda x, y1, y2: f'<div class="abs" style="left:{x}px;top:{y1}px;height:{y2 - y1}px;border-left:2px solid #222"></div><div class="abs" style="left:{x - 6}px;top:{y2 - 4}px;font-size:12px">▼</div>'
     h = box(50, 130, 360, 80, "#8fd3f4", "<b>规划与推理</b>" + en("Planning &amp; Reasoning", 16))
@@ -183,10 +255,14 @@ def components(tools):
     h += at(855, 255, 140, "观察 " + en("observe", 16), "font-size:22px;text-align:center")
     h += '<div class="abs" style="left:845px;top:610px;width:145px;border-top:2px solid #222"></div><div class="abs" style="left:982px;top:600px;font-size:14px">▶</div>'
     h += at(855, 565, 140, "行动 " + en("act", 16), "font-size:22px;text-align:center")
+    h += "".join(frame(k, "#777") for k in done) + (frame(hl, "#c00000") if hl else "")
     return h
 
 
 page(30, "智能体：关键组件", "Agents: Key Components", components("检索、计算器、代码、搜索、文件操作……"))
+page(32, "智能体：关键组件", "Agents: Key Components", components("检索、计算器、代码、搜索、读写记忆……", hl="plan"))
+page(44, "智能体：关键组件", "Agents: Key Components", components("检索、计算器、代码、搜索、读写记忆……", hl="mem", done=("plan",)))
+page(50, "智能体：关键组件", "Agents: Key Components", components("检索、计算器、代码、搜索、读写记忆……", hl="tools", done=("plan", "mem")))
 page(53, "把一切组合起来：智能体的骨架", "Putting It All Together: Skeleton of an Agent", components("检索、计算器、代码、搜索、读写记忆……"))
 
 page(31, "智能体的相似定义", "Similar Definitions of Agents",
