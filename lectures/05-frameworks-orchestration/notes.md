@@ -8,7 +8,7 @@
 > - [LangGraph 官方文档：Overview](https://docs.langchain.com/oss/python/langgraph/overview)
 > - Arena 博客：[Coding agents: the harness tax](https://arena.ai/blog/coding-agents-harness-tax)
 >
-> 同系列：[上一讲：Lecture 4 工具使用](../04-tool-use-function-calling/notes.md) · 下一讲：Lecture 6 智能体设计模式与脚手架（尚未整理）
+> 同系列：[上一讲：Lecture 4 工具使用](../04-tool-use-function-calling/notes.md) · [下一讲：Lecture 6 智能体设计模式与脚手架](../06-agent-design-patterns-scaffolds/notes.md)
 > 学习仓库：`~/Claude/Stanford-Agent-Course/lectures/05-frameworks-orchestration/`
 >
 > 说明：本讲大部分时间是**现场编程演示**（Jupyter notebook + 一个 Claude 写的小日历应用 tinycal）。幻灯片里标着「This is a backup slide…」的近 60 页（p24–48、p60–75、p100–117）是演示失败时用的**备用页**，内容就是演示里跑的代码和输出，本笔记用它们对照演示。Temporal 部分课上只跑了结果、没逐行讲代码，代码说明来自备用页。转录稿是本地语音识别的英文原声。
