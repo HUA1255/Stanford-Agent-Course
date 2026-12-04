@@ -10,7 +10,7 @@
 > - Shinn et al., [Reflexion: Language Agents with Verbal Reinforcement Learning](https://arxiv.org/abs/2303.11366), 2023
 > - Wang et al., [Executable Code Actions Elicit Better LLM Agents（CodeAct）](https://arxiv.org/abs/2402.01030), 2024
 >
-> 同系列：[上一讲：Lecture 5 框架与编排](../05-frameworks-orchestration/notes.md) · 下一讲：Lecture 7 智能体记忆架构（尚未整理）
+> 同系列：[上一讲：Lecture 5 框架与编排](../05-frameworks-orchestration/notes.md) · [下一讲：Lecture 7 智能体记忆架构](../07-agent-memory-architectures/notes.md)
 > 学习仓库：`~/Claude/Stanford-Agent-Course/lectures/06-agent-design-patterns-scaffolds/`
 >
 > 说明：转录稿是本地语音识别的英文原声。课上只剩五分钟讲 Pi，所以 Pi 一节很短。
