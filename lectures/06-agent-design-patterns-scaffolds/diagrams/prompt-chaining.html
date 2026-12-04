@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>提示链图解</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: #1f2328;
+    font: 14px/1.6 -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
+  .figure { width: 1080px; margin: 0 auto; padding: 22px 20px 20px; }
+  h1 { font-size: 21px; margin: 0 0 2px; }
+  .sub { color: #59636e; margin: 0 0 6px; }
+  h2 { font-size: 16px; margin: 22px 0 8px; display: flex; align-items: center; gap: 8px; }
+  h2 .q { font-size: 12.5px; font-weight: 400; color: #59636e; background: #f6f8fa; border-radius: 999px; padding: 1px 10px; }
+  .mono, code, pre { font-family: "SF Mono", Menlo, Consolas, monospace; }
+  pre { margin: 0; font-size: 12.5px; line-height: 1.55; white-space: pre; }
+
+  .row { display: flex; align-items: center; gap: 0; }
+  .arr { width: 30px; text-align: center; color: #6e7781; font-size: 18px; flex: none; }
+  .box { border-radius: 8px; padding: 6px 10px; border: 1.5px solid; font-size: 13px; text-align: center; flex: none; }
+  .box b { display: block; font-size: 13.5px; }
+  .in   { border-color: #d1650f; background: #fff1e5; }
+  .llm  { border-color: #1a7f37; background: #dafbe1; }
+  .gate { border-color: #8250df; background: #f1ebfd; }
+  .code { border-color: #6e7781; background: #f6f8fa; }
+  .out  { border-color: #d1650f; background: #fff1e5; }
+  .exit { border-color: #cf222e; background: #ffebe9; }
+
+  .panel { border: 1.5px solid #d0d7de; border-radius: 12px; padding: 12px 14px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .tag { display: inline-block; font-size: 12px; border-radius: 999px; padding: 0 8px; margin-left: 6px; }
+  .t-ok { background: #dafbe1; color: #1a7f37; }
+  .t-no { background: #ffebe9; color: #cf222e; }
+  .muted { color: #59636e; font-size: 12.5px; }
+
+  /* 第 2 部分：独立调用 */
+  .calls { display: grid; grid-template-columns: 1fr 64px 1fr 64px 1fr; align-items: stretch; }
+  .req { border: 1.5px solid #1a7f37; border-radius: 10px; overflow: hidden; }
+  .req .hd { background: #1a7f37; color: #fff; font-weight: 700; padding: 3px 10px; font-size: 13px; }
+  .req .bd { padding: 6px 10px; font-size: 12.5px; }
+  .req .bd .k { color: #59636e; }
+  .slot { background: #fff4cf; border-radius: 4px; padding: 0 4px; }
+  .mid { display: flex; flex-direction: column; align-items: center; justify-content: center; color: #6e7781; font-size: 11.5px; text-align: center; }
+  .prog { margin-top: 8px; border: 1.5px dashed #6e7781; border-radius: 10px; padding: 6px 12px; background: #f6f8fa; font-size: 13px; }
+
+  /* 第 4 部分 */
+  .cot { border: 1.5px solid #1a7f37; border-radius: 10px; padding: 8px 12px; background: #fff; }
+  .cot .line { font-size: 12.5px; padding: 1px 0; }
+  .cmp { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
+  .cmp th, .cmp td { border: 1px solid #d0d7de; padding: 4px 10px; text-align: left; }
+  .cmp th { background: #f6f8fa; }
+  .src { margin-top: 12px; font-size: 12px; color: #8c959f; }
+</style>
+</head>
+<body>
+<div class="figure">
+  <h1>提示链 Prompt Chaining 图解</h1>
+  <p class="sub">CS329Z 第 6 讲 p16。提示链 = 开发者写好的一段程序，里面按顺序调用几次 LLM。</p>
+
+  <!-- 1 -->
+  <h2>1. 开发者拆一次，同类任务反复用 <span class="q">换个问题要重新拆吗？</span></h2>
+  <div class="two">
+    <div class="panel">
+      <div class="muted" style="margin-bottom:6px">开发者为“邮件 → 日历”这一<b>类</b>任务写好的程序（只写一次）：</div>
+<pre>def email_to_calendar(email):
+    events = llm(<span style="color:#1a7f37">"从这封邮件抽出事件：" + email</span>)   <span style="color:#59636e"># 调用 1</span>
+    if not events:                                 <span style="color:#8250df"># 关卡</span>
+        return "没有日程，退出"
+    emoji  = llm(<span style="color:#1a7f37">"给这个事件选一个表情：" + events</span>)  <span style="color:#59636e"># 调用 2</span>
+    cmd    = llm(<span style="color:#1a7f37">"写出加日历的命令：" + events + emoji</span>) <span style="color:#59636e"># 调用 3</span>
+    return run(cmd)</pre>
+    </div>
+    <div class="panel">
+      <div class="muted" style="margin-bottom:6px">运行时：每封新邮件都走<b>同一条链</b>，不用重新拆。</div>
+      <div class="row" style="margin-bottom:8px">
+        <div class="box in" style="width:118px"><b>邮件 A</b>周五 3 点开会</div><div class="arr">→</div>
+        <div class="box code" style="width:118px"><b>同一个程序</b></div><div class="arr">→</div>
+        <div class="box out" style="width:118px"><b>日历：周五 15:00</b></div>
+      </div>
+      <div class="row" style="margin-bottom:8px">
+        <div class="box in" style="width:118px"><b>邮件 B</b>下周二牙医</div><div class="arr">→</div>
+        <div class="box code" style="width:118px"><b>同一个程序</b></div><div class="arr">→</div>
+        <div class="box out" style="width:118px"><b>日历：下周二</b></div>
+      </div>
+      <div class="row">
+        <div class="box in" style="width:118px"><b>邮件 C</b>广告推销</div><div class="arr">→</div>
+        <div class="box code" style="width:118px"><b>同一个程序</b></div><div class="arr">→</div>
+        <div class="box exit" style="width:118px"><b>关卡拦下</b>退出</div>
+      </div>
+      <div style="margin-top:10px;font-size:13px">
+        <span class="tag t-ok" style="margin:0">同类任务</span> 换一封邮件 → 不用重拆<br>
+        <span class="tag t-no" style="margin:0">换类任务</span> 改成“翻译合同” → 要重新设计一条链（写新程序）
+      </div>
+    </div>
+  </div>
+
+  <!-- 2 -->
+  <h2>2. 每次调用都是独立的一次请求，靠程序变量串起来 <span class="q">是不是多次“会话”组合？</span></h2>
+  <div class="panel">
+    <div class="calls">
+      <div class="req"><div class="hd">调用 1 · 一次 API 请求</div><div class="bd">
+        <div><span class="k">发出：</span>“从这封邮件抽出事件：<span class="slot">邮件原文</span>”</div>
+        <div><span class="k">收回：</span>“周五 15:00 开会”</div>
+        <div class="k">请求结束，模型不记得任何东西</div></div></div>
+      <div class="mid">→<br>程序存进<br><code>events</code></div>
+      <div class="req"><div class="hd">调用 2 · 新的请求</div><div class="bd">
+        <div><span class="k">发出：</span>“给这个事件选一个表情：<span class="slot">events</span>”</div>
+        <div><span class="k">收回：</span>“日历图标”</div>
+        <div class="k">看不到邮件原文，也看不到调用 1</div></div></div>
+      <div class="mid">→<br>程序存进<br><code>emoji</code></div>
+      <div class="req"><div class="hd">调用 3 · 新的请求</div><div class="bd">
+        <div><span class="k">发出：</span>“写出加日历的命令：<span class="slot">events</span> + <span class="slot">emoji</span>”</div>
+        <div><span class="k">收回：</span><code>cal add …</code></div>
+        <div class="k">只看到程序塞给它的两样东西</div></div></div>
+    </div>
+    <div class="prog"><b>记住中间结果的是程序，不是模型。</b> 黄色格子 = 程序把上一步的输出填进下一步的提示词。整个流程 = 3 次独立请求 + 程序里的变量和 <code>if</code>。每次请求发完、收回，就结束了。</div>
+  </div>
+
+  <!-- 3 -->
+  <h2>3. 关卡：判断可以由代码做，也可以请 LLM 做；分支一定由代码执行 <span class="q">关卡是代码还是 LLM？</span></h2>
+  <div class="two">
+    <div class="panel">
+      <b>A. 代码关卡</b><span class="tag t-ok">快、免费、确定</span>
+      <div class="row" style="margin-top:8px">
+        <div class="box llm" style="width:92px"><b>调用 1</b></div><div class="arr">→</div>
+        <div class="box gate" style="width:200px"><b>if 抽到事件 且 日期格式对</b><span class="mono" style="font-size:11.5px">len(events) &gt; 0</span></div><div class="arr">→</div>
+        <div style="font-size:12.5px">是 → 调用 2<br>否 → 退出</div>
+      </div>
+      <div class="muted" style="margin-top:6px">适合能用规则检查的：格式、字段、长度、JSON 能否解析。</div>
+    </div>
+    <div class="panel">
+      <b>B. LLM 关卡</b><span class="tag t-no">要多调一次</span>
+      <div class="row" style="margin-top:8px">
+        <div class="box llm" style="width:80px"><b>调用 1</b></div><div class="arr">→</div>
+        <div class="box gate" style="width:150px"><b>小 LLM 判断</b>“这真是会议邀请吗？只答 是/否”</div><div class="arr">→</div>
+        <div class="box code" style="width:92px"><b>代码读答案</b>if 是 …</div><div class="arr">→</div>
+        <div style="font-size:12.5px">调用 2<br>或退出</div>
+      </div>
+      <div class="muted" style="margin-top:6px">适合规则写不出来的：语气、相关性、是否离题。</div>
+    </div>
+  </div>
+
+  <!-- 4 -->
+  <h2>4. 提示链 ≠ 思维链 <span class="q">两者是一样的东西吗？</span></h2>
+  <div class="two">
+    <div class="panel">
+      <b>思维链 CoT：一次调用，模型自己在回答里分步</b>
+      <div class="cot" style="margin-top:8px">
+        <div class="muted">一次请求：“……请一步一步思考。”</div>
+        <div class="line">模型输出：第 1 步，邮件提到周五……</div>
+        <div class="line">　　　　　第 2 步，时间是 3 点……</div>
+        <div class="line">　　　　　所以答案是：周五 15:00</div>
+      </div>
+      <div class="muted" style="margin-top:6px">步骤由模型决定，都在同一段输出里；中间没有程序插手。</div>
+    </div>
+    <div class="panel">
+      <b>提示链：多次调用，程序在中间分步</b>
+      <div class="row" style="margin-top:8px">
+        <div class="box llm" style="width:84px"><b>调用 1</b>抽事件</div><div class="arr">→</div>
+        <div class="box gate" style="width:64px"><b>关卡</b></div><div class="arr">→</div>
+        <div class="box llm" style="width:84px"><b>调用 2</b>选表情</div><div class="arr">→</div>
+        <div class="box llm" style="width:84px"><b>调用 3</b>写命令</div>
+      </div>
+      <div class="muted" style="margin-top:6px">步骤由开发者决定；两步之间程序可以检查、退出、换模型。</div>
+    </div>
+  </div>
+  <table class="cmp">
+    <tr><th></th><th>思维链</th><th>提示链</th></tr>
+    <tr><td>调用次数</td><td>1 次</td><td>多次</td></tr>
+    <tr><td>谁定步骤</td><td>模型，运行时</td><td>开发者，写代码时</td></tr>
+    <tr><td>中间能检查吗</td><td>不能</td><td>能（关卡）</td></tr>
+    <tr><td>能一起用吗</td><td colspan="2">能：提示链里的任何一次调用，都可以让模型用思维链思考</td></tr>
+  </table>
+
+  <p class="src">来源：CS329Z Lecture 6 p16（邮件例子来自课上）；Anthropic《Building effective agents》。程序代码、邮件 B/C、关卡的两种做法是示意。</p>
+</div>
+</body>
+</html>
