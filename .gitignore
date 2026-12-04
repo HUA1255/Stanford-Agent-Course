@@ -1,14 +1,9 @@
-# 课程课件版权归课程所有，用 scripts/fetch_slides.py 下载
-lectures/**/*.pdf
-# 幻灯片截图同属课程材料，由脚本按 notes.md 引用从 PDF 导出
-lectures/**/slides/
-# 中文译制幻灯片：只有 build.py 入库；HTML、样式、裁出的素材和渲染图都是生成物
-lectures/**/slides-zh/*.jpg
+# 课件 PDF、英文截图、中文译制幻灯片成品（pNN.jpg、index.html）都入库。
+# 下面是中文译制幻灯片的中间产物：裁出的素材、单页 HTML、样式，体积大且可由 build.py 重新生成
 lectures/**/slides-zh/src/img/
 lectures/**/slides-zh/src/*.html
 lectures/**/slides-zh/src/slide.css
 lectures/**/slides-zh/src/skips.json
-lectures/**/slides-zh/index.html
 *.part
 .DS_Store
 __pycache__/

@@ -7,10 +7,12 @@
 ```
 lectures/NN-<主题>/
   notes.md     # 课次信息、阅读材料、我的笔记
-  slides.pdf   # 课件（不入库，用脚本下载）
-  slides/pNN.jpg  # 英文原版截图（不入库，脚本按 notes.md 引用从 PDF 导出）
-  slides-zh/      # 中文译制幻灯片：只有 src/build.py 入库（每页放什么），图片由脚本渲染（需要 Chrome）
-    index.html    #   翻页浏览页（生成物）：← → 翻页，E 切换英文原图，F 全屏，#p37 直达某页
+  slides.pdf   # 课程官方课件（英文原版）
+  slides/pNN.jpg  # 英文原版截图（脚本从 PDF 导出）
+  slides-zh/      # 我做的中文译制幻灯片
+    pNN.jpg       #   每页渲染图
+    index.html    #   翻页浏览页：← → 翻页，E 切换英文原图，F 全屏，#p37 直达某页
+    src/build.py  #   每页放什么；裁图素材和单页 HTML 是中间产物，不入库，由脚本重新生成（需要 Chrome）
 assignments/
   assignment1-harness/   # HW1，git submodule → github.com/cs329z/assignment1-harness
 scripts/
@@ -22,14 +24,14 @@ scripts/
 
 ## 获取课件
 
-课件版权归课程所有，仓库不直接收录 PDF，克隆后运行：
+英文课件来自课程官网 <https://cs329z.stanford.edu/>，版权归课程所有，收录在各讲的 `slides.pdf`，中文译制幻灯片基于这些课件制作。仓库体积较大（约 350 MB），克隆时请耐心等待：
 
 ```bash
 git clone --recurse-submodules <本仓库地址>
 python3 scripts/fetch_slides.py   # 导出笔记插图需要 pymupdf：pip install pymupdf
 ```
 
-新课件发布后，在 `scripts/lectures.json` 中补充 `slides` 字段并重新运行脚本即可（已有文件会跳过）。
+新课件发布后，在 `scripts/lectures.json` 中补充 `slides` 字段并重新运行 `fetch_slides.py`，即可下载课件、导出截图（已有文件会跳过）。
 
 ## 课程进度
 
