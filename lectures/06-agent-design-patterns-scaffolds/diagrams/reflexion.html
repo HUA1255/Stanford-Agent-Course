@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Reflexion 图解</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: #fff; color: #1f2328;
+    font: 14px/1.6 -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  }
+  .figure { width: 1080px; margin: 0 auto; padding: 22px 20px 20px; }
+  h1 { font-size: 21px; margin: 0 0 2px; }
+  .sub { color: #59636e; margin: 0 0 8px; }
+  svg { width: 1040px; height: auto; display: block; }
+  .calls { margin-top: 10px; border: 2px solid #1f2328; border-radius: 12px; padding: 12px 14px 14px; }
+  .calls h2 { font-size: 17px; margin: 0 0 2px; }
+  .calls .lead { margin: 0 0 10px; color: #59636e; }
+  .calls .lead b { color: #1f2328; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .card { border-radius: 10px; border: 1.5px solid; overflow: hidden; background: #fff; }
+  .card .hd { padding: 6px 12px; font-weight: 700; font-size: 15px; color: #fff; }
+  .card .bd { padding: 8px 12px; }
+  .card .row { display: flex; gap: 6px; margin: 2px 0; }
+  .card .k { flex: none; width: 52px; color: #59636e; }
+  .card .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+  .tag { font-size: 12.5px; padding: 1px 8px; border-radius: 999px; }
+  .yes { background: #dafbe1; color: #1a7f37; }
+  .no  { background: #ffebe9; color: #cf222e; }
+  .why { font-size: 12.5px; color: #59636e; margin-top: 6px; }
+  .actor { border-color: #2f6fde; } .actor .hd { background: #2f6fde; }
+  .eval  { border-color: #8250df; } .eval .hd  { background: #8250df; }
+  .sr    { border-color: #8250df; } .sr .hd    { background: #6639ba; }
+  .src { margin-top: 10px; font-size: 12px; color: #8c959f; }
+</style>
+</head>
+<body>
+<div class="figure">
+  <h1>Reflexion：给智能体一本“错题本”</h1>
+  <p class="sub">CS329Z 第 6 讲 p38。模型参数不变；变的只是下一次提示词里多了“上次哪里错了”。</p>
+
+  <svg viewBox="0 0 1040 570" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, PingFang SC, sans-serif">
+    <defs>
+      <marker id="aIn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f6fde"/></marker>
+      <marker id="aOut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8250df"/></marker>
+      <marker id="aExt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#d1650f"/></marker>
+      <marker id="aGray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6e7781"/></marker>
+    </defs>
+
+    <!-- ===== 左：循环图 ===== -->
+    <rect x="24" y="30" width="524" height="400" rx="14" fill="#fafbfc" stroke="#afb8c1" stroke-dasharray="6 5"/>
+    <text x="40" y="54" font-size="14" font-weight="700" fill="#59636e">智能体 Agent</text>
+
+    <!-- 内循环（蓝）：一次尝试 -->
+    <path d="M520,351 H556 V525 H374" fill="none" stroke="#2f6fde" stroke-width="2.5" marker-end="url(#aIn)"/>
+    <path d="M186,525 H10 V351 H48" fill="none" stroke="#2f6fde" stroke-width="2.5" marker-end="url(#aIn)"/>
+    <path d="M220,351 H328" fill="none" stroke="#2f6fde" stroke-width="2.5" marker-end="url(#aIn)"/>
+    <!-- 外部反馈（橙虚线） -->
+    <path d="M10,351 V96 H188" fill="none" stroke="#d1650f" stroke-width="2.5" stroke-dasharray="7 4" marker-end="url(#aExt)"/>
+    <!-- 外循环（紫）：跨尝试 -->
+    <path d="M135,318 V246" fill="none" stroke="#8250df" stroke-width="2.5" marker-end="url(#aOut)"/>
+    <path d="M135,190 V152 H310 V124" fill="none" stroke="#8250df" stroke-width="2.5" marker-end="url(#aOut)"/>
+    <path d="M372,96 H425 V183" fill="none" stroke="#8250df" stroke-width="2.5" marker-end="url(#aOut)"/>
+    <path d="M425,249 V319" fill="none" stroke="#8250df" stroke-width="2.5" marker-end="url(#aOut)"/>
+
+    <g text-anchor="middle" font-size="15">
+      <rect x="190" y="70" width="180" height="52" rx="10" fill="#f1ebfd" stroke="#8250df" stroke-width="1.5"/>
+      <text x="280" y="92" font-weight="700">自我反思</text>
+      <text x="280" y="111" font-size="12" fill="#59636e">Self-reflection (LM)</text>
+
+      <rect x="50" y="192" width="170" height="52" rx="10" fill="#f1ebfd" stroke="#8250df" stroke-width="1.5"/>
+      <text x="135" y="214" font-weight="700">评估者</text>
+      <text x="135" y="233" font-size="12" fill="#59636e">Evaluator：打分</text>
+
+      <rect x="330" y="185" width="190" height="62" rx="10" fill="#fff4cf" stroke="#d4a72c" stroke-width="1.5"/>
+      <text x="425" y="208" font-weight="700">长期记忆 = 错题本</text>
+      <text x="425" y="227" font-size="12" fill="#59636e">反思列表，跨尝试保留</text>
+
+      <rect x="50" y="320" width="170" height="62" rx="10" fill="#fff4cf" stroke="#d4a72c" stroke-width="1.5"/>
+      <text x="135" y="343" font-weight="700">短期记忆 = 草稿纸</text>
+      <text x="135" y="362" font-size="12" fill="#59636e">本次轨迹，下次清空</text>
+
+      <rect x="330" y="321" width="190" height="60" rx="10" fill="#e8f0fd" stroke="#2f6fde" stroke-width="1.5"/>
+      <text x="425" y="344" font-weight="700">执行者 Actor</text>
+      <text x="425" y="363" font-size="12" fill="#59636e">原来的 LLM + ReAct 提示</text>
+
+      <rect x="188" y="500" width="184" height="50" rx="10" fill="#eef1f4" stroke="#6e7781" stroke-width="1.5"/>
+      <text x="280" y="522" font-weight="700">环境</text>
+      <text x="280" y="540" font-size="12" fill="#59636e">搜索 / 运行代码 / 单元测试</text>
+    </g>
+
+    <g font-size="12.5">
+      <text x="562" y="470" fill="#2f6fde">行动</text>
+      <text x="22" y="517" fill="#2f6fde">观察 / 奖励</text>
+      <text x="244" y="343" fill="#2f6fde">边看边做</text>
+      <text x="144" y="145" fill="#8250df">成功 / 失败</text>
+      <text x="22" y="86" fill="#d1650f">外部反馈（如测试报错）</text>
+      <text x="380" y="88" fill="#8250df">写一段反思</text>
+      <text x="433" y="292" fill="#8250df">下次放进提示词</text>
+    </g>
+
+    <!-- 执行者 → 右侧上下文 -->
+    <path d="M520,336 C565,336 560,250 594,250" fill="none" stroke="#6e7781" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#aGray)"/>
+
+    <!-- ===== 右：执行者看到的上下文 ===== -->
+    <text x="815" y="44" text-anchor="middle" font-size="15" font-weight="700">执行者每次看到的上下文（提示词）</text>
+    <text x="815" y="64" text-anchor="middle" font-size="12.5" fill="#59636e">两种记忆都只是文字，都拼进同一个上下文窗口</text>
+
+    <!-- 第 1 次 -->
+    <text x="690" y="96" text-anchor="middle" font-size="14" font-weight="700">第 1 次尝试</text>
+    <rect x="600" y="106" width="180" height="262" rx="10" fill="none" stroke="#afb8c1"/>
+    <rect x="610" y="116" width="160" height="38" rx="6" fill="#eef1f4"/>
+    <text x="690" y="140" text-anchor="middle" font-size="13">任务 + 指令</text>
+    <rect x="610" y="162" width="160" height="62" rx="6" fill="none" stroke="#d4a72c" stroke-dasharray="5 4"/>
+    <text x="620" y="180" font-size="11.5" fill="#9a6700" font-weight="700">长期记忆</text>
+    <text x="690" y="206" text-anchor="middle" font-size="13" fill="#8c959f">（空）</text>
+    <rect x="610" y="232" width="160" height="126" rx="6" fill="#e8f0fd" stroke="#2f6fde"/>
+    <text x="620" y="250" font-size="11.5" fill="#2f6fde" font-weight="700">短期记忆：本次轨迹</text>
+    <g font-size="12.5"><text x="620" y="274">想：数左右括号</text><text x="620" y="296">做：写代码</text><text x="620" y="318">看：测试失败</text></g>
+    <text x="690" y="394" text-anchor="middle" font-size="14" font-weight="700" fill="#cf222e">✗ 失败</text>
+
+    <!-- 中间箭头 -->
+    <path d="M786,236 H846" fill="none" stroke="#8250df" stroke-width="2.5" marker-end="url(#aOut)"/>
+    <text x="815" y="226" text-anchor="middle" font-size="12" fill="#8250df">写进反思</text>
+    <text x="815" y="260" text-anchor="middle" font-size="12" fill="#2f6fde">清空轨迹</text>
+
+    <!-- 第 2 次 -->
+    <text x="940" y="96" text-anchor="middle" font-size="14" font-weight="700">第 2 次尝试</text>
+    <rect x="850" y="106" width="180" height="262" rx="10" fill="none" stroke="#afb8c1"/>
+    <rect x="860" y="116" width="160" height="38" rx="6" fill="#eef1f4"/>
+    <text x="940" y="140" text-anchor="middle" font-size="13">任务 + 指令（不变）</text>
+    <rect x="860" y="162" width="160" height="62" rx="6" fill="#fff4cf" stroke="#d4a72c"/>
+    <text x="870" y="180" font-size="11.5" fill="#9a6700" font-weight="700">长期记忆：反思 1</text>
+    <g font-size="12"><text x="870" y="198">只数了总数，</text><text x="870" y="215">没检查是否配对</text></g>
+    <rect x="860" y="232" width="160" height="126" rx="6" fill="#e8f0fd" stroke="#2f6fde"/>
+    <text x="870" y="250" font-size="11.5" fill="#2f6fde" font-weight="700">短期记忆：新轨迹</text>
+    <g font-size="12.5"><text x="870" y="274">想：要逐个配对</text><text x="870" y="296">做：改写代码</text><text x="870" y="318">看：测试通过</text></g>
+    <text x="940" y="394" text-anchor="middle" font-size="14" font-weight="700" fill="#1a7f37">✓ 通过</text>
+
+    <!-- 记忆对比 -->
+    <g font-size="13">
+      <rect x="600" y="418" width="430" height="112" rx="10" fill="#f6f8fa"/>
+      <text x="614" y="442" font-weight="700">两种记忆的区别</text>
+      <text x="614" y="466"><tspan fill="#2f6fde" font-weight="700">短期记忆</tspan>：本次的“想 → 做 → 看”。在上下文里，下次清空。</text>
+      <text x="614" y="490"><tspan fill="#9a6700" font-weight="700">长期记忆</tspan>：反思列表。也在上下文里，跨尝试保留。</text>
+      <text x="614" y="514" fill="#59636e" font-size="12">注：上下文有限，论文只保留最近 1–3 条反思。</text>
+    </g>
+  </svg>
+
+  <div class="calls">
+    <h2>三个角色 = 三次独立的调用</h2>
+    <p class="lead"><b>一个模型，三种提示词，三个上下文。</b>三者可以是同一个 LLM（早期论文“全靠提示词”），也可以不是。它们不共享上下文，只靠传文字连接。两种记忆只放在执行者的上下文里。</p>
+    <div class="cards">
+      <div class="card actor"><div class="hd">执行者 Actor</div><div class="bd">
+        <div class="row"><span class="k">是什么</span><span>原来做任务的 LLM（如 GPT-4）+ ReAct 提示</span></div>
+        <div class="row"><span class="k">输入</span><span>任务 + 反思列表 + 本次轨迹</span></div>
+        <div class="row"><span class="k">输出</span><span>下一个动作</span></div>
+        <div class="tags"><span class="tag no">✗ 规则代码</span><span class="tag yes">✓ 换更强的模型</span></div>
+        <div class="why">要读懂反思文字，才能改变做法。</div>
+      </div></div>
+      <div class="card eval"><div class="hd">评估者 Evaluator</div><div class="bd">
+        <div class="row"><span class="k">是什么</span><span>判卷：LLM 或规则</span></div>
+        <div class="row"><span class="k">输入</span><span>本次轨迹</span></div>
+        <div class="row"><span class="k">输出</span><span>成功 / 失败</span></div>
+        <div class="tags"><span class="tag yes">✓ 规则代码</span><span class="tag yes">✓ 换模型</span></div>
+        <div class="why">只要给出对错，例如跑单元测试。</div>
+      </div></div>
+      <div class="card sr"><div class="hd">自我反思 Self-reflection</div><div class="bd">
+        <div class="row"><span class="k">是什么</span><span>写错题分析的 LLM</span></div>
+        <div class="row"><span class="k">输入</span><span>轨迹 + 评估结果 + 外部反馈</span></div>
+        <div class="row"><span class="k">输出</span><span>一段反思文字</span></div>
+        <div class="tags"><span class="tag no">✗ 规则代码</span><span class="tag yes">✓ 换模型</span></div>
+        <div class="why">要写出自然语言的反思。</div>
+      </div></div>
+    </div>
+  </div>
+
+  <p class="src">来源：Shinn et al., Reflexion (arXiv:2303.11366) 图 2；CS329Z Lecture 6 p38–39。右侧括号题内容是示意；评估者可用规则代码一点来自原论文。</p>
+</div>
+</body>
+</html>

@@ -305,6 +305,9 @@ LLM 调用、与环境交互、拿回反馈，由 LLM 决定何时停止。除�
 
 核心洞见：把评估和反思变成执行者的「记忆」（上下文）。
 
+![Reflexion 图解：两个循环、两种记忆、三次独立调用](diagrams/reflexion.png)
+[交互版图解（HTML）](diagrams/reflexion.html)
+
 ![幻灯片 p39（中文）](slides-zh/p39.jpg)
 [英文原图 p39](slides/p39.jpg)
 
