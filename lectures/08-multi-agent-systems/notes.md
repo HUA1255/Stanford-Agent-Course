@@ -8,7 +8,7 @@
 > - Cemri et al., [Why Do Multi-Agent LLM Systems Fail?](https://arxiv.org/abs/2503.13657), 2025
 > - Kim et al., [Towards a Science of Scaling Agent Systems](https://arxiv.org/abs/2512.08296), 2025
 >
-> 同系列：[上一讲：Lecture 7 智能体记忆架构](../07-agent-memory-architectures/notes.md) · 下一讲：Lecture 9 优化（尚未整理）
+> 同系列：[上一讲：Lecture 7 智能体记忆架构](../07-agent-memory-architectures/notes.md) · [下一讲：Lecture 9 优化](../09-optimization/notes.md)
 > 学习仓库：`~/Claude/Stanford-Agent-Course/lectures/08-multi-agent-systems/`
 >
 > 说明：转录稿是本地语音识别的英文原声。最后的案例研究（p83–89，Anthropic 用智能体群体构建 C 编译器）课上没时间讲，讲者说幻灯片在课程网站上；笔记里这一部分只依据幻灯片。
