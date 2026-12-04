@@ -504,6 +504,9 @@ OpenHands 是 CMU Graham Neubig 的项目（也是创业公司），用**事件�
 - 一切按原样保存，日志可以只追加。后面讲的压缩、删观察，改的只是**渲染给 LLM 的方式**，日志本身不动。
 - 因为不断写日志，可以挂**钩子**：例如收到 LLM 回复就触发另一个工具调用，外部观察者也能监控系统。
 
+![事件日志图解：日志 → render() → 上下文，以及三种渲染策略](diagrams/event-log-render.png)
+[交互版图解（HTML）](diagrams/event-log-render.html)
+
 ### 5. 记忆卸载：MemGPT（p64）
 
 ![幻灯片 p64（中文）](slides-zh/p64.jpg)
