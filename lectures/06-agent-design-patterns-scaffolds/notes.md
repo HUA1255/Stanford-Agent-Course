@@ -177,6 +177,9 @@
 ![幻灯片 p24（中文）](slides-zh/p24.jpg)
 [英文原图 p24](slides/p24.jpg)
 
+![STORM 图解：三种机器人、调研、并行化、课堂提问](diagrams/storm.png)
+[交互版图解（HTML）](diagrams/storm.html)
+
 | 部分 | 对应模式 | 理由 |
 |---|---|---|
 | 生成多个视角，各自独立走后续流程 | 编排者-工作者* | 视角数量由 LLM 决定（代码里有上限超参数） |
@@ -235,6 +238,9 @@ Archon 是推理时技术的**架构搜索框架**。讲者认为它把前面的
 
 ![幻灯片 p28（中文）](slides-zh/p28.jpg)
 [英文原图 p28](slides/p28.jpg)
+
+![Archon 图解：架构搜索、跟一道题走一遍、架构与答案两层输出](diagrams/archon.png)
+[交互版图解（HTML）](diagrams/archon.html)
 
 **搜出来的数学架构**：GPT-4o、Llama 3.1 405B、Qwen 2.5 72B、Wizard 8x22B 各采样 5 个（共 20 个候选）→ Claude 3.5 Sonnet 批评每个候选 → Claude 3.5 Sonnet 重排 → 分组交给 4 个融合器 → GPT-4o 验证并纠正 → 最后一个融合器（Claude 3.5 Sonnet）输出单个答案。图里融合器旁的模型名是**做融合的模型**，不是被融合的输出来源。
 

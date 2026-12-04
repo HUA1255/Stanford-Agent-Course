@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>STORM 图解</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: #1f2328;
+    font: 14px/1.6 -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
+  .figure { width: 1080px; margin: 0 auto; padding: 22px 20px 20px; }
+  h1 { font-size: 21px; margin: 0 0 2px; }
+  .sub { color: #59636e; margin: 0 0 10px; }
+  h2 { font-size: 16px; margin: 18px 0 8px; }
+  svg.main { width: 1040px; height: auto; display: block; }
+  .bots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .bot { display: grid; grid-template-columns: 52px 1fr; gap: 10px; align-items: center; border: 1.5px solid #d0d7de; border-radius: 12px; padding: 8px 12px; }
+  .bot svg { width: 52px; height: 52px; }
+  .bot b { display: block; font-size: 14.5px; }
+  .bot span { font-size: 12.5px; color: #59636e; }
+  .pats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; }
+  .pat { display: flex; gap: 8px; align-items: baseline; font-size: 13px; }
+  .pill { flex: none; font-size: 12.5px; font-weight: 700; border-radius: 999px; padding: 0 10px; border: 1.5px dashed; }
+  .flow { display: flex; align-items: center; flex-wrap: nowrap; }
+  .flow .a { width: 26px; text-align: center; color: #6e7781; font-size: 18px; flex: none; }
+  .bx { flex: none; border: 1.5px solid; border-radius: 8px; padding: 5px 9px; font-size: 12.5px; text-align: center; line-height: 1.45; }
+  .bx b { display: block; font-size: 13px; }
+  .llm { border-color: #1a7f37; background: #dafbe1; }
+  .prg { border-color: #6e7781; background: #f6f8fa; }
+  .tp  { border-color: #d1650f; background: #fff1e5; }
+  .res { border-color: #8250df; background: #f1ebfd; }
+  .panel { border: 1.5px solid #d0d7de; border-radius: 12px; padding: 10px 14px; }
+  .note { font-size: 12.5px; color: #59636e; margin-top: 8px; }
+  .lane { display: grid; grid-template-columns: 70px 1fr; align-items: center; gap: 8px; padding: 6px 0; }
+  .lane .lb { font-weight: 700; font-size: 13px; }
+  .qa { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .bars { font-size: 12.5px; }
+  .bars .r { display: grid; grid-template-columns: 112px 1fr 46px; align-items: center; gap: 6px; margin: 3px 0; }
+  .bars .bar { height: 14px; border-radius: 3px; }
+  .src { margin-top: 12px; font-size: 12px; color: #8c959f; }
+</style>
+</head>
+<body>
+<div class="figure">
+  <h1>STORM：自动写一篇带引用的维基百科式文章</h1>
+  <p class="sub">CS329Z 第 6 讲 p21–25。输入一个主题（例：2024 花莲地震），先生成大纲，再按大纲写文章。下图是大纲阶段。</p>
+
+  <svg class="main" viewBox="0 0 1040 500" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, PingFang SC, sans-serif" font-size="13" text-anchor="middle">
+    <defs>
+      <marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6e7781"/></marker>
+      <symbol id="bot" viewBox="0 0 40 40">
+        <line x1="20" y1="3" x2="20" y2="10" stroke="currentColor" stroke-width="2"/>
+        <circle cx="20" cy="3" r="2.6" fill="currentColor"/>
+        <rect x="5" y="10" width="30" height="25" rx="8" fill="currentColor"/>
+        <circle cx="14" cy="20" r="3" fill="#fff"/><circle cx="26" cy="20" r="3" fill="#fff"/>
+        <path d="M14,27 Q20,31 26,27" stroke="#fff" stroke-width="2" fill="none"/>
+      </symbol>
+    </defs>
+
+    <!-- 模式外框（在最底层） -->
+    <rect x="10" y="22" width="146" height="124" rx="12" fill="none" stroke="#d1650f" stroke-width="2" stroke-dasharray="7 4"/>
+    <rect x="10" y="6" width="56" height="20" rx="10" fill="#fff" stroke="#d1650f" stroke-width="1.5"/>
+    <text x="38" y="20" font-size="12" font-weight="700" fill="#d1650f">提示链</text>
+
+    <rect x="176" y="22" width="690" height="236" rx="14" fill="none" stroke="#8250df" stroke-width="2" stroke-dasharray="7 4"/>
+    <rect x="740" y="6" width="126" height="20" rx="10" fill="#fff" stroke="#8250df" stroke-width="1.5"/>
+    <text x="803" y="20" font-size="12" font-weight="700" fill="#8250df">编排者-工作者*</text>
+
+    <rect x="176" y="278" width="556" height="170" rx="14" fill="none" stroke="#0969da" stroke-width="2" stroke-dasharray="7 4"/>
+    <rect x="186" y="286" width="60" height="20" rx="10" fill="#fff" stroke="#0969da" stroke-width="1.5"/>
+    <text x="216" y="300" font-size="12" font-weight="700" fill="#0969da">并行化</text>
+
+    <!-- 左：主题、调研 -->
+    <rect x="20" y="34" width="126" height="36" rx="18" fill="#fff1e5" stroke="#d1650f" stroke-width="1.5"/>
+    <text x="83" y="57" font-weight="700">主题 t</text>
+    <path d="M83,70 V100" stroke="#6e7781" stroke-width="1.5" fill="none" marker-end="url(#m)"/>
+    <text x="112" y="90" font-size="12" fill="#59636e">① 调研</text>
+    <rect x="20" y="102" width="126" height="34" rx="6" fill="#f6f8fa" stroke="#6e7781" stroke-width="1.5"/>
+    <text x="83" y="124">相关文章的目录</text>
+    <path d="M146,119 H186" stroke="#6e7781" stroke-width="1.5" fill="none" marker-end="url(#m)"/>
+
+    <!-- 视角 -->
+    <text x="262" y="44" font-size="12" fill="#59636e">② 找视角</text>
+    <g font-size="12.5" text-anchor="start">
+      <rect x="188" y="52" width="150" height="38" rx="8" fill="#fff" stroke="#afb8c1"/>
+      <use href="#bot" x="194" y="56" width="30" height="30" style="color:#8c959f"/><text x="230" y="76">P1 地震学家</text>
+      <rect x="188" y="100" width="150" height="38" rx="8" fill="#fff" stroke="#afb8c1"/>
+      <use href="#bot" x="194" y="104" width="30" height="30" style="color:#8c959f"/><text x="230" y="124">P2 当地居民</text>
+      <rect x="188" y="148" width="150" height="38" rx="8" fill="#fff" stroke="#afb8c1"/>
+      <use href="#bot" x="194" y="152" width="30" height="30" style="color:#8c959f"/><text x="230" y="172">P3 政府官员</text>
+      <rect x="188" y="196" width="150" height="30" rx="8" fill="#fff" stroke="#afb8c1" stroke-dasharray="4 3"/>
+      <text x="200" y="216" fill="#8250df">…… 共 N 个（LLM 定）</text>
+    </g>
+    <g stroke="#6e7781" stroke-width="1.5" fill="none">
+      <path d="M338,71 H366" marker-end="url(#m)"/><path d="M338,119 H366" marker-end="url(#m)"/><path d="M338,167 H366" marker-end="url(#m)"/>
+    </g>
+
+    <!-- 对话面板（叠层表示 N 份） -->
+    <rect x="384" y="46" width="470" height="200" rx="12" fill="#f6f8fa" stroke="#afb8c1"/>
+    <rect x="377" y="41" width="470" height="200" rx="12" fill="#f6f8fa" stroke="#afb8c1"/>
+    <rect x="370" y="36" width="470" height="200" rx="12" fill="#f3fbf5" stroke="#1a7f37" stroke-width="1.5"/>
+    <rect x="452" y="44" width="306" height="20" rx="10" fill="#fff" stroke="#1a7f37" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <text x="605" y="58" font-size="12" font-weight="700" fill="#1a7f37">近似「评估者-优化者」：一问一答的循环</text>
+
+    <use href="#bot" x="398" y="84" width="60" height="60" style="color:#2f6fde"/>
+    <text x="428" y="160" font-weight="700">维基作者</text>
+    <text x="428" y="176" font-size="12" fill="#59636e">戴上视角 Pi</text>
+    <text x="428" y="214" font-size="12" fill="#2f6fde">③ 读 + 提问</text>
+
+    <use href="#bot" x="608" y="84" width="60" height="60" style="color:#d1650f"/>
+    <text x="638" y="160" font-weight="700">专家</text>
+    <text x="638" y="176" font-size="12" fill="#59636e">会上网搜</text>
+
+    <path d="M464,96 C510,62 560,62 604,96" stroke="#2f6fde" stroke-width="2" fill="none" marker-end="url(#m)"/>
+    <text x="534" y="104" font-size="12.5" fill="#2f6fde">问题 q</text>
+    <path d="M604,134 C560,168 510,168 464,134" stroke="#1a7f37" stroke-width="2" fill="none" marker-end="url(#m)"/>
+    <text x="534" y="176" font-size="12.5" fill="#1a7f37">回答 a</text>
+
+    <g font-size="12.5" text-anchor="start" fill="#1f2328">
+      <text x="694" y="98">④ 拆成查询</text>
+      <text x="694" y="120">⑤ 搜索、筛选</text>
+      <text x="694" y="142">⑥ 综合成回答</text>
+    </g>
+    <text x="605" y="222" font-size="12" fill="#59636e">↻ 循环到作者说“谢谢”，或到轮数上限</text>
+
+    <!-- 搜索与参考文献 -->
+    <rect x="882" y="102" width="130" height="34" rx="6" fill="#f6f8fa" stroke="#6e7781" stroke-width="1.5"/>
+    <text x="947" y="124">搜索引擎</text>
+    <path d="M790,119 H880" stroke="#6e7781" stroke-width="1.5" fill="none" stroke-dasharray="4 3" marker-end="url(#m)"/>
+    <path d="M947,136 V300" stroke="#d4a72c" stroke-width="1.5" fill="none" stroke-dasharray="5 3" marker-end="url(#m)"/>
+    <text x="956" y="222" font-size="12" text-anchor="start" fill="#9a6700">可信来源</text>
+    <rect x="882" y="302" width="130" height="34" rx="6" fill="#fff4cf" stroke="#d4a72c" stroke-width="1.5"/>
+    <text x="947" y="324" font-weight="700">参考文献 R</text>
+
+    <!-- 汇集 -->
+    <path d="M605,246 V290" stroke="#6e7781" stroke-width="2.5" fill="none" marker-end="url(#m)"/>
+    <text x="634" y="272" font-size="12" fill="#59636e">汇集</text>
+    <rect x="510" y="292" width="200" height="34" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/>
+    <text x="610" y="314">N 段对话 {C1 … CN}</text>
+
+    <!-- 直接生成分支 -->
+    <path d="M20,52 H6 V421 H186" stroke="#6e7781" stroke-width="1.5" fill="none" marker-end="url(#m)"/>
+    <text x="30" y="412" font-size="12" text-anchor="start" fill="#59636e">⑦ 直接生成</text>
+    <rect x="188" y="404" width="150" height="34" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/>
+    <text x="263" y="426">草稿大纲 O_D</text>
+
+    <!-- 精修 -->
+    <path d="M338,421 H490 V460" stroke="#6e7781" stroke-width="1.5" fill="none" marker-end="url(#m)"/>
+    <path d="M600,326 V460" stroke="#6e7781" stroke-width="1.5" fill="none" marker-end="url(#m)"/>
+    <text x="645" y="410" font-size="12" fill="#59636e">⑧ 精修</text>
+    <rect x="450" y="462" width="180" height="34" rx="6" fill="#ddf4ff" stroke="#0969da" stroke-width="1.5"/>
+    <text x="540" y="484" font-weight="700">最终大纲 O</text>
+
+    <!-- 写文章 -->
+    <path d="M630,479 H738" stroke="#6e7781" stroke-width="1.5" fill="none" marker-end="url(#m)"/>
+    <path d="M947,336 V479 H952" stroke="#d4a72c" stroke-width="1.5" fill="none" stroke-dasharray="5 3"/>
+    <rect x="740" y="462" width="212" height="34" rx="6" fill="#fff" stroke="#6e7781" stroke-width="1.5" stroke-dasharray="5 3"/>
+    <text x="846" y="484" font-size="12.5">⑨ 按大纲 + R 写全文（图里未画）</text>
+  </svg>
+
+  <h2>三种机器人</h2>
+  <div class="bots">
+    <div class="bot">
+      <svg viewBox="0 0 40 40"><use href="#bot" width="40" height="40" style="color:#8c959f"/></svg>
+      <div><b>视角 P（灰色那一堆）</b><span>不单独干活，是给作者用的“人设”：地震学家、居民……个数由 LLM 定。</span></div>
+    </div>
+    <div class="bot">
+      <svg viewBox="0 0 40 40"><use href="#bot" width="40" height="40" style="color:#2f6fde"/></svg>
+      <div><b>维基作者（蓝）</b><span>戴上一个视角，读资料，提出这个视角关心的问题。</span></div>
+    </div>
+    <div class="bot">
+      <svg viewBox="0 0 40 40"><use href="#bot" width="40" height="40" style="color:#d1650f"/></svg>
+      <div><b>专家（橙）</b><span>拿到问题就上网搜、筛掉不可信的来源，综合出回答，并留下引用。</span></div>
+    </div>
+  </div>
+
+  <h2>体现的设计模式</h2>
+  <div class="pats">
+    <div class="pat"><span class="pill" style="border-color:#d1650f;color:#d1650f">提示链</span>主题 → 调研 → 找视角，一串依次的调用</div>
+    <div class="pat"><span class="pill" style="border-color:#8250df;color:#8250df">编排者-工作者*</span>视角个数由 LLM 定，每个视角独立走一遍对话</div>
+    <div class="pat"><span class="pill" style="border-color:#1a7f37;color:#1a7f37">近似评估者-优化者</span>作者提问 → 专家回答 → 作者再问下一题</div>
+    <div class="pat"><span class="pill" style="border-color:#0969da;color:#0969da">并行化</span>“直接生成”和“多视角对话”两条分支写死，最后汇合</div>
+  </div>
+
+
+  <h2>① 调研在做什么：借“同类文章写了哪些方面”，想出视角</h2>
+  <div class="panel">
+    <div class="flow">
+      <div class="bx tp"><b>主题 t</b>2024 花莲地震</div><div class="a">→</div>
+      <div class="bx llm"><b>LLM 调用 1</b>列出相关主题<br><span style="color:#59636e">其他大地震、台湾地震带……</span></div><div class="a">→</div>
+      <div class="bx prg"><b>程序</b>去维基百科<br>只取这些文章的<b style="display:inline">目录</b></div><div class="a">→</div>
+      <div class="bx llm"><b>LLM 调用 2</b>看这些目录，<br>列出 N 个视角</div><div class="a">→</div>
+      <div class="bx res"><b>P1 … PN</b>地震学家、居民、官员……</div>
+    </div>
+    <div class="note">调研的是<b>别的相关主题</b>，不是要写的这篇；只借目录（同类文章通常写哪些方面），不抄内容。正文要用的资料，后面由专家上网搜。上一步的输出填进下一步的提示词 → 所以是<b style="color:#d1650f">提示链</b>。</div>
+  </div>
+
+  <h2>图里的“并行化”：两条写死的分支，互不依赖，最后汇合</h2>
+  <div class="panel">
+    <div class="lane"><div class="lb" style="color:#59636e">分支 A</div>
+      <div class="flow"><div class="bx tp" style="width:90px"><b>主题 t</b></div><div class="a">→</div>
+        <div class="bx llm" style="width:200px"><b>1 次调用</b>只凭模型自己的知识</div><div class="a">→</div>
+        <div class="bx llm" style="width:150px"><b>草稿大纲 O_D</b></div>
+        <div class="note" style="margin:0 0 0 12px">快，但窄：模型知道什么就写什么</div></div></div>
+    <div class="lane"><div class="lb" style="color:#59636e">分支 B</div>
+      <div class="flow"><div class="bx tp" style="width:90px"><b>主题 t</b></div><div class="a">→</div>
+        <div class="bx llm" style="width:200px"><b>调研 + N 段对话</b>多视角，上网搜</div><div class="a">→</div>
+        <div class="bx llm" style="width:150px"><b>{C1 … CN}</b></div>
+        <div class="note" style="margin:0 0 0 12px">慢，但广：有多个视角和真实资料</div></div></div>
+    <div class="flow" style="margin:6px 0 0 78px">
+      <div class="note" style="margin:0;width:340px">A 和 B 都只需要主题 t → 可以同时跑</div><div class="a">→</div>
+      <div class="bx llm"><b>⑧ 精修：1 次调用</b>读 O_D + 全部对话</div><div class="a">→</div>
+      <div class="bx" style="border-color:#0969da;background:#ddf4ff"><b>最终大纲 O</b></div>
+    </div>
+    <div class="note">分支数 = 2，开发者写死 → <b style="color:#0969da">并行化（分段）</b>。对比：视角数 = N，LLM 运行时才定 → <b style="color:#8250df">编排者-工作者</b>。</div>
+  </div>
+
+  <h2>课堂提问：为什么不直接走分支 A，生成大纲就写？</h2>
+  <div class="qa">
+    <div class="panel">
+      <div style="font-size:13px"><b>提问（00:19:37）</b>直接生成草稿大纲不就行了，为什么还要走右边那一大套？</div>
+      <div style="font-size:13px;margin-top:6px"><b>讲者（00:19:54）</b>论文结果表明，走右边能得到<b>更多样的视角</b>，文章好很多。目的就是引入多样性、拿到更广的视角。</div>
+      <div class="note">注：讲者在 00:24:06 讲结果时又提到这个问题：可以把大纲阶段去掉做对比（右图第 2 行）。</div>
+    </div>
+    <div class="panel bars">
+      <div style="font-weight:700;margin-bottom:4px">p25 结果：和人写的维基文章比（越高越好）</div>
+      <div class="muted" style="color:#59636e">ROUGE-1（用词重合）</div>
+      <div class="r"><span>直接生成</span><div class="bar" style="width:56%;background:#afb8c1"></div><span>25.62</span></div>
+      <div class="r"><span>STORM 去掉大纲</span><div class="bar" style="width:58%;background:#afb8c1"></div><span>26.77</span></div>
+      <div class="r"><span><b>STORM</b></span><div class="bar" style="width:100%;background:#0969da"></div><span><b>45.82</b></span></div>
+      <div style="color:#59636e;margin-top:4px">实体召回（覆盖了多少人写文章里的人名、地名等）</div>
+      <div class="r"><span>直接生成</span><div class="bar" style="width:36%;background:#afb8c1"></div><span>5.08</span></div>
+      <div class="r"><span>STORM 去掉大纲</span><div class="bar" style="width:52%;background:#afb8c1"></div><span>7.39</span></div>
+      <div class="r"><span><b>STORM</b></span><div class="bar" style="width:100%;background:#0969da"></div><span><b>14.10</b></span></div>
+    </div>
+  </div>
+  <p class="src">来源：CS329Z Lecture 6 p23–25；Shao et al., STORM（arXiv:2402.14207）图。* 讲者说这里也很像并行化：分支是同一套流程，只是数量由 LLM 定。具体视角名称是示意。① 调研的细节（相关主题、只取目录）和 ⑧ 精修的输入来自 STORM 论文，课上只说了“搜相关文章、找视角”。</p>
+</div>
+</body>
+</html>
