@@ -104,6 +104,9 @@
 ![幻灯片 p15（中文）](slides-zh/p15.jpg)
 [英文原图 p15](slides/p15.jpg)
 
+![五种工作流模式图解：一览、并行化 vs 编排者-工作者、LLM 调用 vs 子智能体](diagrams/workflow-patterns.png)
+[交互版图解（HTML）](diagrams/workflow-patterns.html)
+
 ### 1. 提示链 Prompt Chaining（p16）
 
 ![幻灯片 p16（中文）](slides-zh/p16.jpg)

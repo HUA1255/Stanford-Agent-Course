@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>五种工作流模式图解</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: #1f2328;
+    font: 14px/1.6 -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
+  .figure { width: 1080px; margin: 0 auto; padding: 22px 20px 20px; }
+  h1 { font-size: 21px; margin: 0 0 2px; }
+  .sub { color: #59636e; margin: 0 0 6px; }
+  h2 { font-size: 16px; margin: 22px 0 8px; }
+  .legend { display: flex; gap: 16px; font-size: 12.5px; color: #59636e; margin: 4px 0 8px; }
+  .legend span::before { content: ""; display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 5px; vertical-align: -2px; border: 1.5px solid var(--b); background: var(--f); }
+
+  .pat { display: grid; grid-template-columns: 300px 1fr; gap: 14px; align-items: center;
+         border: 1.5px solid #d0d7de; border-radius: 12px; padding: 8px 14px; margin-bottom: 8px; }
+  .pat .name { font-size: 15px; font-weight: 700; }
+  .pat .what { font-size: 13px; margin: 2px 0; }
+  .pat .who { font-size: 12px; display: inline-block; border-radius: 999px; padding: 0 8px; }
+  .dev { background: #eef1f4; color: #57606a; }
+  .llmd { background: #f1ebfd; color: #6639ba; }
+  .pat svg { width: 700px; height: auto; display: block; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .panel { border: 1.5px solid #d0d7de; border-radius: 12px; padding: 10px 14px; }
+  .panel h3 { margin: 0 0 4px; font-size: 15px; }
+  .panel svg { width: 100%; height: auto; display: block; }
+  .run { font-size: 12.5px; margin-top: 4px; }
+  .run b { color: #1f2328; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+  th, td { border: 1px solid #d0d7de; padding: 4px 10px; text-align: left; vertical-align: top; }
+  th { background: #f6f8fa; }
+  td:first-child { color: #59636e; white-space: nowrap; }
+  .hl { background: #fff8c5; }
+  .note { margin-top: 8px; padding: 6px 12px; border-left: 4px solid #d4a72c; background: #fffbea; font-size: 13px; border-radius: 0; }
+  .src { margin-top: 12px; font-size: 12px; color: #8c959f; }
+</style>
+</head>
+<body>
+<div class="figure">
+  <h1>五种工作流模式 · 并行化 vs 编排者-工作者 · LLM 调用 vs 子智能体</h1>
+  <p class="sub">CS329Z 第 6 讲 p15–20（Anthropic《Building effective agents》的分类）、p69（子智能体）。</p>
+
+  <h2>1. 五种模式一览</h2>
+  <div class="legend">
+    <span style="--b:#1a7f37;--f:#dafbe1">一次 LLM 调用</span>
+    <span style="--b:#8250df;--f:#f1ebfd">做判断或分派的一步</span>
+    <span style="--b:#6e7781;--f:#f6f8fa">程序代码</span>
+    <span style="--b:#d1650f;--f:#fff1e5">输入 / 输出</span>
+  </div>
+
+  <!-- 提示链 -->
+  <div class="pat">
+    <div><div class="name">① 提示链 Prompt Chaining</div>
+      <span class="who dev">步骤：开发者写死</span></div>
+    <svg viewBox="0 0 700 96" font-family="-apple-system, PingFang SC, sans-serif" font-size="13" text-anchor="middle">
+      <defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6e7781"/></marker></defs>
+      <g stroke="#6e7781" stroke-width="1.5" fill="none">
+        <path d="M70,40 H98" marker-end="url(#m)"/><path d="M190,40 H218" marker-end="url(#m)"/>
+        <path d="M290,40 H318" marker-end="url(#m)"/><path d="M410,40 H438" marker-end="url(#m)"/>
+        <path d="M530,40 H558" marker-end="url(#m)"/>
+        <path d="M255,56 V78 H318" stroke-dasharray="4 3" marker-end="url(#m)"/>
+      </g>
+      <rect x="10" y="26" width="60" height="28" rx="14" fill="#fff1e5" stroke="#d1650f" stroke-width="1.5"/><text x="40" y="45">输入</text>
+      <rect x="100" y="24" width="90" height="32" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/><text x="145" y="45">LLM 1</text>
+      <rect x="220" y="24" width="70" height="32" rx="6" fill="#f6f8fa" stroke="#6e7781" stroke-width="1.5"/><text x="255" y="45">关卡</text>
+      <rect x="320" y="24" width="90" height="32" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/><text x="365" y="45">LLM 2</text>
+      <rect x="440" y="24" width="90" height="32" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/><text x="485" y="45">LLM 3</text>
+      <rect x="560" y="26" width="60" height="28" rx="14" fill="#fff1e5" stroke="#d1650f" stroke-width="1.5"/><text x="590" y="45">输出</text>
+      <rect x="320" y="66" width="60" height="24" rx="12" fill="#ffebe9" stroke="#cf222e" stroke-width="1.2"/><text x="350" y="83" font-size="12">退出</text>
+      <text x="282" y="74" font-size="11.5" fill="#cf222e">不合格</text>
+    </svg>
+  </div>
+
+  <!-- 路由 -->
+  <div class="pat">
+    <div><div class="name">② 路由 Routing</div>
+      <span class="who llmd">走哪条：LLM 判断</span> <span class="who dev">有哪些分支：开发者写死</span></div>
+    <svg viewBox="0 0 700 96" font-family="-apple-system, PingFang SC, sans-serif" font-size="13" text-anchor="middle">
+      <g stroke="#6e7781" stroke-width="1.5" fill="none">
+        <path d="M70,48 H98" marker-end="url(#m)"/>
+        <path d="M190,48 C220,48 220,16 248,16" stroke-dasharray="4 3" marker-end="url(#m)"/>
+        <path d="M190,48 H248" stroke="#8250df" stroke-width="2.5" marker-end="url(#m)"/>
+        <path d="M190,48 C220,48 220,80 248,80" stroke-dasharray="4 3" marker-end="url(#m)"/>
+        <path d="M368,48 H438" stroke="#8250df" stroke-width="2.5" marker-end="url(#m)"/>
+      </g>
+      <rect x="10" y="34" width="60" height="28" rx="14" fill="#fff1e5" stroke="#d1650f" stroke-width="1.5"/><text x="40" y="53">输入</text>
+      <rect x="100" y="32" width="90" height="32" rx="6" fill="#f1ebfd" stroke="#8250df" stroke-width="1.5"/><text x="145" y="53">路由器</text>
+      <rect x="250" y="4" width="118" height="24" rx="6" fill="#fff" stroke="#afb8c1" stroke-dasharray="4 3"/><text x="309" y="21" font-size="12" fill="#8c959f">退款：提示词 A</text>
+      <rect x="250" y="36" width="118" height="24" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/><text x="309" y="53" font-size="12">技术：提示词 B</text>
+      <rect x="250" y="68" width="118" height="24" rx="6" fill="#fff" stroke="#afb8c1" stroke-dasharray="4 3"/><text x="309" y="85" font-size="12" fill="#8c959f">一般：小模型</text>
+      <rect x="440" y="34" width="60" height="28" rx="14" fill="#fff1e5" stroke="#d1650f" stroke-width="1.5"/><text x="470" y="53">输出</text>
+      
+    </svg>
+  </div>
+
+  <!-- 并行化 -->
+  <div class="pat">
+    <div><div class="name">③ 并行化 Parallelization</div>
+      <span class="who dev">分几路、每路做什么：开发者写死</span></div>
+    <svg viewBox="0 0 700 96" font-family="-apple-system, PingFang SC, sans-serif" font-size="13" text-anchor="middle">
+      <g stroke="#6e7781" stroke-width="1.5" fill="none">
+        <path d="M70,48 C95,48 95,16 118,16" marker-end="url(#m)"/><path d="M70,48 H118" marker-end="url(#m)"/><path d="M70,48 C95,48 95,80 118,80" marker-end="url(#m)"/>
+        <path d="M240,16 C265,16 265,48 288,48" marker-end="url(#m)"/><path d="M240,48 H288" marker-end="url(#m)"/><path d="M240,80 C265,80 265,48 288,48" marker-end="url(#m)"/>
+        <path d="M380,48 H418" marker-end="url(#m)"/>
+      </g>
+      <rect x="10" y="34" width="60" height="28" rx="14" fill="#fff1e5" stroke="#d1650f" stroke-width="1.5"/><text x="40" y="53">输入</text>
+      <rect x="120" y="4" width="120" height="24" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/><text x="180" y="21" font-size="12">LLM：安全检查</text>
+      <rect x="120" y="36" width="120" height="24" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/><text x="180" y="53" font-size="12">LLM：生成回答</text>
+      <rect x="120" y="68" width="120" height="24" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/><text x="180" y="85" font-size="12">LLM：查格式</text>
+      <rect x="290" y="32" width="90" height="32" rx="6" fill="#f6f8fa" stroke="#6e7781" stroke-width="1.5"/><text x="335" y="53">聚合器</text>
+      <rect x="420" y="34" width="60" height="28" rx="14" fill="#fff1e5" stroke="#d1650f" stroke-width="1.5"/><text x="450" y="53">输出</text>
+      
+      
+    </svg>
+  </div>
+
+  <!-- 编排者-工作者 -->
+  <div class="pat">
+    <div><div class="name">④ 编排者-工作者 Orchestrator-Workers</div>
+      <span class="who llmd">分几路、每路做什么：LLM 运行时决定</span></div>
+    <svg viewBox="0 0 700 96" font-family="-apple-system, PingFang SC, sans-serif" font-size="13" text-anchor="middle">
+      <g stroke="#6e7781" stroke-width="1.5" fill="none">
+        <path d="M70,48 H98" marker-end="url(#m)"/>
+        <path d="M190,48 C215,48 215,16 238,16" marker-end="url(#m)"/><path d="M190,48 H238" marker-end="url(#m)"/><path d="M190,48 C215,48 215,80 238,80" marker-end="url(#m)"/>
+        <path d="M360,16 C385,16 385,48 408,48" marker-end="url(#m)"/><path d="M360,48 H408" marker-end="url(#m)"/><path d="M360,80 C385,80 385,48 408,48" marker-end="url(#m)"/>
+        <path d="M500,48 H528" marker-end="url(#m)"/>
+      </g>
+      <rect x="10" y="34" width="60" height="28" rx="14" fill="#fff1e5" stroke="#d1650f" stroke-width="1.5"/><text x="40" y="53">输入</text>
+      <rect x="100" y="32" width="90" height="32" rx="6" fill="#f1ebfd" stroke="#8250df" stroke-width="1.5"/><text x="145" y="53">编排者</text>
+      <rect x="240" y="4" width="120" height="24" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5" stroke-dasharray="5 3"/><text x="300" y="21" font-size="12">工作者：改 a.py</text>
+      <rect x="240" y="36" width="120" height="24" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5" stroke-dasharray="5 3"/><text x="300" y="53" font-size="12">工作者：改 b.py</text>
+      <rect x="240" y="68" width="120" height="24" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5" stroke-dasharray="5 3"/><text x="300" y="85" font-size="12">…… 共 N 个</text>
+      <rect x="410" y="32" width="90" height="32" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/><text x="455" y="53">合成器</text>
+      <rect x="530" y="34" width="60" height="28" rx="14" fill="#fff1e5" stroke="#d1650f" stroke-width="1.5"/><text x="560" y="53">输出</text>
+      <text x="648" y="53" font-size="12" fill="#6639ba">虚线 = 运行时才定</text>
+      
+    </svg>
+  </div>
+
+  <!-- 评估者-优化者 -->
+  <div class="pat">
+    <div><div class="name">⑤ 评估者-优化者 Evaluator-Optimizer</div>
+      <span class="who dev">循环结构：开发者写死</span> <span class="who llmd">通不通过：LLM 评审</span></div>
+    <svg viewBox="0 0 700 96" font-family="-apple-system, PingFang SC, sans-serif" font-size="13" text-anchor="middle">
+      <g stroke="#6e7781" stroke-width="1.5" fill="none">
+        <path d="M70,48 H98" marker-end="url(#m)"/>
+        <path d="M190,38 C220,20 250,20 278,38" marker-end="url(#m)"/>
+        <path d="M278,60 C250,78 220,78 192,60" stroke="#8250df" marker-end="url(#m)"/>
+        <path d="M370,48 H418" marker-end="url(#m)"/>
+      </g>
+      <rect x="10" y="34" width="60" height="28" rx="14" fill="#fff1e5" stroke="#d1650f" stroke-width="1.5"/><text x="40" y="53">输入</text>
+      <rect x="100" y="32" width="90" height="32" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/><text x="145" y="53">生成器</text>
+      <rect x="280" y="32" width="90" height="32" rx="6" fill="#f1ebfd" stroke="#8250df" stroke-width="1.5"/><text x="325" y="53">评估者</text>
+      <text x="234" y="16" font-size="12" fill="#59636e">答案</text>
+      <text x="234" y="92" font-size="12" fill="#6639ba">反馈：哪里要改</text>
+      <rect x="420" y="34" width="60" height="28" rx="14" fill="#fff1e5" stroke="#d1650f" stroke-width="1.5"/><text x="450" y="53">输出</text>
+      <text x="395" y="40" font-size="11.5" fill="#1a7f37">通过</text>
+      
+    </svg>
+  </div>
+
+  <h2>2. 并行化 vs 编排者-工作者：输入变了，分支变不变？</h2>
+  <div class="two">
+    <div class="panel">
+      <h3>③ 并行化 · <span style="color:#57606a">开发者写死</span></h3>
+      <svg viewBox="0 0 480 230" font-family="-apple-system, PingFang SC, sans-serif" font-size="12.5" text-anchor="middle">
+        <g stroke="#6e7781" stroke-width="1.5" fill="none">
+          <path d="M84,52 C110,52 110,20 134,20" marker-end="url(#m)"/><path d="M84,52 H134" marker-end="url(#m)"/><path d="M84,52 C110,52 110,84 134,84" marker-end="url(#m)"/>
+          <path d="M84,172 C110,172 110,140 134,140" marker-end="url(#m)"/><path d="M84,172 H134" marker-end="url(#m)"/><path d="M84,172 C110,172 110,204 134,204" marker-end="url(#m)"/>
+        </g>
+        <rect x="6" y="38" width="78" height="28" rx="14" fill="#fff1e5" stroke="#d1650f" stroke-width="1.5"/><text x="45" y="57">输入 A</text>
+        <rect x="6" y="158" width="78" height="28" rx="14" fill="#fff1e5" stroke="#d1650f" stroke-width="1.5"/><text x="45" y="177">输入 B</text>
+        <g fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5">
+          <rect x="136" y="8" width="104" height="24" rx="6"/><rect x="136" y="40" width="104" height="24" rx="6"/><rect x="136" y="72" width="104" height="24" rx="6"/>
+          <rect x="136" y="128" width="104" height="24" rx="6"/><rect x="136" y="160" width="104" height="24" rx="6"/><rect x="136" y="192" width="104" height="24" rx="6"/>
+        </g>
+        <text x="188" y="25">安全检查</text><text x="188" y="57">生成回答</text><text x="188" y="89">查格式</text>
+        <text x="188" y="145">安全检查</text><text x="188" y="177">生成回答</text><text x="188" y="209">查格式</text>
+        <text x="360" y="108" font-size="22" fill="#1a7f37">=</text>
+        <text x="360" y="132" font-size="13" fill="#57606a">永远 3 路，任务不变</text>
+      </svg>
+    </div>
+    <div class="panel">
+      <h3>④ 编排者-工作者 · <span style="color:#6639ba">LLM 运行时定</span></h3>
+      <svg viewBox="0 0 480 230" font-family="-apple-system, PingFang SC, sans-serif" font-size="12.5" text-anchor="middle">
+        <g stroke="#6e7781" stroke-width="1.5" fill="none">
+          <path d="M84,52 H104" marker-end="url(#m)"/>
+          <path d="M176,52 C196,52 196,36 214,36" marker-end="url(#m)"/><path d="M176,52 C196,52 196,68 214,68" marker-end="url(#m)"/>
+          <path d="M84,172 H104" marker-end="url(#m)"/>
+          <path d="M176,172 C196,172 196,128 214,128" marker-end="url(#m)"/><path d="M176,172 C196,172 196,150 214,150" marker-end="url(#m)"/><path d="M176,172 H214" marker-end="url(#m)"/><path d="M176,172 C196,172 196,194 214,194" marker-end="url(#m)"/><path d="M176,172 C196,172 196,216 214,216" marker-end="url(#m)"/>
+        </g>
+        <rect x="6" y="38" width="78" height="28" rx="14" fill="#fff1e5" stroke="#d1650f" stroke-width="1.5"/><text x="45" y="57">需求 A</text>
+        <rect x="6" y="158" width="78" height="28" rx="14" fill="#fff1e5" stroke="#d1650f" stroke-width="1.5"/><text x="45" y="177">需求 B</text>
+        <rect x="106" y="38" width="70" height="28" rx="6" fill="#f1ebfd" stroke="#8250df" stroke-width="1.5"/><text x="141" y="57">编排者</text>
+        <rect x="106" y="158" width="70" height="28" rx="6" fill="#f1ebfd" stroke="#8250df" stroke-width="1.5"/><text x="141" y="177">编排者</text>
+        <g fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5" stroke-dasharray="5 3">
+          <rect x="216" y="26" width="92" height="20" rx="5"/><rect x="216" y="58" width="92" height="20" rx="5"/>
+          <rect x="216" y="118" width="92" height="20" rx="5"/><rect x="216" y="140" width="92" height="20" rx="5"/><rect x="216" y="162" width="92" height="20" rx="5"/><rect x="216" y="184" width="92" height="20" rx="5"/><rect x="216" y="206" width="92" height="20" rx="5"/>
+        </g>
+        <g font-size="11.5"><text x="262" y="40">改 login.py</text><text x="262" y="72">改 form.html</text>
+        <text x="262" y="132">改 a.py</text><text x="262" y="154">改 b.py</text><text x="262" y="176">改 c.py</text><text x="262" y="198">改 d.py</text><text x="262" y="220">改 e.py</text></g>
+        <text x="400" y="58" font-size="14" fill="#6639ba">2 路</text>
+        <text x="400" y="178" font-size="14" fill="#6639ba">5 路</text>
+        <text x="400" y="110" font-size="22" fill="#6639ba">≠</text>
+      </svg>
+    </div>
+  </div>
+
+  <h2>3. 方框里的“LLM 调用”vs 子智能体</h2>
+  <div class="two">
+    <div class="panel">
+      <h3>一次 LLM 调用</h3>
+      <svg viewBox="0 0 480 100" font-family="-apple-system, PingFang SC, sans-serif" font-size="13" text-anchor="middle">
+        <g stroke="#6e7781" stroke-width="1.5" fill="none"><path d="M110,46 H168" marker-end="url(#m)"/><path d="M310,46 H368" marker-end="url(#m)"/></g>
+        <rect x="10" y="30" width="100" height="32" rx="6" fill="#fff1e5" stroke="#d1650f" stroke-width="1.5"/><text x="60" y="51">提示词</text>
+        <rect x="170" y="26" width="140" height="40" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/><text x="240" y="51">LLM</text>
+        <rect x="370" y="30" width="100" height="32" rx="6" fill="#fff1e5" stroke="#d1650f" stroke-width="1.5"/><text x="420" y="51">回答</text>
+        <text x="240" y="90" font-size="12.5" fill="#59636e">问一次，答一次，结束</text>
+      </svg>
+    </div>
+    <div class="panel">
+      <h3>子智能体</h3>
+      <svg viewBox="0 0 480 100" font-family="-apple-system, PingFang SC, sans-serif" font-size="13" text-anchor="middle">
+        <g stroke="#6e7781" stroke-width="1.5" fill="none"><path d="M80,46 H108" marker-end="url(#m)"/><path d="M372,46 H398" marker-end="url(#m)"/></g>
+        <rect x="4" y="30" width="76" height="32" rx="6" fill="#fff1e5" stroke="#d1650f" stroke-width="1.5"/><text x="42" y="51">子任务</text>
+        <rect x="110" y="6" width="262" height="78" rx="10" fill="#f6f8fa" stroke="#1a7f37" stroke-width="1.5" stroke-dasharray="6 4"/>
+        <text x="241" y="22" font-size="11.5" fill="#1a7f37">自己的上下文</text>
+        <rect x="122" y="32" width="70" height="26" rx="6" fill="#dafbe1" stroke="#1a7f37"/><text x="157" y="50" font-size="12">LLM</text>
+        <rect x="206" y="32" width="70" height="26" rx="6" fill="#f6f8fa" stroke="#6e7781"/><text x="241" y="50" font-size="12">调工具</text>
+        <rect x="290" y="32" width="70" height="26" rx="6" fill="#f6f8fa" stroke="#6e7781"/><text x="325" y="50" font-size="12">看结果</text>
+        <g stroke="#6e7781" stroke-width="1.2" fill="none"><path d="M192,45 H204" marker-end="url(#m)"/><path d="M276,45 H288" marker-end="url(#m)"/><path d="M325,58 V72 H157 V60" marker-end="url(#m)"/></g>
+        <rect x="400" y="30" width="76" height="32" rx="6" fill="#fff1e5" stroke="#d1650f" stroke-width="1.5"/><text x="438" y="51">摘要</text>
+        <text x="241" y="98" font-size="12.5" fill="#59636e">自己循环多次，自己决定何时停</text>
+      </svg>
+    </div>
+  </div>
+  <svg viewBox="0 0 1040 70" style="width:1040px;margin-top:10px" font-family="-apple-system, PingFang SC, sans-serif" font-size="13" text-anchor="middle">
+    <rect x="300" y="18" width="110" height="32" rx="6" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/><text x="355" y="39">任一绿框</text>
+    <path d="M412,34 H520" stroke="#6e7781" stroke-width="1.5" fill="none" marker-end="url(#m)"/><text x="466" y="26" font-size="12" fill="#59636e">可以换成</text>
+    <rect x="522" y="10" width="220" height="48" rx="10" fill="#f6f8fa" stroke="#1a7f37" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="632" y="39">子智能体（↻ LLM ⇄ 工具）</text>
+  </svg>
+
+  <p class="src">来源：CS329Z Lecture 6 p15–20、p69–70；Anthropic《Building effective agents》。具体例子是示意。</p>
+</div>
+</body>
+</html>
