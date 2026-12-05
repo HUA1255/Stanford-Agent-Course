@@ -8,7 +8,7 @@
 > - Karpukhin et al., [Dense Passage Retrieval for Open-Domain Question Answering](https://arxiv.org/abs/2004.04906), EMNLP 2020
 > - Khattab & Zaharia, [ColBERT: Efficient and Effective Passage Search via Contextualized Late Interaction over BERT](https://arxiv.org/abs/2004.12832), SIGIR 2020
 >
-> 同系列：[上一讲：Lecture 2 面向智能体开发者的大模型](../02-llms-for-builders/notes.md) · 下一讲：Lecture 4 工具使用与函数调用（尚未整理）
+> 同系列：[上一讲：Lecture 2 面向智能体开发者的大模型](../02-llms-for-builders/notes.md) · [下一讲：Lecture 4 工具使用 —— 从 Toolformer 到 MCP](../04-tool-use-function-calling/notes.md)
 >
 > 说明：幻灯片右下角印的页码从 p21 起比 PDF 页序大 1（如 PDF 第 21 页印着 22）。本笔记一律用 **PDF 页序**。
 
