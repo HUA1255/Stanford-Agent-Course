@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Pi 架构设计图解</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: #1f2328;
+    font: 14px/1.6 -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
+  .figure { width: 1080px; margin: 0 auto; padding: 22px 20px 20px; }
+  h1 { font-size: 21px; margin: 0 0 2px; }
+  .sub { color: #59636e; margin: 0; }
+  h2 { font-size: 16px; margin: 20px 0 6px; }
+  h2 span { font-weight: 400; color: #59636e; font-size: 13px; margin-left: 6px; }
+  svg { width: 1040px; height: auto; display: block; }
+  .no { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 20px; font-size: 13.5px; }
+  .no div { display: flex; align-items: center; gap: 8px; }
+  .x { background: #ffebe9; border: 1px solid #cf222e; color: #a40e26; border-radius: 6px; padding: 1px 9px; text-decoration: line-through; white-space: nowrap; }
+  .y { background: #dafbe1; border: 1px solid #1a7f37; color: #116329; border-radius: 6px; padding: 1px 9px; white-space: nowrap; }
+  .ar { color: #6e7781; }
+  .map { display: flex; flex-wrap: wrap; gap: 8px; font-size: 13.5px; }
+  .map span { border-radius: 6px; padding: 2px 10px; border: 1px solid #1a7f37; background: #dafbe1; color: #116329; }
+  .map span.n { border-color: #cf222e; background: #ffebe9; color: #a40e26; }
+  .src { margin-top: 14px; font-size: 12px; color: #8c959f; }
+</style>
+</head>
+<body>
+<div class="figure">
+  <h1>Pi：极简智能体运行框架</h1>
+  <p class="sub">CS329Z 第 6 讲 p77–83 · 核心尽量小，其余交给扩展</p>
+
+  <h2>1. 分层结构</h2>
+  <svg viewBox="0 0 1040 330" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, PingFang SC, sans-serif" font-size="13">
+    <defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6e7781"/></marker></defs>
+    <!-- 入口 -->
+    <g text-anchor="middle">
+      <rect x="20" y="8" width="150" height="48" rx="8" fill="#f6f8fa" stroke="#8c959f"/><text x="95" y="28" font-weight="600">终端界面</text><text x="95" y="46" font-size="12" fill="#59636e">pi-tui 画界面</text>
+      <rect x="190" y="8" width="150" height="48" rx="8" fill="#f6f8fa" stroke="#8c959f"/><text x="265" y="28" font-weight="600">print / JSON</text><text x="265" y="46" font-size="12" fill="#59636e">脚本</text>
+      <rect x="360" y="8" width="150" height="48" rx="8" fill="#f6f8fa" stroke="#8c959f"/><text x="435" y="28" font-weight="600">RPC</text><text x="435" y="46" font-size="12" fill="#59636e">stdin / stdout</text>
+      <rect x="530" y="8" width="150" height="48" rx="8" fill="#f6f8fa" stroke="#8c959f"/><text x="605" y="28" font-weight="600">SDK</text><text x="605" y="46" font-size="12" fill="#59636e">进程内</text>
+    </g>
+    <line x1="350" y1="58" x2="350" y2="78" stroke="#6e7781" stroke-width="1.3" marker-end="url(#a1)"/>
+    <!-- coding-agent -->
+    <rect x="20" y="80" width="660" height="70" rx="10" fill="#e8f0fd" stroke="#2f6fde" stroke-width="1.5"/>
+    <text x="36" y="103" font-size="14.5" font-weight="700">pi-coding-agent</text>
+    <g text-anchor="middle" font-size="12.5">
+      <rect x="36" y="116" width="172" height="24" rx="6" fill="#fff" stroke="#d0d7de"/><text x="122" y="133">read · write · edit · bash</text>
+      <rect x="216" y="116" width="72" height="24" rx="6" fill="#fff" stroke="#d0d7de"/><text x="252" y="133">会话树</text>
+      <rect x="296" y="116" width="60" height="24" rx="6" fill="#fff" stroke="#d0d7de"/><text x="326" y="133">压缩</text>
+      <rect x="364" y="116" width="66" height="24" rx="6" fill="#fff" stroke="#d0d7de"/><text x="397" y="133">skills</text>
+      <rect x="438" y="116" width="100" height="24" rx="6" fill="#fff" stroke="#d0d7de"/><text x="488" y="133">AGENTS.md</text>
+      <rect x="546" y="116" width="118" height="24" rx="6" fill="#fff" stroke="#d0d7de"/><text x="605" y="133">提示 &lt; 1k token</text>
+    </g>
+    <line x1="350" y1="150" x2="350" y2="170" stroke="#6e7781" stroke-width="1.3" marker-end="url(#a1)"/>
+    <!-- agent-core -->
+    <rect x="20" y="172" width="660" height="62" rx="10" fill="#fbefff" stroke="#8250df" stroke-width="1.5"/>
+    <text x="36" y="195" font-size="14.5" font-weight="700">pi-agent-core</text>
+    <g text-anchor="middle" font-size="12.5">
+      <rect x="36" y="203" width="100" height="24" rx="6" fill="#fff" stroke="#d0d7de"/><text x="86" y="220">ReAct 循环</text>
+      <rect x="146" y="203" width="80" height="24" rx="6" fill="#fff" stroke="#d0d7de"/><text x="186" y="220">事件流</text>
+      <rect x="236" y="203" width="140" height="24" rx="6" fill="#fff" stroke="#d0d7de"/><text x="306" y="220">steer / followUp 队列</text>
+      <rect x="386" y="203" width="110" height="24" rx="6" fill="#fff" stroke="#d0d7de"/><text x="441" y="220">工具并行执行</text>
+    </g>
+    <line x1="350" y1="234" x2="350" y2="254" stroke="#6e7781" stroke-width="1.3" marker-end="url(#a1)"/>
+    <!-- pi-ai -->
+    <rect x="20" y="256" width="660" height="62" rx="10" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/>
+    <text x="36" y="279" font-size="14.5" font-weight="700">pi-ai</text>
+    <g text-anchor="middle" font-size="12.5">
+      <rect x="36" y="287" width="90" height="24" rx="6" fill="#fff" stroke="#d0d7de"/><text x="81" y="304">多家模型</text>
+      <rect x="136" y="287" width="60" height="24" rx="6" fill="#fff" stroke="#d0d7de"/><text x="166" y="304">流式</text>
+      <rect x="206" y="287" width="100" height="24" rx="6" fill="#fff" stroke="#d0d7de"/><text x="256" y="304">中途换模型</text>
+      <rect x="316" y="287" width="100" height="24" rx="6" fill="#fff" stroke="#d0d7de"/><text x="366" y="304">token / 费用</text>
+    </g>
+    <!-- 扩展 -->
+    <rect x="730" y="80" width="290" height="238" rx="10" fill="#fff8c5" stroke="#bf8700" stroke-width="1.5" stroke-dasharray="6 4"/>
+    <text x="746" y="103" font-size="14.5" font-weight="700">扩展（TypeScript）</text>
+    <g font-size="12.5">
+      <rect x="746" y="116" width="200" height="24" rx="6" fill="#fff" stroke="#d0d7de"/><text x="758" y="133">+ 工具 / 命令 / 模型</text>
+      <rect x="746" y="146" width="200" height="24" rx="6" fill="#fff" stroke="#d0d7de"/><text x="758" y="163">订阅事件</text>
+      <rect x="746" y="176" width="200" height="24" rx="6" fill="#fff" stroke="#cf222e"/><text x="758" y="193">拦截 tool_call</text>
+    </g>
+    <text x="746" y="232" font-size="12.5" fill="#59636e">↑ 子智能体 · 计划模式 · 权限</text>
+    <text x="746" y="252" font-size="12.5" fill="#59636e">　都从这里加</text>
+    <text x="746" y="300" font-size="12" fill="#9a6700">与 Pi 同等权限运行</text>
+    <line x1="728" y1="115" x2="684" y2="115" stroke="#bf8700" stroke-width="1.5" marker-end="url(#a1)"/>
+  </svg>
+
+  <h2>2. 智能体循环<span>ReAct；一次 bash 调用可以是整段脚本（CodeAct）</span></h2>
+  <svg viewBox="0 0 1040 192" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, PingFang SC, sans-serif" font-size="13.5">
+    <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6e7781"/></marker></defs>
+    <path d="M760 38 L760 20 L255 20 L255 36" fill="none" stroke="#6e7781" stroke-width="1.3" marker-end="url(#a2)"/>
+    <text x="508" y="13" font-size="12.5" fill="#59636e" text-anchor="middle">↻ 直到不再调工具</text>
+    <g text-anchor="middle" font-weight="600">
+      <rect x="20" y="40" width="120" height="50" rx="10" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.5"/><text x="80" y="70">输入</text>
+      <rect x="180" y="40" width="150" height="50" rx="10" fill="#e8f0fd" stroke="#2f6fde" stroke-width="1.5"/><text x="255" y="70">构建上下文</text>
+      <rect x="370" y="40" width="120" height="50" rx="10" fill="#fbefff" stroke="#8250df" stroke-width="1.5"/><text x="430" y="70">LLM</text>
+      <polygon points="520,65 580,35 640,65 580,95" fill="#ffebe9" stroke="#cf222e" stroke-width="1.5"/><text x="580" y="70">调工具？</text>
+      <rect x="690" y="40" width="140" height="50" rx="10" fill="#fff1e5" stroke="#e16f24" stroke-width="1.5"/><text x="760" y="70">执行工具</text>
+      <rect x="880" y="40" width="140" height="50" rx="10" fill="#e8f0fd" stroke="#2f6fde" stroke-width="1.5" stroke-dasharray="5 3"/><text x="950" y="70">写进会话树</text>
+      <rect x="520" y="140" width="120" height="40" rx="10" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.5"/><text x="580" y="165">结束</text>
+    </g>
+    <g stroke="#6e7781" stroke-width="1.3" marker-end="url(#a2)">
+      <line x1="140" y1="65" x2="178" y2="65"/><line x1="330" y1="65" x2="368" y2="65"/><line x1="490" y1="65" x2="518" y2="65"/>
+      <line x1="640" y1="65" x2="688" y2="65"/><line x1="830" y1="65" x2="878" y2="65"/><line x1="580" y1="95" x2="580" y2="138"/>
+    </g>
+    <text x="664" y="58" font-size="12.5" fill="#59636e" text-anchor="middle">是</text>
+    <text x="594" y="122" font-size="12.5" fill="#59636e">否</text>
+    <g font-size="12" text-anchor="middle">
+      <rect x="25" y="102" width="110" height="22" rx="11" fill="#fff" stroke="#8c959f"/><text x="80" y="117" fill="#59636e">steer 插话</text>
+      <rect x="205" y="102" width="100" height="22" rx="11" fill="#fff8c5" stroke="#d4a72c"/><text x="255" y="117" fill="#9a6700">压缩检查</text>
+      <rect x="710" y="102" width="100" height="22" rx="11" fill="#fff" stroke="#cf222e"/><text x="760" y="117" fill="#a40e26">扩展可拦截</text>
+      <rect x="700" y="132" width="120" height="22" rx="11" fill="#fff" stroke="#e16f24"/><text x="760" y="147" fill="#bc4c00">bash = 整段脚本</text>
+    </g>
+  </svg>
+
+  <h2>3. 会话树 → 上下文<span>持久事件日志 + 压缩</span></h2>
+  <svg viewBox="0 0 1040 300" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, PingFang SC, sans-serif">
+    <defs><marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6e7781"/></marker></defs>
+    <rect x="96" y="22" width="512" height="66" rx="10" fill="#fff8c5" fill-opacity="0.45" stroke="#d4a72c" stroke-dasharray="5 4"/>
+    <text x="352" y="110" font-size="12.5" fill="#9a6700" text-anchor="middle">写成摘要（原条目不删）</text>
+    <rect x="620" y="22" width="410" height="66" rx="10" fill="#dafbe1" stroke="#1a7f37" stroke-dasharray="5 4"/>
+    <text x="700" y="110" font-size="12.5" fill="#1a7f37" text-anchor="middle">原样保留</text>
+    <g font-size="12.5" text-anchor="middle">
+      <rect x="20" y="36" width="60" height="38" rx="8" fill="#fff" stroke="#8c959f"/><text x="50" y="60">header</text>
+      <rect x="108" y="36" width="52" height="38" rx="8" fill="#fff" stroke="#8c959f"/><text x="134" y="60">U1</text>
+      <rect x="182" y="36" width="52" height="38" rx="8" fill="#fff" stroke="#8250df"/><text x="208" y="60">A1</text>
+      <rect x="256" y="36" width="52" height="38" rx="8" fill="#fff" stroke="#e16f24"/><text x="282" y="60">T1</text>
+      <rect x="330" y="36" width="52" height="38" rx="8" fill="#fff" stroke="#8c959f"/><text x="356" y="60">U2</text>
+      <rect x="404" y="36" width="52" height="38" rx="8" fill="#fff" stroke="#8250df"/><text x="430" y="60">A2</text>
+      <rect x="478" y="36" width="52" height="38" rx="8" fill="#fff" stroke="#e16f24"/><text x="504" y="60">T2</text>
+      <rect x="552" y="36" width="44" height="38" rx="8" fill="#fff" stroke="#8250df"/><text x="574" y="60">A3</text>
+      <rect x="632" y="36" width="52" height="38" rx="8" fill="#fff" stroke="#1a7f37" stroke-width="2"/><text x="658" y="60">U4</text>
+      <rect x="706" y="36" width="52" height="38" rx="8" fill="#fff" stroke="#8250df"/><text x="732" y="60">A4</text>
+      <rect x="780" y="36" width="70" height="38" rx="8" fill="#fff8c5" stroke="#d4a72c" stroke-width="1.5"/><text x="815" y="60">压缩</text>
+      <rect x="872" y="36" width="64" height="38" rx="8" fill="#fff" stroke="#8c959f"/><text x="904" y="60">U5</text>
+      <rect x="958" y="36" width="64" height="38" rx="8" fill="#fff" stroke="#8250df" stroke-width="2.5"/><text x="990" y="60">A5</text>
+    </g>
+    <g stroke="#6e7781" stroke-width="1.2" marker-end="url(#a3)">
+      <line x1="80" y1="55" x2="106" y2="55"/><line x1="160" y1="55" x2="180" y2="55"/><line x1="234" y1="55" x2="254" y2="55"/>
+      <line x1="308" y1="55" x2="328" y2="55"/><line x1="382" y1="55" x2="402" y2="55"/><line x1="456" y1="55" x2="476" y2="55"/>
+      <line x1="530" y1="55" x2="550" y2="55"/><line x1="596" y1="55" x2="630" y2="55"/><line x1="684" y1="55" x2="704" y2="55"/>
+      <line x1="758" y1="55" x2="778" y2="55"/><line x1="850" y1="55" x2="870" y2="55"/><line x1="936" y1="55" x2="956" y2="55"/>
+    </g>
+    <text x="990" y="106" font-size="12" fill="#8250df" text-anchor="middle">当前叶子</text>
+    <path d="M815 36 C 815 6, 658 6, 658 33" fill="none" stroke="#d4a72c" stroke-width="1.3" stroke-dasharray="4 3" marker-end="url(#a3)"/>
+    <text x="740" y="14" font-size="12" fill="#9a6700" text-anchor="middle">firstKeptEntryId</text>
+    <path d="M208 74 L208 170 L250 170" fill="none" stroke="#6e7781" stroke-width="1.2" marker-end="url(#a3)"/>
+    <g font-size="12.5" text-anchor="middle">
+      <rect x="252" y="151" width="52" height="38" rx="8" fill="#fff" stroke="#8c959f" stroke-dasharray="4 3"/><text x="278" y="175">U2′</text>
+      <rect x="326" y="151" width="52" height="38" rx="8" fill="#fff" stroke="#8250df" stroke-dasharray="4 3"/><text x="352" y="175">A2′</text>
+    </g>
+    <line x1="304" y1="170" x2="324" y2="170" stroke="#6e7781" stroke-width="1.2" marker-end="url(#a3)"/>
+    <text x="396" y="175" font-size="12.5" fill="#59636e">旧分支：/tree 可跳回，不进上下文</text>
+    <!-- 发给 LLM -->
+    <text x="20" y="248" font-size="13.5" font-weight="600">发给 LLM</text>
+    <g font-size="13" text-anchor="middle">
+      <rect x="110" y="226" width="220" height="38" rx="8" fill="#f6f8fa" stroke="#8c959f"/><text x="220" y="250">系统提示 + AGENTS.md</text>
+      <rect x="336" y="226" width="220" height="38" rx="8" fill="#fff8c5" stroke="#d4a72c"/><text x="446" y="250">摘要</text>
+      <rect x="562" y="226" width="300" height="38" rx="8" fill="#dafbe1" stroke="#1a7f37"/><text x="712" y="250">U4 A4 U5 A5</text>
+    </g>
+    <text x="110" y="288" font-size="12" fill="#59636e">触发：上下文 &gt; 窗口 − 16k token　·　保留最近约 20k token</text>
+  </svg>
+
+  <h2>4. 刻意不内置 → 替代做法</h2>
+  <div class="no">
+    <div><span class="x">子智能体</span><span class="ar">→</span><span class="y">bash 调 pi --print</span></div>
+    <div><span class="x">计划模式</span><span class="ar">→</span><span class="y">PLAN.md</span></div>
+    <div><span class="x">待办清单</span><span class="ar">→</span><span class="y">TODO.md</span></div>
+    <div><span class="x">MCP</span><span class="ar">→</span><span class="y">命令行工具 + README</span></div>
+    <div><span class="x">后台 bash</span><span class="ar">→</span><span class="y">tmux</span></div>
+    <div><span class="x">权限确认</span><span class="ar">→</span><span class="y">容器 / 扩展拦截</span></div>
+  </div>
+
+  <h2>5. 对应本课模式</h2>
+  <div class="map">
+    <span>ReAct p33</span><span>CodeAct p43</span><span>事件日志 p62</span><span>压缩 p65</span><span>渐进式披露 p70</span>
+    <span class="n">✗ 上下文隔离</span><span class="n">✗ 安全防护 p82</span>
+  </div>
+
+  <p class="src">依据：课件 p77–83；Pi 官方文档（github.com/earendil-works/pi，原 badlogic/pi-mono）；作者 Mario Zechner 博客（2025-11-30）。压缩参数为当前文档默认值。节点 U1、A1…… 为示意。</p>
+</div>
+</body>
+</html>
