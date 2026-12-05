@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>MemGPT 架构图解</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: #1f2328;
+    font: 14px/1.6 -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
+  .figure { width: 1080px; margin: 0 auto; padding: 22px 20px 20px; }
+  h1 { font-size: 21px; margin: 0 0 2px; }
+  .sub { color: #59636e; margin: 0; }
+  h2 { font-size: 16px; margin: 22px 0 8px; }
+  h2 span { font-weight: 400; color: #59636e; font-size: 13px; margin-left: 6px; }
+  svg { width: 1040px; height: auto; display: block; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 22px; font-size: 13px; margin-top: 6px; }
+  .legend i { display: inline-block; width: 26px; height: 4px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+  .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .step { border: 1px solid #d0d7de; border-radius: 8px; padding: 8px 10px; font-size: 13px; background: #f6f8fa; position: relative; }
+  .step b { display: block; font-size: 13.5px; margin-bottom: 2px; }
+  .step code { font: 12px ui-monospace, Menlo, monospace; background: #fff; border: 1px solid #d0d7de; border-radius: 4px; padding: 0 4px; word-break: break-all; }
+  .step .who { display: inline-block; font-size: 11.5px; border-radius: 10px; padding: 0 7px; margin-bottom: 4px; }
+  .llm { background: #fff1e5; color: #953800; border: 1px solid #fb8f44; }
+  .fe { background: #eaeef2; color: #24292f; border: 1px solid #8c959f; }
+  .qm { background: #ddf4ff; color: #0550ae; border: 1px solid #54aeff; }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
+  th, td { border: 1px solid #d0d7de; padding: 5px 10px; text-align: left; vertical-align: top; }
+  th { background: #f6f8fa; }
+  .two svg { width: 100%; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .note { font-size: 12.5px; color: #59636e; margin: 6px 0 0; }
+  .src { margin-top: 16px; font-size: 12px; color: #8c959f; }
+</style>
+</head>
+<body>
+<div class="figure">
+  <h1>MemGPT：让 LLM 自己调函数管理记忆</h1>
+  <p class="sub">CS329Z 第 7 讲 p43–46 · 上面一层是模型看得到的（上下文窗口），下面一层是模型看不到的（外部存储和两个“管理员”）</p>
+
+  <h2>1. 结构：谁在上下文里，谁在外面，谁负责写<span>箭头颜色 = 谁在写</span></h2>
+  <svg viewBox="0 0 1040 530" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, PingFang SC, sans-serif" font-size="13">
+    <defs>
+      <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6e7781"/></marker>
+      <marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e16f00"/></marker>
+      <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6fde"/></marker>
+      <marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d000d0"/></marker>
+      <marker id="aG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2da44e"/></marker>
+      <marker id="ak" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#24292f"/></marker>
+    </defs>
+
+    <!-- 上下文窗口 -->
+    <rect x="8" y="30" width="1024" height="180" rx="12" fill="#fffdf5" stroke="#bf8700" stroke-width="1.6" stroke-dasharray="7 4"/>
+    <text x="22" y="22" font-size="14.5" font-weight="700" fill="#7d4e00">上下文窗口（有限，例如 8k token）· 模型每一步都能直接看到</text>
+
+    <!-- 系统指令 -->
+    <rect x="22" y="52" width="190" height="110" rx="8" fill="#24292f"/>
+    <text x="117" y="80" fill="#fff" text-anchor="middle" font-size="15" font-weight="700">系统指令</text>
+    <text x="117" y="104" fill="#d0d7de" text-anchor="middle" font-size="12.5">只读，固定不变</text>
+    <text x="117" y="124" fill="#d0d7de" text-anchor="middle" font-size="12.5">说明有哪些记忆函数</text>
+    <text x="117" y="144" fill="#d0d7de" text-anchor="middle" font-size="12.5">怎么用</text>
+
+    <!-- 工作上下文 -->
+    <rect x="226" y="52" width="220" height="110" rx="8" fill="#fb8f00"/>
+    <text x="336" y="80" fill="#fff" text-anchor="middle" font-size="15" font-weight="700">工作上下文</text>
+    <text x="336" y="104" fill="#fff" text-anchor="middle" font-size="12.5">一块“便签”：要常记着的事</text>
+    <text x="336" y="124" fill="#fff" text-anchor="middle" font-size="12.5">例：生日 2 月 7 日</text>
+    <text x="336" y="144" fill="#fff" text-anchor="middle" font-size="12.5">男朋友 → 前男友 James</text>
+
+    <!-- FIFO 队列 -->
+    <rect x="460" y="52" width="74" height="110" rx="8" fill="#e000e0"/>
+    <rect x="526" y="52" width="10" height="110" fill="#e000e0"/>
+    <text x="497" y="92" fill="#fff" text-anchor="middle" font-size="12.5" font-weight="700">旧消息</text>
+    <text x="497" y="110" fill="#fff" text-anchor="middle" font-size="12.5" font-weight="700">的摘要</text>
+    <rect x="536" y="52" width="264" height="110" rx="8" fill="#2f6fde"/>
+    <rect x="536" y="52" width="10" height="110" fill="#2f6fde"/>
+    <text x="668" y="80" fill="#fff" text-anchor="middle" font-size="15" font-weight="700">FIFO 队列 = 对话历史</text>
+    <text x="668" y="104" fill="#fff" text-anchor="middle" font-size="12.5">用户消息、函数结果、系统警报</text>
+    <text x="668" y="124" fill="#fff" text-anchor="middle" font-size="12.5">先进先出：满了就逐出最旧的</text>
+    <text x="668" y="144" fill="#fff" text-anchor="middle" font-size="12.5">只由队列管理器写</text>
+
+    <!-- 输出缓冲 -->
+    <line x1="806" y1="107" x2="836" y2="107" stroke="#6e7781" stroke-width="1.5" marker-end="url(#ag)"/>
+    <rect x="840" y="52" width="180" height="110" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.5"/>
+    <text x="930" y="80" text-anchor="middle" font-size="15" font-weight="700">输出缓冲</text>
+    <text x="930" y="104" text-anchor="middle" font-size="12.5" fill="#59636e">模型这一步生成的内容</text>
+    <text x="930" y="124" text-anchor="middle" font-size="12.5" fill="#59636e">回复，或一个函数调用</text>
+    <text x="930" y="144" text-anchor="middle" font-size="12.5" fill="#59636e">→ 交给函数执行器</text>
+
+    <text x="22" y="190" font-size="12.5" fill="#59636e">输入（提示 token）：左边三块</text>
+    <text x="930" y="190" text-anchor="middle" font-size="12.5" fill="#59636e">输出（补全 token）</text>
+
+    <!-- 上下文外 -->
+    <rect x="8" y="300" width="1024" height="170" rx="12" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.4" stroke-dasharray="7 4"/>
+    <text x="1024" y="292" text-anchor="end" font-size="14.5" font-weight="700" fill="#424a53">上下文窗口之外 · 模型看不到，要调函数取回</text>
+
+    <!-- 归档存储 -->
+    <path d="M22,338 a90,14 0 0,1 180,0 v86 a90,14 0 0,1 -180,0 z" fill="#2da44e"/>
+    <ellipse cx="112" cy="338" rx="90" ry="14" fill="#6fdd8b"/>
+    <text x="112" y="372" fill="#fff" text-anchor="middle" font-size="15" font-weight="700">归档存储</text>
+    <text x="112" y="394" fill="#fff" text-anchor="middle" font-size="12.5">向量数据库</text>
+    <text x="112" y="412" fill="#fff" text-anchor="middle" font-size="12.5">长期事实、上传的文档</text>
+    <text x="112" y="430" fill="#fff" text-anchor="middle" font-size="12.5">读、写都靠函数</text>
+
+    <!-- 函数执行器 -->
+    <rect x="252" y="350" width="190" height="72" rx="8" fill="#eaeef2" stroke="#424a53" stroke-width="1.6"/>
+    <text x="347" y="378" text-anchor="middle" font-size="15" font-weight="700">函数执行器</text>
+    <text x="347" y="402" text-anchor="middle" font-size="12.5" fill="#424a53">执行 LLM 要调的函数</text>
+    <text x="347" y="447" text-anchor="middle" font-size="12" fill="#953800">听 LLM 指挥</text>
+
+    <!-- 队列管理器 -->
+    <rect x="482" y="350" width="226" height="72" rx="8" fill="#ddf4ff" stroke="#2f6fde" stroke-width="1.6"/>
+    <text x="595" y="378" text-anchor="middle" font-size="15" font-weight="700">队列管理器</text>
+    <text x="595" y="402" text-anchor="middle" font-size="12.5" fill="#0550ae">管对话历史的进出</text>
+    <text x="595" y="447" text-anchor="middle" font-size="12" fill="#0550ae">自动运行，不归 LLM 管</text>
+
+    <!-- 回忆存储 -->
+    <path d="M840,338 a90,14 0 0,1 180,0 v86 a90,14 0 0,1 -180,0 z" fill="#2f6fde"/>
+    <ellipse cx="930" cy="338" rx="90" ry="14" fill="#8fb8ff"/>
+    <text x="930" y="372" fill="#fff" text-anchor="middle" font-size="15" font-weight="700">回忆存储</text>
+    <text x="930" y="394" fill="#fff" text-anchor="middle" font-size="12.5">全部历史消息</text>
+    <text x="930" y="412" fill="#fff" text-anchor="middle" font-size="12.5">按字符串 / 日期搜</text>
+    <text x="930" y="430" fill="#fff" text-anchor="middle" font-size="12.5">读靠函数，写靠队列管理器</text>
+
+    <!-- 箭头：函数执行器 → 工作上下文（橙） -->
+    <line x1="336" y1="348" x2="336" y2="166" stroke="#e16f00" stroke-width="3" marker-end="url(#ao)"/>
+    <text x="344" y="240" font-size="12.5" fill="#953800">append / replace</text>
+    <text x="344" y="258" font-size="12.5" fill="#953800">改便签</text>
+
+    <!-- 函数执行器 ↔ 归档存储（绿） -->
+    <line x1="250" y1="376" x2="206" y2="376" stroke="#2da44e" stroke-width="3" marker-end="url(#aG)"/>
+    <line x1="206" y1="398" x2="250" y2="398" stroke="#2da44e" stroke-width="3" marker-end="url(#aG)"/>
+    <text x="228" y="452" text-anchor="middle" font-size="12" fill="#116329">insert / search</text>
+
+    <!-- 函数执行器 ↔ 队列管理器（黑） -->
+    <line x1="444" y1="386" x2="480" y2="386" stroke="#24292f" stroke-width="2.5" marker-end="url(#ak)"/>
+    <line x1="480" y1="386" x2="446" y2="386" stroke="#24292f" stroke-width="2.5" marker-end="url(#ak)"/>
+
+    <!-- 队列管理器 → 摘要（品红） -->
+    <line x1="510" y1="348" x2="510" y2="166" stroke="#d000d0" stroke-width="3" marker-end="url(#ap)"/>
+    <text x="518" y="226" font-size="12.5" fill="#8a008a">逐出时</text>
+    <text x="518" y="244" font-size="12.5" fill="#8a008a">更新摘要</text>
+
+    <!-- 队列管理器 → FIFO（蓝） -->
+    <line x1="668" y1="348" x2="668" y2="166" stroke="#2f6fde" stroke-width="3" marker-end="url(#ab)"/>
+    <text x="676" y="226" font-size="12.5" fill="#0550ae">放入新消息、函数结果、</text>
+    <text x="676" y="244" font-size="12.5" fill="#0550ae">“记忆压力”警报</text>
+
+    <!-- 队列管理器 → 回忆存储（蓝） -->
+    <line x1="710" y1="386" x2="836" y2="386" stroke="#2f6fde" stroke-width="3" marker-end="url(#ab)"/>
+    <text x="773" y="376" text-anchor="middle" font-size="12" fill="#0550ae">每条消息都存一份</text>
+
+    <!-- 回忆存储 → 函数执行器（蓝曲线） -->
+    <path d="M930,440 V496 Q930,506 920,506 H357 Q347,506 347,496 V458" fill="none" stroke="#2f6fde" stroke-width="3" marker-end="url(#ab)"/>
+    <text x="640" y="524" text-anchor="middle" font-size="12.5" fill="#0550ae">recall_storage.search("six flags")：LLM 调函数，从回忆存储里把旧对话找回来</text>
+  </svg>
+  <div class="legend">
+    <span><i style="background:#e16f00"></i>LLM 通过函数改写工作上下文</span>
+    <span><i style="background:#2da44e"></i>LLM 通过函数读写归档存储</span>
+    <span><i style="background:#2f6fde"></i>队列管理器搬运消息（回忆存储也由 LLM 调函数来搜）</span>
+    <span><i style="background:#d000d0"></i>队列管理器更新旧消息摘要</span>
+    <span><i style="background:#24292f"></i>函数结果交给队列管理器，放回对话</span>
+  </div>
+  <p class="note">注：“工作上下文”不是本讲前面说的“工作记忆”。工作记忆 = 模型看到的全部（上面整个黄框）；工作上下文只是其中可以用函数读写的那一块（橙色）。</p>
+
+  <h2>2. 一轮对话怎么流动<span>以 p45 的例子为准</span></h2>
+  <div class="steps">
+    <div class="step"><span class="who qm">队列管理器</span><b>① 收到消息</b>用户说“男朋友 James 给我烤了生日蛋糕”。消息放进 FIFO 队列，也存进回忆存储。</div>
+    <div class="step"><span class="who llm">LLM</span><b>② 决定记下来</b>模型读完上下文，在输出里写函数调用：<code>working_context.append("生日是 2 月 7 日")</code></div>
+    <div class="step"><span class="who fe">函数执行器</span><b>③ 执行函数</b>把这句写进工作上下文（橙色）。以后每一轮，模型都能直接看到它。</div>
+    <div class="step"><span class="who qm">队列管理器</span><b>④ 结果放回对话</b>函数的返回结果进入 FIFO 队列。模型看到结果，可以接着再调函数。</div>
+    <div class="step"><span class="who llm">LLM</span><b>⑤ 回复用户</b>需要的函数都调完了，模型才回复：“生日快乐！”</div>
+  </div>
+  <p class="note">注：第 ④⑤ 步的细节（连续调用函数、用函数发出回复）来自 MemGPT 论文，课上没有展开。</p>
+
+  <div class="two">
+    <div>
+      <h2>3. 上下文快满了怎么办<span>队列管理器自动处理</span></h2>
+      <svg viewBox="0 0 500 150" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, PingFang SC, sans-serif" font-size="12.5">
+        <rect x="10" y="20" width="480" height="30" rx="6" fill="#f6f8fa" stroke="#8c959f"/>
+        <rect x="10" y="20" width="336" height="30" rx="6" fill="#ddf4ff"/>
+        <rect x="346" y="20" width="144" height="30" fill="#ffebe9"/>
+        <line x1="346" y1="12" x2="346" y2="58" stroke="#bf8700" stroke-width="2"/>
+        <line x1="490" y1="12" x2="490" y2="58" stroke="#cf222e" stroke-width="2"/>
+        <text x="20" y="40" fill="#0550ae">上下文已用量 →</text>
+        <text x="346" y="76" text-anchor="middle" fill="#7d4e00" font-weight="600">约 70%：发警报</text>
+        <text x="482" y="76" text-anchor="end" fill="#a40e26" font-weight="600">100%：逐出</text>
+        <text x="10" y="100" fill="#424a53">70%：放入“记忆压力”警报。LLM 趁机把要紧事写进工作上下文或归档存储。</text>
+        <text x="10" y="122" fill="#424a53">100%：最旧的消息移出队列，品红格里的摘要随之更新。</text>
+        <text x="10" y="144" fill="#424a53">移出的消息没有丢，回忆存储里还有，可以搜回来。</text>
+      </svg>
+      <p class="note">注：70% / 100% 这两个阈值来自论文，课上只讲了“记忆压力”警报（p45）。</p>
+    </div>
+    <div>
+      <h2>4. 为什么叫“操作系统”<span>论文标题：LLMs as Operating Systems</span></h2>
+      <table>
+        <tr><th>操作系统</th><th>MemGPT</th></tr>
+        <tr><td>内存（快，但小）</td><td>上下文窗口</td></tr>
+        <tr><td>硬盘（大，但要读进来才能用）</td><td>归档存储、回忆存储</td></tr>
+        <tr><td>在内存和硬盘之间换页</td><td>LLM 调函数，把内容调进 / 调出上下文</td></tr>
+        <tr><td>中断</td><td>“记忆压力”警报</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <p class="src">依据：课件 p43–46 与讲者讲解（00:44:17 起）；Packer et al., MemGPT: Towards LLMs as Operating Systems（arXiv 2310.08560）。第 2 部分 ④⑤ 和第 3 部分的阈值取自论文。</p>
+</div>
+</body>
+</html>

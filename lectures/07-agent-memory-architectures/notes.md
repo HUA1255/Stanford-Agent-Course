@@ -359,6 +359,9 @@ Skill 文件也是一种**程序记忆**：写一个 `SKILL.md`（你写或让�
 | 归档存储 Archival Storage | 读写，通过函数 | 长期事实和世界知识；**向量数据库** |
 | 回忆存储 Recall Storage | 读通过函数，写通过队列管理器 | 逐出的消息进这里，更像情景记忆；**字符串 / 日期精确查找** |
 
+![MemGPT 图解：上下文里外各有什么、谁负责写、一轮对话怎么流动、上下文快满时怎么办](diagrams/memgpt.png)
+[交互版图解（HTML）](diagrams/memgpt.html)
+
 ![幻灯片 p45（中文）](slides-zh/p45.jpg)
 [英文原图 p45](slides/p45.jpg)
 
