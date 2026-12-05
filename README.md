@@ -17,13 +17,14 @@
 
 ## 推荐重点看什么
 
-目前笔记和中文幻灯片都做完的是第 01、02、03、05、06、07、08、09 讲，其余各讲还在整理中（见下面的课程进度表）。
+目前第 01–09 讲的笔记和中文幻灯片都已做完，第 10 讲起还在整理中（见下面的课程进度表）。
 
 | 想了解 | 看哪一讲 |
 |---|---|
 | 智能体是什么，由哪些部分组成 | 01 什么是智能体系统（另有逐页讲稿 `script.md`，可以照着重讲） |
 | 给工程师的大模型基础 | 02 LLMs for Builders |
 | RAG 怎么做 | 03 检索增强生成 |
+| 模型怎么调用工具：函数调用、Toolformer、MCP | 04 工具使用 |
 | 工作流和智能体的常用模式、上下文管理 | 06 设计模式与脚手架（有补充图解） |
 | 智能体怎么记东西 | 07 记忆架构 |
 | 多个智能体怎么协作 | 08 多智能体系统 |
@@ -49,7 +50,7 @@ git clone --recurse-submodules https://github.com/HUA1255/Stanford-Agent-Course.
 | 第一页 / 最后一页 | `Home` / `End` |
 | 全屏 | `F` |
 
-仓库约 400 MB，克隆需要一些时间。
+仓库约 1 GB（主要是幻灯片里的图表和截图），克隆需要一些时间。
 
 **只要某一讲的课件**：在 GitHub 上进入那一讲的目录，下载 `slides.pdf`（英文原版），或下载 `slides-zh/` 里的图片（中文版）。
 
@@ -61,9 +62,11 @@ lectures/NN-<主题>/
   slides.pdf   # 课程官方课件（英文原版）
   slides/pNN.jpg  # 英文原版截图，每页一张（从 PDF 导出），翻页浏览页切换英文时显示它
   slides-zh/      # 我做的中文译制幻灯片
-    pNN.jpg       #   每页中文渲染图
     index.html    #   翻页浏览页：← → 翻页，E 切换英文原图，F 全屏，#p37 直达某页
-    src/build.py  #   每页放什么；裁图素材和单页 HTML 是中间产物，不入库，由脚本重新生成（需要 Chrome）
+    src/pNN.html  #   每页的中文幻灯片（HTML + slide.css 排版，文字是矢量，放大也清晰）
+    src/img/      #   从原 PDF 裁下的图表和截图，嵌在单页 HTML 里
+    src/build.py  #   生成单页 HTML 的脚本：每页放什么（需要 pymupdf，渲染要 Chrome）
+    pNN.jpg       #   单页 HTML 的 1280×720 渲染图，笔记里的插图用它
 assignments/
   assignment1-harness/   # HW1，git submodule → github.com/cs329z/assignment1-harness
 docs/                    # README 用的演示图
@@ -105,8 +108,8 @@ python3 scripts/fetch_slides.py   # 导出笔记插图需要 pymupdf：pip insta
 | 15 | 2026-11-11 | [LLM-as-Judge & Evaluation Infrastructure](lectures/15-llm-as-judge-eval-infrastructure/notes.md) | ✅ |  |
 | 16 | 2026-11-16 | [Guest Lecture: SWE-bench (Carlos Jimenez, Alexander Wettig)](lectures/16-guest-swe-bench/notes.md) | — |  |
 | 17 | 2026-11-18 | [Agent Safety & Guardrails](lectures/17-agent-safety-guardrails/notes.md) | ✅ |  |
-| 18 | 2026-11-30 | [Coding & Software Agents](lectures/18-coding-software-agents/notes.md) | ⏳ 未发布 |  |
-| 19 | 2026-12-02 | [Personal Agents](lectures/19-personal-agents/notes.md) | ⏳ 未发布 |  |
+| 18 | 2026-11-30 | [Coding & Software Agents](lectures/18-coding-software-agents/notes.md) | ✅ |  |
+| 19 | 2026-12-02 | [Personal Agents](lectures/19-personal-agents/notes.md) | ✅ |  |
 | — | 2026-12-09 | Final Project Demo Day | — | |
 
 ## 作业
