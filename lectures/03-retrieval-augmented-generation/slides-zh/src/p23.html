@@ -1,0 +1,11 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>怎样才算好的检索器？嵌入<span class="en">What Makes A Good Retriever? Embeddings</span></h1>
+<div class="note" style="left:80px;top:140px;width:1120px;"><table style="width:100%;font-size:24px">
+<tr style="border-bottom:2px solid #111"><th style="text-align:left;padding:8px">类型</th><th style="text-align:left">例子</th><th style="text-align:left">一个向量覆盖</th></tr>
+<tr style="border-bottom:1px solid #ddd"><td style="padding:8px">静态词向量 Static word</td><td>word2vec、GloVe</td><td>一个词型</td></tr>
+<tr style="border-bottom:1px solid #ddd"><td style="padding:8px">上下文 Contextual</td><td>BERT、RoBERTa</td><td>上下文中的一个 token</td></tr>
+<tr style="border-bottom:1px solid #ddd"><td style="padding:8px">段落 Passage</td><td>Sentence-BERT、DPR、E5</td><td>一个分块</td></tr>
+<tr style="border-bottom:1px solid #ddd"><td style="padding:8px">多模态 Multimodal</td><td>CLIP</td><td>文本或图像，共享空间</td></tr>
+<tr style="border-bottom:2px solid #111"><td style="padding:8px">图 Graph</td><td>node2vec、GNN 编码器</td><td>一个节点或关系</td></tr></table></div><div class="note" style="left:80px;top:520px;width:1120px;font-size:24px">检索需要两样东西：每个分块一个<b>固定维度的向量</b>，以及一个<b>相似度度量</b>（余弦或内积）。</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p23</div><div class="pageno">23</div>
+</body></html>

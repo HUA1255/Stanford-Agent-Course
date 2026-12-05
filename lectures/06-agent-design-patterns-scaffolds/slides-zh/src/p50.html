@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>LLMCompiler（2024）<span class="en">LLMCompiler (2024)</span></h1>
+<div class="fig" style="left:60px;top:115px;width:1160px"><img src="img/p50_97_200_1187_520.png"></div><div class="cap" style="left:60px;top:470px;width:1160px;font-size:18px">用户输入：「微软的市值要涨多少才能超过苹果？」→ <b>函数调用规划器</b>生成任务 DAG：$1 = search(微软市值)，$2 = search(苹果市值)，$3 = math($1 / $2)，$4 = llm($3) → <b>任务获取单元</b>处理依赖、取出可执行的任务 → <b>执行器</b>并行调用工具（search、math、llm）。</div><div class="note" style="left:60px;top:560px;width:1160px;font-size:26px;color:#e5261b">和 ReWOO 的区别：<b>并行执行</b>和<b>动态重新规划</b>。</div><div class="src">图片来源：https://arxiv.org/pdf/2312.04511</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p50</div><div class="pageno">50</div>
+</body></html>

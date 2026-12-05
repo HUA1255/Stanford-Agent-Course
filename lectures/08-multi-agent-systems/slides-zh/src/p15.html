@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l8-tab { position:absolute; border-collapse:collapse; }
+.l8-tab th, .l8-tab td { border-bottom:1px solid #bbb; padding:9px 12px; font-size:19px; line-height:1.4; text-align:left; vertical-align:top; }
+.l8-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l8-box { position:absolute; border:2px solid #9cc47a; background:#eef6e6; border-radius:6px; text-align:center;
+          display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.3; }
+.l8-pur { border-color:#a99ad6; background:#ece8f8; }
+.l8-card { position:absolute; border:1px solid #ccc; border-radius:10px; background:#fafafa; padding:14px 18px; font-size:16px; line-height:1.5; }
+.l8-code { position:absolute; background:#1e1e1e; color:#e8e8e8; border-radius:12px; padding:26px 30px;
+           font-family:"SF Mono", Menlo, Consolas, monospace; font-size:21px; line-height:1.55; white-space:pre; }
+.l8-col { position:absolute; font-size:24px; line-height:1.45; }
+</style></head><body>
+<h1>对比<span class="en">Comparison</span></h1>
+<table class="l8-tab" style="left:45px;top:120px;width:1190px;"><tr><th style="font-size:21px;width:18%;">维度 <span class="en" style="font-size:14px">Dimension</span></th><th style="font-size:21px;width:41%;">单智能体系统 <span class="en" style="font-size:14px">Single-agent</span></th><th style="font-size:21px;width:41%;">多智能体系统 <span class="en" style="font-size:14px">Multi-agent</span></th></tr><tr><td style="font-size:21px;font-weight:700;">任务适配</td><td style="font-size:21px;">紧密相连、需要共同上下文的决策</td><td style="font-size:21px;">可分离的子任务或不同的职责</td></tr><tr><td style="font-size:21px;font-weight:700;">上下文组织</td><td style="font-size:21px;">在一个智能体循环里管理工作上下文</td><td style="font-size:21px;">各智能体有自己的工作上下文，有选择地共享信息</td></tr><tr><td style="font-size:21px;font-weight:700;">专业化</td><td style="font-size:21px;">一个智能体切换策略和工具</td><td style="font-size:21px;">各智能体可用不同的提示、模型、工具和权限</td></tr><tr><td style="font-size:21px;font-weight:700;">并行</td><td style="font-size:21px;">可以并发执行独立的工具调用</td><td style="font-size:21px;">可以并发执行各自独立的智能体工作流</td></tr><tr><td style="font-size:21px;font-weight:700;">协调与成本</td><td style="font-size:21px;">交接和协调接口更少</td><td style="font-size:21px;">消息、同步和整合带来额外开销</td></tr></table>
+<div class="zh-mark">中文译制 · 原幻灯片 p15</div><div class="pageno">15</div>
+</body></html>

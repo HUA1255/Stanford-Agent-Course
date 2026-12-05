@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>RLM（递归语言模型）<span class="en">RLM</span></h1>
+<div class="fig" style="left:30px;top:115px;width:718px"><img src="img/p50_234_55_1046_665.png"></div><div class="note" style="left:778px;top:120px;width:472px;font-size:17px"><p class="h">RLM 的做法</p><p>超长提示词不直接塞给模型，而是<b>作为变量</b>载入一个 Python 环境（REPL）。</p><p>根模型（depth=0）写代码操作这个变量：print 前 100 个字符、按「Chapter 2」切分……</p><p>对切出来的片段再调用子 RLM（depth=1），子 RLM 返回的结果回到环境里。</p><p>最后 print(FINAL_ANSWER) 给出最终回答。</p></div><div class="src">图片来源（原页所标）：https://arxiv.org/pdf/2210.03629</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p50</div><div class="pageno">50</div>
+</body></html>

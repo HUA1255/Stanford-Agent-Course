@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>Self-RAG：自我反思式 RAG<span class="en">Self-reflective RAG</span></h1>
+<div class="fig" style="left:30px;top:120px;width:780px"><img src="img/p57_54_142_893_676.png"></div><div class="note" style="left:840px;top:125px;width:410px;font-size:16px"><p>Self-RAG 学会<b>检索、评判和生成</b>文本段落，以提升整体生成质量、事实性和可核实性。</p><p class="h">例：美国各州的名字是怎么来的？</p><p><b>第 1 步 按需检索</b>：模型生成到需要证据时输出 Retrieve token。</p><p><b>第 2 步 并行生成片段</b>：对每个检索段落生成一个片段，并标注 相关 / 不相关（Relevant / Irrelevant）、有依据 / 部分有依据（Supported / Partially）。</p><p><b>第 3 步 评判并选出最佳片段</b>：① &gt; ③ &gt; ②，保留最好的继续生成。</p></div><div class="src">Asai et al., 2024</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p57</div><div class="pageno">57</div>
+</body></html>

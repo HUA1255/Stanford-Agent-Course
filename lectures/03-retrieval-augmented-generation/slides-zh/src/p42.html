@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>IDF 对比与词频饱和<span class="en">IDF Comparison and Term Frequency Saturation</span></h1>
+<div class="fig" style="left:30px;top:120px;width:600px"><img src="img/p42_12_204_616_611.png"></div><div class="fig" style="left:650px;top:110px;width:600px"><img src="img/p42_629_187_1257_611.png"></div><div class="cap" style="left:30px;top:540px;width:600px;font-size:15px"><b>左</b>：BM25 IDF 与标准 IDF 对比（N = 10,000）。横轴：文档频率（占集合 %）；红虚线 = 50% 阈值。BM25 IDF 在词出现于超过一半文档时变为<b>负值</b>（粉色区域）。</div><div class="cap" style="left:650px;top:540px;width:600px;font-size:15px"><b>右</b>：BM25 词频饱和。横轴：词频；纵轴：TF 部分得分；k<sub>1</sub> = 0.5 / 1.2 / 2.0 / 5.0。k<sub>1</sub> 越大，重复出现的加分越多；k<sub>1</sub> 小时很快饱和，近似「出现 / 没出现」。</div><div class="src">图片来源：mbrenndoerfer.com/writing/bm25-search-algorithm-elasticsearch-implementation</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p42</div><div class="pageno">42</div>
+</body></html>

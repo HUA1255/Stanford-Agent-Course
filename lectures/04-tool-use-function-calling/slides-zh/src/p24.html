@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>Toolformer：方法<span class="en">Toolformer: Method</span></h1>
+<ul class="bul" style="left:60px;top:140px;width:1160px"><li style="font-size:27px;">构造一个新数据集：在原文里加入 API 调用</li><li style="font-size:27px;">用这个新数据集微调 GPT-J（6B）</li></ul><div class="fig" style="left:50px;top:280px;width:1180px"><img src="img/p24_14_332_1266_596.png"></div><div class="note" style="left:50px;top:543px;width:1180px;font-size:17px">流程（中译）：LM 数据集 → ① <b>采样 API 调用</b>（例：候选 c¹ =「匹兹堡还有什么别名？」，c² =「匹兹堡在哪个国家？」）→ ② <b>执行 API 调用</b>（r¹ = 钢铁之城，r² = 美国）→ ③ <b>过滤 API 调用</b>（c¹ 让损失变小，保留；c² 没有，丢弃）→ 带 API 调用的 LM 数据集（x* = Pittsburgh is also known as [QA(What …? → Steel City)] the Steel City.）</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p24</div><div class="pageno">24</div>
+</body></html>

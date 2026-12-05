@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l7-tab { position:absolute; border-collapse:collapse; }
+.l7-tab th, .l7-tab td { border:1px solid #999; padding:8px 12px; font-size:20px; line-height:1.35; text-align:left; vertical-align:top; }
+.l7-tab th { background:#eee; }
+.l7-ov { position:absolute; background:#fff; color:#e5261b; text-align:center; white-space:nowrap; line-height:1.2; }
+.l7-card { position:absolute; border:1px solid #ccc; border-radius:10px; background:#fafafa; padding:14px 18px; font-size:17px; line-height:1.5; }
+.l7-msg { position:absolute; border-radius:12px; padding:10px 14px; font-size:17px; line-height:1.45; }
+.l7-me { background:#2f80ed; color:#fff; }
+.l7-ai { background:#f0f0f0; color:#222; }
+.l7-pr { position:absolute; font-size:26px; line-height:1.45; }
+</style></head><body>
+<h1>MemoryArena<span class="en">MemoryArena [He et al., 2026]</span></h1>
+<div class="fig" style="left:30px;top:118px;width:560px"><img src="img/p88_351_133_929_667.png"></div><div class="note" style="left:620px;top:123px;width:630px;font-size:20px"><p><b>记忆—智能体—环境循环</b>：智能体行动 → 环境反馈 → 记忆更新 → 再行动。</p><p><b>多会话工作流</b>：第 i 个会话里，检索到的记忆和子任务指令交给 LLM 智能体；① 智能体读记忆，② 和环境交互，③ 写入记忆，④ 记忆系统整理、更新。</p><p>图 1：MemoryArena 在「记忆—智能体—环境」循环里，用多会话任务评测带记忆的智能体。</p></div><div class="src">图片来源：https://arxiv.org/pdf/2602.16313</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p88</div><div class="pageno">88</div>
+</body></html>

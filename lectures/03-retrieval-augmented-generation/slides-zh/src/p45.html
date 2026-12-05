@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>给检索器打分：Hit@k、Failed@k、nDCG@k<span class="en">Scoring a Retriever</span></h1>
+<div class="fig" style="left:40px;top:115px;width:860px"><img src="img/p45_95_140_1170_665.png"></div><div class="note" style="left:920px;top:125px;width:330px;font-size:17px"><p><b>Hit@k</b>：前 k 个里有任何相关段落记 1，否则记 0；在前 k 中的位置无关紧要。</p><p><b>Failed@k</b>：前 k 个里一个相关段落都没有的查询比例 = 1 − Hit@k。</p><p><b>nDCG@k</b>：DCG 按理想排序的 DCG（IDCG）归一化；DCG 把第 i 名段落的相关度 rel<sub>q,i</sub> 按排名位置打折（除以 log<sub>2</sub>(i+1)）。</p></div>
+<div class="zh-mark">中文译制 · 原幻灯片 p45</div><div class="pageno">45</div>
+</body></html>

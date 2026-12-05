@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>快检索器与慢检索器<span class="en">Fast vs Slow Retrievers</span></h1>
+<div class="note" style="left:50px;top:125px;width:1180px;"><table style="width:100%;font-size:19px;line-height:1.35">
+<tr style="background:#f1efec;border-bottom:2px solid #111"><th style="text-align:left;padding:8px">检索器</th><th style="text-align:left">离线预计算</th><th style="text-align:left">查询延迟</th><th style="text-align:left">擅长</th><th style="text-align:left">失效于</th></tr>
+<tr style="border-bottom:1px solid #ccc"><td style="padding:10px 8px"><b>BM25（稀疏）</b></td><td>倒排索引</td><td>62 ms　<b>快</b></td><td>精确词项：编号、名字、错误码</td><td>改写、同义词</td></tr>
+<tr style="border-bottom:1px solid #ccc"><td style="padding:10px 8px"><b>DPR（双编码器）</b></td><td>每个段落一个向量</td><td>几十 ms　<b>快</b></td><td>语料库规模的语义匹配</td><td>罕见字面量；需要标注好的配对</td></tr>
+<tr style="border-bottom:1px solid #ccc"><td style="padding:10px 8px"><b>ColBERT（延迟交互）</b></td><td>每个 token 一个向量</td><td>端到端 458 ms　<b>中等</b></td><td>大规模的 token 级证据</td><td>索引大小按 token 而不是文档算</td></tr>
+<tr style="border-bottom:2px solid #111"><td style="padding:10px 8px"><b>交叉编码器（BERT-base）</b></td><td>无</td><td>每 1k 段落 10,700 ms　<b>慢</b></td><td>在候选短名单上精度高</td><td>无法扫描整个语料库</td></tr></table></div><div class="src">延迟数据来自 Khattab &amp; Zaharia (2020)，MS MARCO；DPR 来自 Karpukhin et al. (2020)，硬件不同</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p54</div><div class="pageno">54</div>
+</body></html>

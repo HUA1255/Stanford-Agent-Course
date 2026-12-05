@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>Transformer（2017）<span class="en">Attention Is All You Need</span></h1>
+<div class="note" style="left:56px;top:112px;width:1180px;font-size:15px;color:#555">Ashish Vaswani, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Lukasz Kaiser, Illia Polosukhin</div><div class="fig" style="left:200px;top:145px;width:345px"><img src="img/p27_459_172_821_707.png"></div><div class="note" style="left:575px;top:150px;width:675px;font-size:19px"><p>原始 Transformer 由<b>编码器 Encoder</b>（左）和<b>解码器 Decoder</b>（右）组成。</p><p>图中编码器一侧被红块盖住，只突出解码器：后面讲的是今天 LLM 常用的<b>仅解码器</b>（decoder-only）Transformer。</p><p>解码器内部自下而上：输出嵌入 + 位置编码 → 带掩码的多头注意力 → 多头注意力 → 前馈层（每层后接 Add &amp; Norm），重复 N 次 → Linear → Softmax → 输出概率。</p></div><div class="src">图片来源：Attention Is All You Need</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p27</div><div class="pageno">27</div>
+</body></html>

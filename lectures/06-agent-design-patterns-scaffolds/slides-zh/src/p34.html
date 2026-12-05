@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>ReAct：推理 + 行动<span class="en">ReAct: Reason + Act</span></h1>
+<div class="fig" style="left:20px;top:120px;width:830px"><img src="img/p34_106_161_1174_613.png"></div><div class="note" style="left:870px;top:120px;width:385px;font-size:16px"><p class="h">HotpotQA 问题</p>「除了 Apple Remote，还有什么设备能控制 Apple Remote 最初设计用来交互的那个程序？」<br><br><b>(1a) 标准提示</b>：答 iPod ✗<br><b>(1b) 只有思维链 CoT</b>：凭记忆推理，答 iPhone、iPad、iPod Touch ✗<br><b>(1c) 只有行动 Act-Only</b>：搜索 3 次，最后答 yes ✗<br><b>(1d) ReAct</b>：想好要搜什么 → 搜 Apple Remote，得知最初用来控制 Front Row 媒体中心 → 搜 Front Row 没找到 → 改搜 Front Row (software) → 得知它能用 Apple Remote 或<b>键盘功能键</b>控制 → 答「keyboard function keys」✓</div><div class="src">图片来源：https://arxiv.org/pdf/2210.03629</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p34</div><div class="pageno">34</div>
+</body></html>

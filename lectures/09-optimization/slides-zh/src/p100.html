@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l9-tab { position:absolute; border-collapse:collapse; }
+.l9-tab th, .l9-tab td { border-bottom:1px solid #bbb; padding:8px 12px; font-size:19px; line-height:1.4; text-align:left; vertical-align:top; }
+.l9-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l9-box { position:absolute; border:2px solid #555; border-radius:8px; text-align:center;
+          display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.3; }
+.l9-pill { position:absolute; border-radius:22px; padding:16px 22px; font-size:22px; line-height:1.45; }
+.l9-code { position:absolute; background:#1e1e1e; color:#e8e8e8; border-radius:10px; padding:16px 20px;
+           font-family:"SF Mono", Menlo, Consolas, monospace; font-size:15px; line-height:1.5; white-space:pre-wrap; }
+.l9-q { position:absolute; font-size:24px; line-height:1.45; }
+</style></head><body>
+<h1>在策略蒸馏的损失<span class="en">On Policy Distillation Loss</span></h1>
+<div class="fig" style="left:30px;top:110px;width:1220px"><img src="img/p100_40_200_1260_520.png"></div><div class="note" style="left:713px;top:251px;width:267px;height:147px;background:#fff;color:#1f4fa0;font-size:23px;line-height:1.2;display:flex;align-items:center;justify-content:center;text-align:center;">每个 token 上：<br>学生 log 概率<br>减去教师 log 概率</div><div class="note" style="left:245px;top:267px;width:278px;height:112px;background:#fff;color:#e5261b;font-size:23px;line-height:1.2;display:flex;align-items:center;justify-content:center;text-align:center;">期望取在从（学生）<br>策略采样的回答上</div><div class="note" style="left:60px;top:520px;width:1160px;font-size:24px;text-align:center">这是<b>反向 KL</b>：KL(π_θ ‖ π_teacher)。</div><div class="src">图片来源：https://thinkingmachines.ai/blog/on-policy-distillation/</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p100</div><div class="pageno">100</div>
+</body></html>

@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>线性注意力快得多，内存占用也更小<span class="en">Linear Attention is way faster and has a better memory footprint</span></h1>
+<div class="fig" style="left:90px;top:120px;width:1100px"><img src="img/p83_51_136_1229_584.png"></div><div class="note" style="left:50px;top:553px;width:1180px;font-size:17px"><p>一次前向 + 反向所需的计算资源对比。左：时间（毫秒）；右：GPU 显存（MB）；横轴：序列长度（2<sup>9</sup>–2<sup>16</sup>）。黑线 linear（该论文的线性注意力）、红线 softmax、蓝线 lsh-1/4/8（Reformer）。线性注意力和 Reformer 随序列长度线性增长，softmax 注意力随序列长度的平方增长。</p></div><div class="src">图片来源：Transformers are RNNs: Fast Autoregressive Transformers with Linear Attention</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p83</div><div class="pageno">83</div>
+</body></html>

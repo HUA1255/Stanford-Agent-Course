@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>延迟分块<span class="en">Late Chunking</span></h1>
+<ul class="bul" style="left:50px;top:140px;width:470px"><li style="font-size:21px;"><b>延迟分块</b>：用长上下文编码器嵌入<b>整篇文档</b>，再在每个分块的范围内对 token 向量做平均池化</li><li style="font-size:21px;">与上下文增强检索相比：不调用 LLM，也不给每个分块加 token；上下文就携带在向量里</li></ul><div class="fig" style="left:560px;top:100px;width:600px"><img src="img/p30_565_46_1224_673.png"></div><div class="cap" style="left:560px;top:660px;width:600px;font-size:14px">左：朴素分块（各块独立嵌入，i.i.d.）　右：延迟分块（条件嵌入：先嵌入整篇，再分块池化）</div><div class="src">Günther et al., 2024</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p30</div><div class="pageno">30</div>
+</body></html>

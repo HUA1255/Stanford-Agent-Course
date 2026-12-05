@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l6-nd { position:absolute; display:flex; align-items:center; justify-content:center; text-align:center;
+  font-size:19px; line-height:1.25; border:2px solid; }
+.l6-io { background:#fdeee8; border-color:#f0c4b4; color:#c0573a; border-radius:28px; }
+.l6-llm { background:#eef5e4; border-color:#c4dcaa; color:#4f8a22; border-radius:4px; }
+.l6-agg { background:#f1effb; border-color:#c9c3ea; color:#5b4fc0; border-radius:4px; }
+.l6-pipe { background:#eef0fb; border-color:#9aa3d8; color:#222; border-radius:4px; font-size:17px; }
+.l6-lab { position:absolute; font-size:16px; color:#555; text-align:center; line-height:1.25; }
+.l6-tab { position:absolute; border-collapse:collapse; }
+.l6-tab th, .l6-tab td { border:1px solid #888; padding:6px 10px; font-size:18px; line-height:1.35; text-align:center; }
+.l6-tab th { background:#d9d9d9; }
+.l6-ins { position:absolute; background:#4dbcf5; border:3px solid #0b4f8a; border-radius:14px; padding:14px 16px;
+  font-size:23px; line-height:1.4; }
+.l6-mono td { font-family:"SF Mono", Menlo, monospace; }
+.l6-dark { background:#22272e; color:#ddd; }
+.l6-dark td { border:1px solid #444 !important; text-align:left !important; font-size:18px !important; }
+.l6-ov { position:absolute; background:#fff; color:#e5261b; text-align:center; white-space:nowrap; line-height:1.2; }
+</style></head><body>
+<h1>并行化<span class="en">Parallelization</span></h1>
+<svg class="abs" style="left:0;top:0" width="1280" height="720"><defs><marker id="ah" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8" fill="none" stroke="#888" stroke-width="1.6"/></marker></defs><path d="M165,268 Q210,175 292,170" fill="none" stroke="#888" stroke-width="2"  marker-end="url(#ah)"/><path d="M165,280 L292,280" fill="none" stroke="#888" stroke-width="2"  marker-end="url(#ah)"/><path d="M165,292 Q210,385 292,390" fill="none" stroke="#888" stroke-width="2"  marker-end="url(#ah)"/><path d="M452,170 Q520,175 552,262" fill="none" stroke="#888" stroke-width="2"  marker-end="url(#ah)"/><path d="M452,280 L552,280" fill="none" stroke="#888" stroke-width="2"  marker-end="url(#ah)"/><path d="M452,390 Q520,385 552,298" fill="none" stroke="#888" stroke-width="2"  marker-end="url(#ah)"/><path d="M732,280 L812,280" fill="none" stroke="#888" stroke-width="2"  marker-end="url(#ah)"/></svg><div class="l6-nd l6-io" style="left:90px;top:255px;width:75px;height:50px;"><div>输入</div></div><div class="l6-nd l6-llm" style="left:295px;top:140px;width:155px;height:60px;"><div>LLM 调用 1</div></div><div class="l6-nd l6-llm" style="left:295px;top:250px;width:155px;height:60px;"><div>LLM 调用 2</div></div><div class="l6-nd l6-llm" style="left:295px;top:360px;width:155px;height:60px;"><div>LLM 调用 3</div></div><div class="l6-nd l6-agg" style="left:555px;top:250px;width:175px;height:60px;"><div>聚合器<br><span class="en" style="font-size:13px">Aggregator</span></div></div><div class="l6-nd l6-io" style="left:815px;top:255px;width:80px;height:50px;"><div>输出</div></div><ul class="bul" style="left:90px;top:450px;width:1120px"><li style="font-size:22px;"><b>分段 Sectioning</b>：拆开互相独立、可并行的工作（例如一边判断查询是否安全，一边同时处理这个查询）。</li><li style="font-size:22px;"><b>投票 Voting</b>：推理时扩展——同一输入处理多次，由聚合器得出最终结论。</li><li style="font-size:22px;">让每次调用专注于一个方面。</li></ul><div class="src">图片来源：https://www.anthropic.com/engineering/building-effective-agents</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p18</div><div class="pageno">18</div>
+</body></html>

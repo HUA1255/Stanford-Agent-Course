@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l7-tab { position:absolute; border-collapse:collapse; }
+.l7-tab th, .l7-tab td { border:1px solid #999; padding:8px 12px; font-size:20px; line-height:1.35; text-align:left; vertical-align:top; }
+.l7-tab th { background:#eee; }
+.l7-ov { position:absolute; background:#fff; color:#e5261b; text-align:center; white-space:nowrap; line-height:1.2; }
+.l7-card { position:absolute; border:1px solid #ccc; border-radius:10px; background:#fafafa; padding:14px 18px; font-size:17px; line-height:1.5; }
+.l7-msg { position:absolute; border-radius:12px; padding:10px 14px; font-size:17px; line-height:1.45; }
+.l7-me { background:#2f80ed; color:#fff; }
+.l7-ai { background:#f0f0f0; color:#222; }
+.l7-pr { position:absolute; font-size:26px; line-height:1.45; }
+</style></head><body>
+<h1>睡眠时计算<span class="en">Sleep Time Compute [Lin et al., 2025]</span></h1>
+<div class="fig" style="left:30px;top:118px;width:640px"><img src="img/p60_302_128_978_667.png"></div><div class="note" style="left:700px;top:123px;width:550px;font-size:20px"><p>四个子图：o3-mini、o1、Claude 3.7 Sonnet、DeepSeek R1 在 <b>Stateful AIME 2024</b> 上。</p><p>横轴：每题平均测试时 token；纵轴：准确率。</p><p>蓝线：睡眠时计算；灰线：pass@k。</p><p>图 6：比较「测试时扩展 + 睡眠时计算」与并行测试时扩展（pass@k）。睡眠时计算一般<b>帕累托占优</b>于 pass@k。</p><p>注：讲者说这张图没有计入睡眠时花的 token。</p></div><div class="src">图片来源：https://arxiv.org/pdf/2504.13171</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p60</div><div class="pageno">60</div>
+</body></html>

@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l4-code { position:absolute; background:#1f1f1f; color:#eee; border-radius:22px; padding:22px 28px;
+  font-family:"SF Mono",Menlo,Consolas,monospace; font-size:14.5px; line-height:1.5; white-space:pre; }
+.l4-code .c { color:#8fc98f; }
+.l4-light { position:absolute; background:#f3f1ee; color:#111; border-radius:10px; padding:14px 18px;
+  font-family:"SF Mono",Menlo,Consolas,monospace; font-size:14px; line-height:1.42; white-space:pre; }
+.l4-light b.k { color:#8b1a1a; font-family:"PingFang SC",sans-serif; letter-spacing:1px; }
+.l4-tab td, .l4-tab th { padding:9px 12px; border-bottom:1px solid #ccc; font-size:19px; text-align:center; font-weight:400; }
+.l4-tab th { color:var(--accent); font-size:22px; border-bottom:2px solid var(--accent); }
+.l4-tab td.r { text-align:right; font-weight:700; }
+.l4-box { position:absolute; border:1.5px solid #333; border-radius:6px; background:#fff; text-align:center;
+  display:flex; flex-direction:column; justify-content:center; font-size:19px; line-height:1.35; }
+</style></head><body>
+<h1>ToolkenGPT 框架<span class="en">ToolkenGPT Framework</span></h1>
+<div class="note" style="left:56px;top:140px;width:1160px;font-size:27px">• LLM 预测下一个 token（可能是词，也可能是 toolken）</div><div class="fig" style="left:200px;top:215px;width:600px"><img src="img/p33_204_244_821_336.png"></div><div class="l4-box" style="left:50px;top:400px;width:210px;height:170px;background:#dbe8f5;border-color:#bbb"><b>预测出 toolken</b><br><span style='font-size:16px;color:#333'>切换模式</span></div><div class="note" style="left:262px;top:470px;width:26px;font-size:20px;color:#888">→</div><div class="l4-box" style="left:288px;top:400px;width:210px;height:170px;background:#dbe8f5;border-color:#bbb"><b>暂停生成</b><br><span style='font-size:16px;color:#333'>上下文移到一个新提示词</span></div><div class="note" style="left:500px;top:470px;width:26px;font-size:20px;color:#888">→</div><div class="l4-box" style="left:526px;top:400px;width:210px;height:170px;background:#dbe8f5;border-color:#bbb"><b>工具模式提示词</b><br><span style='font-size:16px;color:#333'>示范用 [tool](args) 语法</span></div><div class="note" style="left:738px;top:470px;width:26px;font-size:20px;color:#888">→</div><div class="l4-box" style="left:764px;top:400px;width:210px;height:170px;background:#dbe8f5;border-color:#bbb"><b>填入参数</b><br><span style='font-size:16px;color:#333'>简单的部分交给上下文学习（ICL）</span></div><div class="note" style="left:976px;top:470px;width:26px;font-size:20px;color:#888">→</div><div class="l4-box" style="left:1002px;top:400px;width:210px;height:170px;background:#dbe8f5;border-color:#bbb"><b>工具执行</b><br><span style='font-size:16px;color:#333'>返回值回到推理模式</span></div><div class="cap" style="left:820px;top:250px;width:420px;font-size:16px"><i>W<sub>ν</sub></i>：词嵌入；<i>W<sub>τ</sub></i>：toolken 嵌入。两者拼在一起做 softmax。</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p33</div><div class="pageno">33</div>
+</body></html>

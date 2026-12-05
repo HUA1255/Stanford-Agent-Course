@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>向量搜索<span class="en">Vector Search</span></h1>
+<ul class="bul" style="left:60px;top:140px;width:1160px"><li style="font-size:26px;">任务：给定一个查询向量，从 N 个分块向量中返回前 k 个</li><li style="font-size:26px;">精确搜索：暴力扫描，每个查询 O(N·d)</li><li style="font-size:26px;">近似最近邻（ANN）：牺牲一点召回率，换来大幅提速<ul><li>倒排文件索引（IVF）：对索引聚类，只探查最近的几个质心</li><li>乘积量化（PQ）：把每个向量压缩成一个短编码</li><li>HNSW：多层邻近图，从粗糙的上层开始贪心下降</li></ul></li></ul>
+<div class="zh-mark">中文译制 · 原幻灯片 p36</div><div class="pageno">36</div>
+</body></html>

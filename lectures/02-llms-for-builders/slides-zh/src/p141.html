@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>推理型 LLM：「顿悟」时刻<span class="en">Reasoning LLM: “Aha” moments</span></h1>
+<div class="fig" style="left:30px;top:120px;width:720px"><img src="img/p141_272_134_1008_655.png"></div><div class="note" style="left:780px;top:125px;width:470px;font-size:17px"><p><b>提示</b>：电影票和爆米花一共 18 美元，票比爆米花贵 6 美元，票多少钱？</p><p><b>回答</b>（&lt;think&gt; 里）：设爆米花 p，票 p + 6；先列 p + 6 = 18，得 p = 12、票 18——</p><p class='red'>「等等，不对。」</p><p>意识到只用了票价，而不是票 + 爆米花的总价；改为 p + (p + 6) = 18，得 p = 6，票价 12。</p><p>左下红字：模型学会了自我纠正。</p></div><div class="src">图片来源：magazine.sebastianraschka.com/p/controlling-reasoning-effort-in-llms</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p141</div><div class="pageno">141</div>
+</body></html>

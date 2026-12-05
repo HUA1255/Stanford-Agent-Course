@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l7-tab { position:absolute; border-collapse:collapse; }
+.l7-tab th, .l7-tab td { border:1px solid #999; padding:8px 12px; font-size:20px; line-height:1.35; text-align:left; vertical-align:top; }
+.l7-tab th { background:#eee; }
+.l7-ov { position:absolute; background:#fff; color:#e5261b; text-align:center; white-space:nowrap; line-height:1.2; }
+.l7-card { position:absolute; border:1px solid #ccc; border-radius:10px; background:#fafafa; padding:14px 18px; font-size:17px; line-height:1.5; }
+.l7-msg { position:absolute; border-radius:12px; padding:10px 14px; font-size:17px; line-height:1.45; }
+.l7-me { background:#2f80ed; color:#fff; }
+.l7-ai { background:#f0f0f0; color:#222; }
+.l7-pr { position:absolute; font-size:26px; line-height:1.45; }
+</style></head><body>
+<h1>从经验中学习：例子<span class="en">Learning from experience: Example [Wang et al., 2024]</span></h1>
+<div class="fig" style="left:101px;top:150px;width:1078px"><img src="img/p12_101_225_1179_575.png"></div><div class="note" style="left:50px;top:512px;width:1180px;font-size:18px">左：「按名字找地点」——任务目标：在地图上显示 {location}；轨迹：在 OpenStreetMap 搜索 {location}，<code>fill('145', {location})</code>、<code>click('147')</code>。右：「查某地邮编」——任务目标：告诉我 {location} 的邮编；<b>沿用前面学到的几步</b>先找到地点，再从地图或相关信息里取邮编，<code>send_msg_to_user("The zip code is {zip-code}")</code>。中间红字：沿用之前工作流的前几步；加更多步骤，逐步搭出更复杂的工作流。</div><div class="src">图片来源：https://arxiv.org/pdf/2409.07429</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p12</div><div class="pageno">12</div>
+</body></html>

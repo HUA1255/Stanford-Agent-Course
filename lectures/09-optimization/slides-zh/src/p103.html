@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l9-tab { position:absolute; border-collapse:collapse; }
+.l9-tab th, .l9-tab td { border-bottom:1px solid #bbb; padding:8px 12px; font-size:19px; line-height:1.4; text-align:left; vertical-align:top; }
+.l9-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l9-box { position:absolute; border:2px solid #555; border-radius:8px; text-align:center;
+          display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.3; }
+.l9-pill { position:absolute; border-radius:22px; padding:16px 22px; font-size:22px; line-height:1.45; }
+.l9-code { position:absolute; background:#1e1e1e; color:#e8e8e8; border-radius:10px; padding:16px 20px;
+           font-family:"SF Mono", Menlo, Consolas, monospace; font-size:15px; line-height:1.5; white-space:pre-wrap; }
+.l9-q { position:absolute; font-size:24px; line-height:1.45; }
+</style></head><body>
+<h1>在策略蒸馏的结果<span class="en">On Policy Distillation Results</span></h1>
+<table class="l9-tab" style="left:100px;top:160px;width:1080px;"><tr><th style="font-size:23px;width:40%;">方法 <span class="en" style="font-size:14px">Method</span></th><th style="font-size:23px;width:18%;">AIME'24</th><th style="font-size:23px;width:22%;">GPQA-Diamond</th><th style="font-size:23px;width:20%;">GPU 小时 <span class="en" style="font-size:14px">GPU Hours</span></th></tr><tr><td style="font-size:23px;"><span style='color:#1f5fbf'>■</span> 离策略蒸馏 <span class="en" style="font-size:13px">Off-policy distillation</span></td><td style="font-size:23px;">55.0%</td><td style="font-size:23px;">55.6%</td><td style="font-size:23px;">未报告</td></tr><tr><td style="font-size:23px;"><span style='color:#1f9fe0'>■</span> + 强化学习 <span class="en" style="font-size:13px">Reinforcement learning</span></td><td style="font-size:23px;">67.6%</td><td style="font-size:23px;">61.3%</td><td style="font-size:23px;">17,920</td></tr><tr><td style="font-size:23px;"><span style='color:#1a9a70'>■</span> + 在策略蒸馏 <span class="en" style="font-size:13px">On-policy distillation</span></td><td style="font-size:23px;">74.4%</td><td style="font-size:23px;">63.3%</td><td style="font-size:23px;">1,800</td></tr></table><div class="cap" style="left:100px;top:440px;width:1080px;">图 8：出自 Qwen3 技术报告表 21。</div><div class="note" style="left:60px;top:510px;width:1160px;font-size:27px;text-align:center">在策略蒸馏比 RL <b>更高效</b>，产出的模型也<b>更好</b>。</div><div class="src">图片来源：https://thinkingmachines.ai/blog/on-policy-distillation/</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p103</div><div class="pageno">103</div>
+</body></html>

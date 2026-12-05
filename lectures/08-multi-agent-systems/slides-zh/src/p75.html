@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l8-tab { position:absolute; border-collapse:collapse; }
+.l8-tab th, .l8-tab td { border-bottom:1px solid #bbb; padding:9px 12px; font-size:19px; line-height:1.4; text-align:left; vertical-align:top; }
+.l8-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l8-box { position:absolute; border:2px solid #9cc47a; background:#eef6e6; border-radius:6px; text-align:center;
+          display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.3; }
+.l8-pur { border-color:#a99ad6; background:#ece8f8; }
+.l8-card { position:absolute; border:1px solid #ccc; border-radius:10px; background:#fafafa; padding:14px 18px; font-size:16px; line-height:1.5; }
+.l8-code { position:absolute; background:#1e1e1e; color:#e8e8e8; border-radius:12px; padding:26px 30px;
+           font-family:"SF Mono", Menlo, Consolas, monospace; font-size:21px; line-height:1.55; white-space:pre; }
+.l8-col { position:absolute; font-size:24px; line-height:1.45; }
+</style></head><body>
+<h1>CooperBench<span class="en">CooperBench [Khatua et al., 2026]</span></h1>
+<div class="fig" style="left:100px;top:105px;width:1080px"><img src="img/p75_9_153_1271_640.png"></div><div class="cap" style="left:60px;top:525px;width:1160px;font-size:15px">左：各模型的成功率，蓝点 Solo（一个智能体做两个任务）、黑点 Coop（两个智能体协作）：gpt-5 0.48 vs 0.28；claude 0.47 vs 0.26；minimax 0.36 vs 0.14；qwen coder 0.22 vs 0.13；qwen 0.06 vs 0.05。右：成功率随相对难度变化，灰色区域是两者的差距——最易和最难的两端差距小，中间难度差距最大。</div><div class="note" style="left:40px;top:612px;width:1200px;font-size:22px;color:var(--accent);text-align:center"><span style='color:#111'>一个智能体解两个任务，比协调两个智能体更好。</span></div><div class="src">图片来源：https://arxiv.org/pdf/2601.13295</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p75</div><div class="pageno">75</div>
+</body></html>

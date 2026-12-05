@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>混合搜索与倒数排名融合<span class="en">Hybrid Search and Reciprocal Rank Fusion</span></h1>
+<ul class="bul" style="left:60px;top:130px;width:1160px"><li style="font-size:24px;">两种方法的失败方式不同：BM25 抓不住改写（同义不同词），稠密检索抓不住罕见字面量（如错误码、产品编号）</li><li style="font-size:24px;"><b>混合搜索</b>：两个检索器都跑，再融合两份排序列表</li><li style="font-size:24px;"><b>倒数排名融合</b>（RRF）：合并名次，而不是原始分数<ul><li>不需要按语料库调参，适用于任意数量的检索器</li></ul></li></ul><div class="fig" style="left:300px;top:480px;width:600px"><img src="img/p49_270_525_960_650.png"></div>
+<div class="zh-mark">中文译制 · 原幻灯片 p49</div><div class="pageno">49</div>
+</body></html>

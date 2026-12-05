@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>ReAct：为智能体做微调<span class="en">ReAct: Finetuning for Agents</span></h1>
+<div class="fig" style="left:100px;top:115px;width:840px"><img src="img/p35_83_139_1197_575.png"></div><div class="cap" style="left:970px;top:130px;width:280px;font-size:16px">左：提示学习（learning = prompt）；右：微调（learning = finetune）。<br>纵轴 HotpotQA EM，横轴模型规模 8b / 62b / 540b。<br>方法：Standard（标准）、CoT、Act（只行动）、ReAct。<br>（微调没有 540b 的结果。）</div><div class="note" style="left:60px;top:455px;width:1160px;font-size:22px;line-height:1.5">有意思的是，原论文发现要<b>微调</b>才能得到最好的效果：只靠提示时，模型越大 ReAct 越落后于 Standard / CoT；微调后 Act 和 ReAct 明显领先。<br>现在，在后训练阶段把模型微调成会当智能体，已经是常规做法。</div><div class="src">图片来源：https://arxiv.org/pdf/2210.03629</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p35</div><div class="pageno">35</div>
+</body></html>

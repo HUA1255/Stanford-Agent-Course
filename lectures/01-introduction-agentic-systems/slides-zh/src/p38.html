@@ -1,0 +1,7 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>自一致性<span class="en">Self-Consistency [Wang et al., 2023]</span></h1>
+<ul class="bul" style="left:60px;top:125px;width:1160px"><li style="font-size:23px;">用思维链（CoT）提示语言模型</li><li style="font-size:23px;">生成一组多样的推理路径</li><li style="font-size:23px;">聚合：在最终答案集合中选出<b><i>最一致</i></b>的答案</li></ul><div class="fig" style="left:40px;top:285px;width:800px"><img src="img/p38_83_271_1017_694.png"></div><div class="note" style="left:870px;top:300px;width:370px;"><p class="h">上：思维链 + 贪心解码</p><p>只走一条推理路径，得到「答案是 $14」✗</p>
+<p class="h">下：自一致性</p><p>采样多条不同的推理路径（得到 $18、$26、$18），把推理路径「边缘化」掉，对最终答案多数投票 → $18 ✓</p>
+<p style="color:#555;font-size:15px">例题：Janet 的鸭子每天下 16 个蛋，她早餐吃 3 个、给朋友烤松饼用 4 个，剩下的每个卖 $2，她每天赚多少？</p></div>
+<div class="zh-mark">中文译制 · 原幻灯片 p38</div><div class="pageno">38</div>
+</body></html>

@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l9-tab { position:absolute; border-collapse:collapse; }
+.l9-tab th, .l9-tab td { border-bottom:1px solid #bbb; padding:8px 12px; font-size:19px; line-height:1.4; text-align:left; vertical-align:top; }
+.l9-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l9-box { position:absolute; border:2px solid #555; border-radius:8px; text-align:center;
+          display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.3; }
+.l9-pill { position:absolute; border-radius:22px; padding:16px 22px; font-size:22px; line-height:1.45; }
+.l9-code { position:absolute; background:#1e1e1e; color:#e8e8e8; border-radius:10px; padding:16px 20px;
+           font-family:"SF Mono", Menlo, Consolas, monospace; font-size:15px; line-height:1.5; white-space:pre-wrap; }
+.l9-q { position:absolute; font-size:24px; line-height:1.45; }
+</style></head><body>
+<h1>回顾：指令微调<span class="en">Recall: Instruction Finetuning</span></h1>
+<div class="fig" style="left:30px;top:115px;width:800px"><img src="img/p73_170_142_1110_626.png"></div><div class="note" style="left:860px;top:120px;width:390px;font-size:16px"><p>多种指令（左）进同一个语言模型（中），学习输出期望回答（右）：</p><p>· 指令微调：「请回答下面的问题。氮的沸点是多少？」→「-320.4F」</p><p>· 思维链微调：「一步一步推理回答：食堂有 23 个苹果，午餐用掉 20 个，又买了 6 个，现在有几个？」→ 写出推理，答 9</p><p>多任务指令微调（1.8K 个任务）。</p><p>推理时：泛化到没见过的任务，例如「杰弗里·辛顿能和乔治·华盛顿对话吗？回答前先给出理由。」→「辛顿 1947 年出生，华盛顿 1799 年去世，所以不能。」</p></div><div class="src">图片来源：https://arxiv.org/pdf/2210.11416</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p73</div><div class="pageno">73</div>
+</body></html>

@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l9-tab { position:absolute; border-collapse:collapse; }
+.l9-tab th, .l9-tab td { border-bottom:1px solid #bbb; padding:8px 12px; font-size:19px; line-height:1.4; text-align:left; vertical-align:top; }
+.l9-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l9-box { position:absolute; border:2px solid #555; border-radius:8px; text-align:center;
+          display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.3; }
+.l9-pill { position:absolute; border-radius:22px; padding:16px 22px; font-size:22px; line-height:1.45; }
+.l9-code { position:absolute; background:#1e1e1e; color:#e8e8e8; border-radius:10px; padding:16px 20px;
+           font-family:"SF Mono", Menlo, Consolas, monospace; font-size:15px; line-height:1.5; white-space:pre-wrap; }
+.l9-q { position:absolute; font-size:24px; line-height:1.45; }
+</style></head><body>
+<h1>（上下文）优化还有必要吗？<span class="en">Is (Context) Optimization Necessary?</span></h1>
+<ul class="bul" style="left:56px;top:190px;width:780px"><li style="font-size:25px;">我们真的还需要摆弄提示词吗？</li><li style="font-size:25px;">模型规模变大不就自然会变好吗？</li></ul><ul class="bul" style="left:56px;top:360px;width:820px"><li style="font-size:25px;">优化适合做<b>最后一公里</b>适配。<ul><li>一旦知道你的具体场景，就能针对它做适配。</li><li>模型给出很好的通用方案，我们针对具体需求做优化。</li></ul></li></ul><div class="fig" style="left:890px;top:150px;width:360px"><img src="img/p09_880_155_1253_528.png"></div><div class="cap" style="left:890px;top:515px;width:360px;font-size:14px">插图：「最后一公里配送问题」——前 99% 的路程 vs 最后 1 英里</div><div class="src">图片来源：https://msukhareva.substack.com/p/the-last-mile-problem</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p9</div><div class="pageno">9</div>
+</body></html>

@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l6-nd { position:absolute; display:flex; align-items:center; justify-content:center; text-align:center;
+  font-size:19px; line-height:1.25; border:2px solid; }
+.l6-io { background:#fdeee8; border-color:#f0c4b4; color:#c0573a; border-radius:28px; }
+.l6-llm { background:#eef5e4; border-color:#c4dcaa; color:#4f8a22; border-radius:4px; }
+.l6-agg { background:#f1effb; border-color:#c9c3ea; color:#5b4fc0; border-radius:4px; }
+.l6-pipe { background:#eef0fb; border-color:#9aa3d8; color:#222; border-radius:4px; font-size:17px; }
+.l6-lab { position:absolute; font-size:16px; color:#555; text-align:center; line-height:1.25; }
+.l6-tab { position:absolute; border-collapse:collapse; }
+.l6-tab th, .l6-tab td { border:1px solid #888; padding:6px 10px; font-size:18px; line-height:1.35; text-align:center; }
+.l6-tab th { background:#d9d9d9; }
+.l6-ins { position:absolute; background:#4dbcf5; border:3px solid #0b4f8a; border-radius:14px; padding:14px 16px;
+  font-size:23px; line-height:1.4; }
+.l6-mono td { font-family:"SF Mono", Menlo, monospace; }
+.l6-dark { background:#22272e; color:#ddd; }
+.l6-dark td { border:1px solid #444 !important; text-align:left !important; font-size:18px !important; }
+.l6-ov { position:absolute; background:#fff; color:#e5261b; text-align:center; white-space:nowrap; line-height:1.2; }
+</style></head><body>
+<h1>JSON 动作<span class="en">JSON Actions</span></h1>
+<div class="l6-ins" style="left:30px;top:150px;width:330px"><b>指令：</b><br>找出购买手机型号「CodeAct 1」最划算的国家。要考虑的国家是美国、日本、德国和印度。</div><div class="fig" style="left:420px;top:105px;width:740px"><img src="img/p44_415_42_1227_621.png"></div><div class="cap" style="left:30px;top:420px;width:340px;font-size:16px">右图：用文本 / JSON 当动作的 ReAct 智能体。每次只调一个工具：查德国汇率 → 查德国手机价格 → 换算并加税……每个国家都要重复（中间省略），最后回答「最划算的是日本，904.00 美元」。</div><div class="src">图片来源：https://arxiv.org/pdf/2402.01030</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p44</div><div class="pageno">44</div>
+</body></html>

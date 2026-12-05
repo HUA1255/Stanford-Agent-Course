@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>HNSW：图是怎么建的（备用页）<span class="en">How the graph is built (backup)</span></h1>
+<ul class="bul" style="left:60px;top:160px;width:600px"><li style="font-size:24px;"><b>逐个插入</b>向量</li><li style="font-size:24px;"><b>随机选它的最高层</b>：大多数节点留在第 0 层，只有少数到达顶层</li><li style="font-size:24px;"><b>在每一层建立连接</b>：连向 M 个最近邻，外加一条用启发式选出、通往另一个簇的连接，让贪心遍历不会被困住</li></ul><div class="fig" style="left:690px;top:110px;width:540px"><img src="img/p38_686_96_1228_629.png"></div><div class="cap" style="left:690px;top:655px;width:540px;font-size:13px">图：插入的元素（绿）连向簇 1 内的近邻，另加一条启发式选出的长连接通向簇 2</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p38</div><div class="pageno">38</div>
+</body></html>

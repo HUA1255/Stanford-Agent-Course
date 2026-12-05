@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>ToolLLM：让 LLM 会用 1.6 万多个 API<span class="en">ToolLLM: Enable LLMs to Use 16k+ APIs</span></h1>
+<div class="note" style="left:56px;top:135px;width:1170px;font-size:25px">微调 LLaMA 得到 ToolLLaMA，并配一个神经网络 <b>API 检索器</b>，为每条指令推荐合适的 API。</div><div class="fig" style="left:40px;top:215px;width:1200px"><img src="img/p38_26_262_1254_623.png"></div><div class="cap" style="left:40px;top:575px;width:1200px;font-size:16px">在上一页的数据构造与训练之外，右半边是<b>推理</b>（橙色）：指令先经 API 检索器找到相关 API，ToolLLaMA 反复调用 RapidAPI（×N 轮）后给出最终答案，再用 ToolEval 评估。</div><div class="src">https://github.com/OpenBMB/ToolBench</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p38</div><div class="pageno">38</div>
+</body></html>

@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l9-tab { position:absolute; border-collapse:collapse; }
+.l9-tab th, .l9-tab td { border-bottom:1px solid #bbb; padding:8px 12px; font-size:19px; line-height:1.4; text-align:left; vertical-align:top; }
+.l9-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l9-box { position:absolute; border:2px solid #555; border-radius:8px; text-align:center;
+          display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.3; }
+.l9-pill { position:absolute; border-radius:22px; padding:16px 22px; font-size:22px; line-height:1.45; }
+.l9-code { position:absolute; background:#1e1e1e; color:#e8e8e8; border-radius:10px; padding:16px 20px;
+           font-family:"SF Mono", Menlo, Consolas, monospace; font-size:15px; line-height:1.5; white-space:pre-wrap; }
+.l9-q { position:absolute; font-size:24px; line-height:1.45; }
+</style></head><body>
+<h1>SFT vs RL vs 在策略蒸馏<span class="en">SFT vs RL vs On Policy Distillation</span></h1>
+<div class="fig" style="left:140px;top:105px;width:1000px"><img src="img/p98_40_120_1260_665.png"></div><div class="note" style="left:156px;top:185px;width:94px;height:49px;background:#fff;font-size:26px;line-height:1.2;display:flex;align-items:center;justify-content:center;text-align:center">SFT</div><div class="note" style="left:156px;top:318px;width:94px;height:44px;background:#fff;font-size:26px;line-height:1.2;display:flex;align-items:center;justify-content:center;text-align:center">RL</div><div class="note" style="left:140px;top:418px;width:147px;height:74px;background:#fff;font-size:26px;line-height:1.2;display:flex;align-items:center;justify-content:center;text-align:center">在策略<br>蒸馏</div><div class="cap" style="left:60px;top:570px;width:1160px;font-size:15px">提示词：What is 5 + (2 × 3)? · SFT：教师轨迹，下面的百分比是<b>学生</b>对每个 token 的条件概率 · RL：学生轨迹，整条 reward: 0 · 在策略蒸馏：学生轨迹，下面的百分比是<b>教师</b>对每个 token 的条件概率（「2」只有 5%）。</div><div class="src">图片来源：https://thinkingmachines.ai/blog/on-policy-distillation/</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p98</div><div class="pageno">98</div>
+</body></html>

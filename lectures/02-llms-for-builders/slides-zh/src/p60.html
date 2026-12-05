@@ -1,0 +1,8 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>仅解码器 Transformer：全貌<span class="en">Decoder-only Transformer</span></h1>
+<div class="fig" style="left:40px;top:120px;width:950px"><img src="img/p60_0_0_1280_665.png"></div><div class="note" style="left:1010px;top:125px;width:245px;font-size:16px"><p>自下而上（p28–60）：</p>
+<p>token → 词向量 Embedding（p29）+ 位置向量 Positional Embedding（p30）</p>
+<p>→ <b>Transformer 块</b>：Layer Norm → 多头因果自注意力 → 残差相加 → Layer Norm → 前馈层 Feed Forward → 残差相加；重复 <b>N</b> 次</p>
+<p>→ Layer Norm → <b>LM Head</b> → 每个位置做 Softmax，得到下一个 token 的概率分布</p></div>
+<div class="zh-mark">中文译制 · 原幻灯片 p60</div><div class="pageno">60</div>
+</body></html>

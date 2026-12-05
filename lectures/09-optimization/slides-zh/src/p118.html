@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l9-tab { position:absolute; border-collapse:collapse; }
+.l9-tab th, .l9-tab td { border-bottom:1px solid #bbb; padding:8px 12px; font-size:19px; line-height:1.4; text-align:left; vertical-align:top; }
+.l9-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l9-box { position:absolute; border:2px solid #555; border-radius:8px; text-align:center;
+          display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.3; }
+.l9-pill { position:absolute; border-radius:22px; padding:16px 22px; font-size:22px; line-height:1.45; }
+.l9-code { position:absolute; background:#1e1e1e; color:#e8e8e8; border-radius:10px; padding:16px 20px;
+           font-family:"SF Mono", Menlo, Consolas, monospace; font-size:15px; line-height:1.5; white-space:pre-wrap; }
+.l9-q { position:absolute; font-size:24px; line-height:1.45; }
+</style></head><body>
+<h1>BetterTogether [Soylu et al., 2024]<span class="en">BetterTogether</span></h1>
+<div class="fig" style="left:30px;top:115px;width:1220px"><img src="img/p118_33_164_1261_466.png"></div><div class="cap" style="left:50px;top:425px;width:1180px;">左：算法 1 BetterTogether——交替做提示词优化和权重优化：Π′ ← 优化提示词；Θ′ ← 微调权重；Π″ ← 再优化提示词。右：三个模型（mistral-7b-instruct、llama-2-7b-chat、llama-3-8b-instruct）× 三个任务（HotpotQA、GSM8K、Iris）。基线策略：零样本、只优化提示词（Π）、只优化权重（Θ）、Π→Π、Θ→Θ；BetterTogether 策略：Π→Θ、Θ→Π、Π→Θ→Π。</div><div class="note" style="left:60px;top:540px;width:1160px;font-size:26px;text-align:center">有时最好的是：<b>先优化提示词，再优化权重，再优化提示词</b>。</div><div class="src">图片来源：https://aclanthology.org/2024.emnlp-main.597.pdf</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p118</div><div class="pageno">118</div>
+</body></html>

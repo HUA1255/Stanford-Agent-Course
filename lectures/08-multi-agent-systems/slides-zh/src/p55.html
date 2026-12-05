@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l8-tab { position:absolute; border-collapse:collapse; }
+.l8-tab th, .l8-tab td { border-bottom:1px solid #bbb; padding:9px 12px; font-size:19px; line-height:1.4; text-align:left; vertical-align:top; }
+.l8-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l8-box { position:absolute; border:2px solid #9cc47a; background:#eef6e6; border-radius:6px; text-align:center;
+          display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.3; }
+.l8-pur { border-color:#a99ad6; background:#ece8f8; }
+.l8-card { position:absolute; border:1px solid #ccc; border-radius:10px; background:#fafafa; padding:14px 18px; font-size:16px; line-height:1.5; }
+.l8-code { position:absolute; background:#1e1e1e; color:#e8e8e8; border-radius:12px; padding:26px 30px;
+           font-family:"SF Mono", Menlo, Consolas, monospace; font-size:21px; line-height:1.55; white-space:pre; }
+.l8-col { position:absolute; font-size:24px; line-height:1.45; }
+</style></head><body>
+<h1>Magentic-One<span class="en">Magentic-One [Fourney et al., 2024]</span></h1>
+<div class="note" style="left:50px;top:150px;width:380px;font-size:26px;line-height:1.5">编排者智能体维护一份<b>任务账本</b>，记录计划和要分给工作者智能体的工作。</div><div class="cap" style="left:50px;top:340px;width:380px;font-size:15px">外循环「任务账本」：建立或更新账本——已知或已核实的事实、要查的事实、要推导的事实（计算或逻辑）、有根据的猜测、任务计划。内循环「进度账本」：任务完成了吗？陷入无效循环了吗？有进展吗？下一个发言者是谁？给下一个发言者的指令。完成就报告最终答案或有根据的猜测；没进展且停滞计数 &gt; 2 就回到外循环重新规划。工作者：Coder（写代码、推理）、ComputerTerminal（执行代码）、WebSurfer（浏览网页）、FileSurfer（浏览文件）。</div><div class="fig" style="left:450px;top:100px;width:654px"><img src="img/p55_465_40_1250_712.png"></div><div class="src">图片来源：https://arxiv.org/pdf/2411.04468</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p55</div><div class="pageno">55</div>
+</body></html>

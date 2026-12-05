@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>检索增强生成（RAG）<span class="en">Retrieval Augmented Generation</span></h1>
+<div class="fig" style="left:100px;top:125px;width:1080px"><img src="img/p14_12_186_1225_558.png"></div><div class="note" style="left:50px;top:471px;width:1180px;font-size:18px">左：查询 x（问答问题、事实核验的陈述、Jeopardy 出题的答案）→ <b>查询编码器</b> q(x) → 用 <b>MIPS</b>（最大内积搜索）在<b>文档索引</b> d(z) 中找到前 K 篇文档 z<sub>1</sub>…z<sub>4</sub>（检索器 p<sub>η</sub>，<b>非参数化</b>）→ <b>生成器</b> p<sub>θ</sub>（<b>参数化</b>）对各文档<b>边缘化</b>，输出 y。上方虚线：<b>端到端反向传播</b>经过 q 和 p<sub>θ</sub>（文档索引不更新）。另见 REALM、DPR 等工作。<span style='color:#555'>[Lewis et al., 2021]</span></div>
+<div class="zh-mark">中文译制 · 原幻灯片 p14</div><div class="pageno">14</div>
+</body></html>

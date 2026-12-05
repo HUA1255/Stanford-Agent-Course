@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l7-tab { position:absolute; border-collapse:collapse; }
+.l7-tab th, .l7-tab td { border:1px solid #999; padding:8px 12px; font-size:20px; line-height:1.35; text-align:left; vertical-align:top; }
+.l7-tab th { background:#eee; }
+.l7-ov { position:absolute; background:#fff; color:#e5261b; text-align:center; white-space:nowrap; line-height:1.2; }
+.l7-card { position:absolute; border:1px solid #ccc; border-radius:10px; background:#fafafa; padding:14px 18px; font-size:17px; line-height:1.5; }
+.l7-msg { position:absolute; border-radius:12px; padding:10px 14px; font-size:17px; line-height:1.45; }
+.l7-me { background:#2f80ed; color:#fff; }
+.l7-ai { background:#f0f0f0; color:#222; }
+.l7-pr { position:absolute; font-size:26px; line-height:1.45; }
+</style></head><body>
+<h1>MemoryOS<span class="en">MemoryOS [Kang et al., 2025]</span></h1>
+<div class="fig" style="left:30px;top:118px;width:760px"><img src="img/p48_188_135_1092_660.png"></div><div class="note" style="left:820px;top:123px;width:430px;font-size:17px"><p>图 1：MemoryOS 总体架构，包括记忆的<b>存储、更新、检索、回复</b>。</p><p><b>STM</b>（短期记忆）：按页的 FIFO；新对话页压入 STM。</p><p><b>MTM</b>（中期记忆）：按「段」组织对话链，有「热度」；热度 &gt; τ 的段更新到 LPM，冷的段会被删除；检索时取前 m 个段。</p><p><b>LPM</b>（长期人设记忆）：用户人设（用户知识库、用户特征、用户档案）和智能体人设（智能体特征、智能体档案）。</p><p>查询来时从三层分别检索，交给回复生成。</p></div><div class="src">图片来源：https://arxiv.org/pdf/2506.06326</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p48</div><div class="pageno">48</div>
+</body></html>

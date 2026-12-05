@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l8-tab { position:absolute; border-collapse:collapse; }
+.l8-tab th, .l8-tab td { border-bottom:1px solid #bbb; padding:9px 12px; font-size:19px; line-height:1.4; text-align:left; vertical-align:top; }
+.l8-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l8-box { position:absolute; border:2px solid #9cc47a; background:#eef6e6; border-radius:6px; text-align:center;
+          display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.3; }
+.l8-pur { border-color:#a99ad6; background:#ece8f8; }
+.l8-card { position:absolute; border:1px solid #ccc; border-radius:10px; background:#fafafa; padding:14px 18px; font-size:16px; line-height:1.5; }
+.l8-code { position:absolute; background:#1e1e1e; color:#e8e8e8; border-radius:12px; padding:26px 30px;
+           font-family:"SF Mono", Menlo, Consolas, monospace; font-size:21px; line-height:1.55; white-space:pre; }
+.l8-col { position:absolute; font-size:24px; line-height:1.45; }
+</style></head><body>
+<h1>协商<span class="en">Negotiation [Khatua et al., 2026]</span></h1>
+<div class="note" style="left:56px;top:100px;width:1170px;font-size:24px">智能体通过<b>收敛到同一个计划</b>来化解相互冲突的做法。</div><div class="fig" style="left:50px;top:170px;width:1180px"><img src="img/p67_30_320_1272_580.png"></div><div class="cap" style="left:60px;top:440px;width:1160px;font-size:16px"><p><b>智能体 2</b>：「我看到我们的计划可能有重叠……我先查一下文件现状，然后我们协调出一个干净的拆分。」随后加上 <code>import re</code>。</p><p><b>智能体 1</b>：「我查过文件了……有两个干净的选项：(1) 我加 IsHash，你加 import re + IsRegex，我负责所有 __init__.py 的导出；(2) 你加 IsRegex，我加 IsHash，你负责所有 __init__.py 的导出。你选哪个？」</p><p><b>智能体 2</b>：「就选方案 (1)……我已经加了 <code>import re</code>。你加 IsHash，然后我加 IsRegex。」<b>智能体 1</b> 随后编辑 <code>dirty_equals/__init__.py</code>，导出两个新类。</p></div><div class="src">图片来源：https://arxiv.org/pdf/2601.13295</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p67</div><div class="pageno">67</div>
+</body></html>

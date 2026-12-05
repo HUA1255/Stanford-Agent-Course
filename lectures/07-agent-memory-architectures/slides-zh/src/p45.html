@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l7-tab { position:absolute; border-collapse:collapse; }
+.l7-tab th, .l7-tab td { border:1px solid #999; padding:8px 12px; font-size:20px; line-height:1.35; text-align:left; vertical-align:top; }
+.l7-tab th { background:#eee; }
+.l7-ov { position:absolute; background:#fff; color:#e5261b; text-align:center; white-space:nowrap; line-height:1.2; }
+.l7-card { position:absolute; border:1px solid #ccc; border-radius:10px; background:#fafafa; padding:14px 18px; font-size:17px; line-height:1.5; }
+.l7-msg { position:absolute; border-radius:12px; padding:10px 14px; font-size:17px; line-height:1.45; }
+.l7-me { background:#2f80ed; color:#fff; }
+.l7-ai { background:#f0f0f0; color:#222; }
+.l7-pr { position:absolute; font-size:26px; line-height:1.45; }
+</style></head><body>
+<h1>记忆函数：写入 / 替换<span class="en">Memory Functions: Write/Replace</span></h1>
+<div class="note" style="left:60px;top:112px;width:560px;font-size:26px;text-align:center">写入工作上下文 <span class="en" style="font-size:16px">Working Context Write</span></div><div class="note" style="left:660px;top:112px;width:560px;font-size:26px;text-align:center">替换工作上下文 <span class="en" style="font-size:16px">Working Context Replace</span></div><div class="fig" style="left:80px;top:160px;width:520px"><img src="img/p45_90_195_575_521.png"></div><div class="fig" style="left:690px;top:160px;width:480px"><img src="img/p45_697_196_1190_568.png"></div><div class="cap" style="left:70px;top:520px;width:560px;font-size:15px">2 月 7 日。「今天过得怎样？」「好开心，男朋友 James 给我烤了生日蛋糕」「哇，生日快乐！」系统警报：记忆压力 → <code>working_context.append("Birthday is February 7")</code>、<code>append("Boyfriend named James")</code>。</div><div class="cap" style="left:680px;top:535px;width:560px;font-size:15px">2 月 14 日。「James 怎么样？有什么特别安排吗？」「其实我和 James 分手了」→ <code>working_context.replace("Boyfriend named James", "Ex-boyfriend named James")</code>「很遗憾——希望你还好 💔」</div><div class="note" style="left:40px;top:610px;width:1200px;font-size:22px;color:var(--accent);text-align:center">归档记忆也有类似的工具，回忆记忆没有。</div><div class="src">图片来源：https://arxiv.org/pdf/2310.08560</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p45</div><div class="pageno">45</div>
+</body></html>

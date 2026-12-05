@@ -1,6 +1,57 @@
-# Stanford CS329Z · Engineering AI Agents 学习笔记
+# Stanford CS329Z · Engineering AI Agents 中文学习笔记
+<img width="2940" height="1602" alt="image" src="https://github.com/user-attachments/assets/aac47c18-6e45-44de-b6d7-2ccd514425f8" />
 
-个人学习 [Stanford CS329Z: Engineering AI Agents（Fall 2026）](https://cs329z.stanford.edu/) 的笔记与作业记录。
+这是我学习斯坦福公开课 [CS329Z: Engineering AI Agents（Fall 2026）](https://cs329z.stanford.edu/) 的中文笔记和中文译制课件。课程讲怎样用大模型搭建智能体系统：RAG、工具调用、框架与编排、设计模式、记忆、多智能体、优化、数据、评测和安全。
+
+我希望这个仓库能帮助中文读者看懂这门课。
+
+## 仓库特点
+
+![中文幻灯片翻页浏览：点「英文原图」或按 E，同一页在中文版和英文原版之间切换](docs/slides-zh-demo.gif)
+
+- **中英对照的中文幻灯片**：英文课件逐页译成中文，页码和原版一一对应，版式按原图重排，图表和截图保留原样。每讲有一个翻页浏览页（`slides-zh/index.html`）：点底部的「英文原图」按钮或按 `E`，当前这一页立刻切换成英文原版，再按一次切回中文。看中文时遇到术语或想核对原意，不用翻 PDF 找页码。上图是第 06 讲第 16、17 页的效果。
+- **逐页课堂笔记**：笔记按幻灯片顺序写，每一节标出页码。每页插入中文幻灯片，下方附英文原图链接。笔记还收录了老师口头补充的内容和课堂问答，这些在幻灯片上看不到。
+- **每讲开头都有总览**：一段总结，加一张课程结构表（每部分对应的幻灯片页码、视频时间码、内容）。可以先看总览，再决定细看哪部分。
+- **原始资料齐全**：每讲附英文原版 PDF、课程视频链接和课程阅读材料（论文、博客）的链接。
+- **补充图解**：难懂的概念另画了中文图解，例如第 06 讲的提示链、STORM、Archon、Reflexion、事件日志（见 `lectures/06-agent-design-patterns-scaffolds/diagrams/`）。
+
+## 推荐重点看什么
+
+目前笔记和中文幻灯片都做完的是第 01、02、03、05、06、07、08、09 讲，其余各讲还在整理中（见下面的课程进度表）。
+
+| 想了解 | 看哪一讲 |
+|---|---|
+| 智能体是什么，由哪些部分组成 | 01 什么是智能体系统（另有逐页讲稿 `script.md`，可以照着重讲） |
+| 给工程师的大模型基础 | 02 LLMs for Builders |
+| RAG 怎么做 | 03 检索增强生成 |
+| 工作流和智能体的常用模式、上下文管理 | 06 设计模式与脚手架（有补充图解） |
+| 智能体怎么记东西 | 07 记忆架构 |
+| 多个智能体怎么协作 | 08 多智能体系统 |
+| 提示词优化（DSPy、GEPA）和微调、强化学习 | 09 优化（125 页，全部译成中文） |
+
+## 怎么使用
+
+**在线看**：直接在 GitHub 上打开各讲的 `notes.md`，中文幻灯片图片会显示在正文里。
+
+**看中文幻灯片翻页版**：GitHub 不能直接运行 HTML 页面，要先下载到本地：
+
+```bash
+git clone --recurse-submodules https://github.com/HUA1255/Stanford-Agent-Course.git
+```
+
+然后双击某一讲的 `slides-zh/index.html`，用浏览器打开即可，不需要装任何东西。操作方法：
+
+| 操作 | 按键 / 按钮 |
+|---|---|
+| 翻页 | `←` `→`、空格，或点画面左半边 / 右半边，手机上左右滑动 |
+| 切换中文版 / 英文原图 | `E`，或点底部「英文原图」按钮 |
+| 跳到某页 | 底部下拉框，或在网址后加 `#p37` |
+| 第一页 / 最后一页 | `Home` / `End` |
+| 全屏 | `F` |
+
+仓库约 400 MB，克隆需要一些时间。
+
+**只要某一讲的课件**：在 GitHub 上进入那一讲的目录，下载 `slides.pdf`（英文原版），或下载 `slides-zh/` 里的图片（中文版）。
 
 ## 目录结构
 
@@ -8,13 +59,14 @@
 lectures/NN-<主题>/
   notes.md     # 课次信息、阅读材料、我的笔记
   slides.pdf   # 课程官方课件（英文原版）
-  slides/pNN.jpg  # 英文原版截图（脚本从 PDF 导出）
+  slides/pNN.jpg  # 英文原版截图，每页一张（从 PDF 导出），翻页浏览页切换英文时显示它
   slides-zh/      # 我做的中文译制幻灯片
-    pNN.jpg       #   每页渲染图
+    pNN.jpg       #   每页中文渲染图
     index.html    #   翻页浏览页：← → 翻页，E 切换英文原图，F 全屏，#p37 直达某页
     src/build.py  #   每页放什么；裁图素材和单页 HTML 是中间产物，不入库，由脚本重新生成（需要 Chrome）
 assignments/
   assignment1-harness/   # HW1，git submodule → github.com/cs329z/assignment1-harness
+docs/                    # README 用的演示图
 scripts/
   lectures.json          # 课次元数据
   fetch_slides.py        # 建目录 + 下载课件 + 重建笔记插图
@@ -22,12 +74,11 @@ scripts/
   lecture_tools/         # 整理笔记用的小工具：slides.py（读 PPT、导出截图）、fix_transcript.py（按勘误表订正转录稿）
 ```
 
-## 获取课件
+## 课件来源与更新
 
-英文课件来自课程官网 <https://cs329z.stanford.edu/>，版权归课程所有，收录在各讲的 `slides.pdf`，中文译制幻灯片基于这些课件制作。仓库体积较大（约 350 MB），克隆时请耐心等待：
+英文课件来自课程官网 <https://cs329z.stanford.edu/>，版权归课程所有，收录在各讲的 `slides.pdf`，中文译制幻灯片基于这些课件制作。课程发布新课件后，用下面的脚本下载课件、导出截图：
 
 ```bash
-git clone --recurse-submodules <本仓库地址>
 python3 scripts/fetch_slides.py   # 导出笔记插图需要 pymupdf：pip install pymupdf
 ```
 
@@ -65,6 +116,9 @@ python3 scripts/fetch_slides.py   # 导出笔记插图需要 pymupdf：pip insta
 | HW1 | 2026-10-05 | 2026-10-30 | [assignments/assignment1-harness](assignments/assignment1-harness) |
 | HW2 | 2026-11-01 | 2026-11-23（任务提交） | 待拉取：github.com/cs329z/assignment2-harness |
 
-## 声明
+## 使用许可
 
-课件、作业框架等课程材料版权归 Stanford CS329Z 课程团队所有；本仓库中的笔记为个人学习记录。
+- **我做的内容**（中文笔记、中文译制幻灯片、图解、脚本）：欢迎随意使用、修改和分享，转载请注明出处（本仓库链接）。**不要拿去售卖或做任何收费用途。** 也就是采用 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hans) 协议。
+- **课程原始材料**（英文课件 PDF、英文截图、课程视频、作业框架）：版权归 Stanford CS329Z 课程团队所有，这里收录只为方便学习，使用时请遵守课程的规定。中文幻灯片是基于这些课件的翻译，同样只用于学习。
+
+如果课程方认为某些材料不适合放在这里，请提 issue，我会尽快删除。

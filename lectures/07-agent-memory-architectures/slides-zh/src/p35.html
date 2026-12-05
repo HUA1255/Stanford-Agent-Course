@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l7-tab { position:absolute; border-collapse:collapse; }
+.l7-tab th, .l7-tab td { border:1px solid #999; padding:8px 12px; font-size:20px; line-height:1.35; text-align:left; vertical-align:top; }
+.l7-tab th { background:#eee; }
+.l7-ov { position:absolute; background:#fff; color:#e5261b; text-align:center; white-space:nowrap; line-height:1.2; }
+.l7-card { position:absolute; border:1px solid #ccc; border-radius:10px; background:#fafafa; padding:14px 18px; font-size:17px; line-height:1.5; }
+.l7-msg { position:absolute; border-radius:12px; padding:10px 14px; font-size:17px; line-height:1.45; }
+.l7-me { background:#2f80ed; color:#fff; }
+.l7-ai { background:#f0f0f0; color:#222; }
+.l7-pr { position:absolute; font-size:26px; line-height:1.45; }
+</style></head><body>
+<h1>智能体工作流记忆（AWM）<span class="en">Agent Workflow Memory (AWM) [Wang et al., 2024]</span></h1>
+<div class="fig" style="left:30px;top:118px;width:700px"><img src="img/p35_201_128_1079_658.png"></div><div class="note" style="left:760px;top:123px;width:490px;font-size:17px"><p class="h">第 1 步 获取行动</p><p>问题「谁下了 #0130 号订单？」。智能体：点「Orders」链接看全部订单 → 在当前页找 0130 → 页面显示订单 0130 → <code>send_msg_to_user("Emma Lopez")</code>。</p><p class="h">第 2 步 评估轨迹</p><p>问题答对了吗？对（YES）就继续；不对（NO）就跳过。</p><p class="h">第 3 步 归纳工作流</p><p>写出工作流描述（「这个工作流用来按 ID 找客户订单」）和工作流轨迹（环境描述 / 推理 / 行动），<b>整合进记忆</b>。</p><p>左边：智能体在环境里「行动—观察」，以 LM 为骨干、带记忆。</p></div><div class="src">图片来源：https://arxiv.org/pdf/2409.07429</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p35</div><div class="pageno">35</div>
+</body></html>

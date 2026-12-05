@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>从人类偏好中学习<span class="en">Learning from Human Preferences</span></h1>
+<div class="fig" style="left:30px;top:125px;width:780px"><img src="img/p114_209_141_1071_659.png"></div><div class="note" style="left:840px;top:130px;width:410px;font-size:17px"><p><b>第 1 步</b>：收集示范数据，监督微调出一个策略（SFT）。</p><p><b>第 2 步</b>：收集比较数据——对同一提示采样多个输出，标注员从好到差排序，用来训练<b>奖励模型</b> RM。</p><p><b>第 3 步</b>：用强化学习（PPO）针对奖励模型优化策略：策略生成输出，奖励模型打分，奖励用来更新策略。</p></div><div class="src">图片来源：Training language models to follow instructions with human feedback. arXiv 2203.02155</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p114</div><div class="pageno">114</div>
+</body></html>

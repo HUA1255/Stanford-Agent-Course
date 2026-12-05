@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>层次 / 树结构索引：RAPTOR<span class="en">Hierarchical/Tree-Structured Indexing: RAPTOR</span></h1>
+<div class="fig" style="left:50px;top:115px;width:1000px"><img src="img/p32_25_125_1202_496.png"></div><div class="cap" style="left:1070px;top:140px;width:190px;font-size:14px">左：RAPTOR 树（叶层 → 根层）<br>中：一层的形成：1. 聚类 2. LLM 摘要<br>右：节点内容：编号、子节点、摘要文本、文本嵌入</div><ul class="bul" style="left:50px;top:445px;width:1180px"><li style="font-size:20px;">答案分散在整篇文档里的问题，单个分块的表示帮不上忙</li><li style="font-size:20px;"><b>自底向上建树</b>：嵌入分块 → 聚类 → 用 LLM 给每个簇写摘要 → 嵌入摘要 → 重复</li><li style="font-size:20px;"><b>跨层检索</b>：细节问题匹配叶节点，主题性问题匹配上层节点</li></ul><div class="src">Sarthi et al., 2025</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p32</div><div class="pageno">32</div>
+</body></html>

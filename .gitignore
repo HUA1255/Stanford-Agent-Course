@@ -1,9 +1,9 @@
-# 课件 PDF、英文截图、中文译制幻灯片成品（pNN.jpg、index.html）都入库。
-# 下面是中文译制幻灯片的中间产物：裁出的素材、单页 HTML、样式，体积大且可由 build.py 重新生成
-lectures/**/slides-zh/src/img/
-lectures/**/slides-zh/src/*.html
-lectures/**/slides-zh/src/slide.css
-lectures/**/slides-zh/src/skips.json
+# 课件 PDF、英文截图、中文译制幻灯片（src/ 下的单页 HTML、样式、裁图，以及 pNN.jpg、index.html）都入库，
+# 别人克隆后打开翻页页面，看到的和本地一样是单页 HTML。
+# 课程问答表只留在本地，不上传
+lectures/**/qa.md
+# 版面检查的临时文件
+lectures/**/slides-zh/src/_layout_*.html
 *.part
 .DS_Store
 __pycache__/

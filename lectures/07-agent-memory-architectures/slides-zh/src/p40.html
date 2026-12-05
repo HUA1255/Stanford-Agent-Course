@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l7-tab { position:absolute; border-collapse:collapse; }
+.l7-tab th, .l7-tab td { border:1px solid #999; padding:8px 12px; font-size:20px; line-height:1.35; text-align:left; vertical-align:top; }
+.l7-tab th { background:#eee; }
+.l7-ov { position:absolute; background:#fff; color:#e5261b; text-align:center; white-space:nowrap; line-height:1.2; }
+.l7-card { position:absolute; border:1px solid #ccc; border-radius:10px; background:#fafafa; padding:14px 18px; font-size:17px; line-height:1.5; }
+.l7-msg { position:absolute; border-radius:12px; padding:10px 14px; font-size:17px; line-height:1.45; }
+.l7-me { background:#2f80ed; color:#fff; }
+.l7-ai { background:#f0f0f0; color:#222; }
+.l7-pr { position:absolute; font-size:26px; line-height:1.45; }
+</style></head><body>
+<h1>Skill 文件<span class="en">Skill Files</span></h1>
+<div class="fig" style="left:640px;top:105px;width:600px"><img src="img/p40_581_7_1278_181.png"></div><div class="fig" style="left:30px;top:290px;width:823px"><img src="img/p40_8_184_1060_644.png"></div><div class="note" style="left:150px;top:264px;width:300px;font-size:17px;font-weight:600">上下文窗口 <span class="en" style="font-size:13px">Context window</span></div><div class="note" style="left:875px;top:300px;width:375px;font-size:15px"><p><b>上下文窗口</b>里依次是：智能体的核心系统提示；<b>每个 skill 的简短摘要</b>附在系统提示里（bigquery、docx、nda-review、pdf、pptx……xlsx）；用户消息「根据你对我的了解填好这份 PDF」。</p><p>Claude 决定<b>触发 PDF skill</b>：用 Bash <code>cat /mnt/skills/pdf/SKILL.md</code> 读它；再按 SKILL.md 里的指引去读 <code>forms.md</code>。</p><p>右上：xlsx skill 的摘要——名称 Excel Files，描述「全面的 Excel 文档创建、编辑与分析……在以下情况使用：新建表格、读取分析数据、修改表格……」。</p></div><div class="src">图片来源：https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p40</div><div class="pageno">40</div>
+</body></html>

@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l9-tab { position:absolute; border-collapse:collapse; }
+.l9-tab th, .l9-tab td { border-bottom:1px solid #bbb; padding:8px 12px; font-size:19px; line-height:1.4; text-align:left; vertical-align:top; }
+.l9-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l9-box { position:absolute; border:2px solid #555; border-radius:8px; text-align:center;
+          display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.3; }
+.l9-pill { position:absolute; border-radius:22px; padding:16px 22px; font-size:22px; line-height:1.45; }
+.l9-code { position:absolute; background:#1e1e1e; color:#e8e8e8; border-radius:10px; padding:16px 20px;
+           font-family:"SF Mono", Menlo, Consolas, monospace; font-size:15px; line-height:1.5; white-space:pre-wrap; }
+.l9-q { position:absolute; font-size:24px; line-height:1.45; }
+</style></head><body>
+<h1>真实例子：DeepSeek-R1<span class="en">Real World Example</span></h1>
+<div class="fig" style="left:30px;top:115px;width:780px"><img src="img/p94_117_157_1163_642.png"></div><div class="note" style="left:840px;top:120px;width:410px;font-size:16px"><p>左：DeepSeek-V3 Base 直接 <b>RL</b>（推理提示，准确率与格式奖励）→ <b>DeepSeek-R1 Zero</b>；采样后过滤、精修（加 DeepSeek-V3 + 人工），得到推理提示数据。</p><p>中：V3 Base 用<b>冷启动长 CoT</b> 做 SFT → R1 Dev-1 → RL（推理提示，规则奖励 + 语言一致性）→ R1 Dev-2。</p><p>右：从 R1 Dev-2 和 DeepSeek-V3 采样 → V3 Base 做 SFT（推理 + 非推理数据）→ R1 Dev-3 → RL（多样提示，规则奖励 + 偏好奖励）→ <b>DeepSeek-R1</b>。</p><p>图例：模型、提示 + 回答、训练算法、提示、奖励、后处理。</p></div><div class="src">图片来源：https://arxiv.org/pdf/2501.12948</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p94</div><div class="pageno">94</div>
+</body></html>

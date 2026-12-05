@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l7-tab { position:absolute; border-collapse:collapse; }
+.l7-tab th, .l7-tab td { border:1px solid #999; padding:8px 12px; font-size:20px; line-height:1.35; text-align:left; vertical-align:top; }
+.l7-tab th { background:#eee; }
+.l7-ov { position:absolute; background:#fff; color:#e5261b; text-align:center; white-space:nowrap; line-height:1.2; }
+.l7-card { position:absolute; border:1px solid #ccc; border-radius:10px; background:#fafafa; padding:14px 18px; font-size:17px; line-height:1.5; }
+.l7-msg { position:absolute; border-radius:12px; padding:10px 14px; font-size:17px; line-height:1.45; }
+.l7-me { background:#2f80ed; color:#fff; }
+.l7-ai { background:#f0f0f0; color:#222; }
+.l7-pr { position:absolute; font-size:26px; line-height:1.45; }
+</style></head><body>
+<h1>有状态：例子<span class="en">Statefulness: Example [Du et al., 2025]</span></h1>
+<div class="fig" style="left:30px;top:118px;width:560px"><img src="img/p13_358_126_922_654.png"></div><div class="note" style="left:620px;top:123px;width:630px;font-size:19px"><p class="h">场景</p><p>上次会话里在订机票。这次用户说：「你好，我准备把<b>上次讨论的</b>机票预订定下来。」</p><p class="h">左：没有多会话记忆</p><p>助手只能重新问：「能提供航班详情吗？」用户再说一遍从旧金山飞悉尼、3 月 3 日……共 <b>10 轮</b>。</p><p class="h">右：有多会话记忆</p><p>检索器从上次会话取出：出发城市旧金山、目的地悉尼、航空公司联合航空、舱位经济舱。助手直接确认，<b>2 轮</b>完成。</p></div><div class="src">图片来源：https://arxiv.org/pdf/2505.20231v2#page=1</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p13</div><div class="pageno">13</div>
+</body></html>

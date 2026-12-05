@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>ColBERT 的总体架构<span class="en">General Architecture of ColBERT</span></h1>
+<div class="fig" style="left:30px;top:120px;width:820px"><img src="img/p52_31_142_987_626.png"></div><div class="note" style="left:880px;top:125px;width:370px;font-size:18px"><p>查询编码器 f<sub>Q</sub> 输出每个查询 token 的向量（绿）；文档编码器 f<sub>D</sub> 输出每个文档 token 的向量（蓝），可以<b>离线建索引</b>（灰框）。</p><p>每个查询 token 和所有文档 token 算相似度，取最大值（<b>MaxSim</b>），再把各查询 token 的最大值相加（Σ）得到分数。</p></div><div class="src">Khattab & Zaharia, ColBERT: Efficient and effective passage search via contextualized late interaction over BERT, SIGIR 2020</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p52</div><div class="pageno">52</div>
+</body></html>

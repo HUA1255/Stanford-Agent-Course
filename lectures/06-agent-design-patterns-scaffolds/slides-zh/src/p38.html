@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>Reflexion：算法<span class="en">Reflexion: Algorithm</span></h1>
+<div class="fig" style="left:40px;top:120px;width:440px"><img src="img/p38_80_143_649_624.png"></div><div class="fig" style="left:760px;top:105px;width:470px"><img src="img/p38_642_44_1211_604.png"></div><div class="cap" style="left:490px;top:130px;width:255px;font-size:15px">左图：<b>Actor（LM）</b>与环境交互，产生<b>轨迹</b>（短期记忆）；<b>Evaluator（LM）</b>给出内部反馈；<b>Self-reflection（LM）</b>结合外部反馈（观察 / 奖励）写出反思文本，存进<b>经验</b>（长期记忆），供 Actor 下次使用。<br><br>右：算法 1「通过自我反思强化」：生成轨迹 → 评估 → 写反思、追加进 mem → 直到评估通过或达到最大尝试次数。</div><div class="note" style="left:40px;top:590px;width:1200px;font-size:24px">核心洞见：把评估 / 反思变成执行者 LLM 的「记忆」（上下文）。</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p38</div><div class="pageno">38</div>
+</body></html>

@@ -1,0 +1,33 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.steps { position:absolute; left:34px; top:188px; display:flex; align-items:center; }
+.card { width:272px; height:232px; background:#f2efec; border-radius:28px; text-align:center; padding-top:30px; }
+.card .t { font-size:30px; font-weight:700; } .card .t .en { font-size:18px; font-weight:400; display:block; margin-top:2px; }
+.card .d { font-size:25px; line-height:1.45; margin-top:14px; padding:0 18px; }
+.arrow { width:34px; text-align:center; font-size:24px; }
+.ex { position:absolute; left:0; top:440px; width:1280px; height:228px; background:#dce8f5; }
+.ex .q { position:absolute; left:52px; top:40px; font-size:27px; } .ex .q i { font-style:italic; }
+.col { position:absolute; top:108px; width:250px; text-align:center; }
+.col .c { font-family:"SF Mono",Menlo,monospace; font-weight:700; font-size:20px; }
+.col .n { color:#888; font-size:20px; margin-top:14px; line-height:1.35; }.pageno{z-index:2}.zh-mark{z-index:2;bottom:8px}
+</style></head><body>
+<h1>工具使用：一次调用的剖析<span class="en">Tool Use: Anatomy of a Call</span></h1>
+
+<div class="steps">
+  <div class="card"><div class="t">选择<span class="en">Select</span></div><div class="d">从上下文中的工具 schema 里选出用哪个工具</div></div>
+  <div class="arrow">→</div>
+  <div class="card"><div class="t">填参<span class="en">Arguments</span></div><div class="d">类型化字段，<br>根据任务填写</div></div>
+  <div class="arrow">→</div>
+  <div class="card"><div class="t">校验<span class="en">Validate</span></div><div class="d">schema 检查、<br>约束解码</div></div>
+  <div class="arrow">→</div>
+  <div class="card"><div class="t">执行<span class="en">Execute</span></div><div class="d">在沙箱中运行；<br>结果返回上下文</div></div>
+</div>
+<div class="ex">
+  <div class="q">示例：「<i>test.py 里有什么？</i>」</div>
+  <div class="col" style="left:44px"><div class="c">read_file</div><div class="n">从上下文里的<br>工具中选出</div></div>
+  <div class="col" style="left:350px"><div class="c">{"path": "test.py"}</div><div class="n">根据任务<br>填写</div></div>
+  <div class="col" style="left:656px"><div class="c">path: string</div><div class="n">调用前<br>先检查</div></div>
+  <div class="col" style="left:962px"><div class="c">def add(a, b): …</div><div class="n">返回到<br>上下文</div></div>
+</div>
+
+<div class="zh-mark">中文译制 · 原幻灯片 p58</div><div class="pageno">58</div>
+</body></html>

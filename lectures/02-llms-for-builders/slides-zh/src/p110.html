@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>多混入目标领域数据往往有帮助<span class="en">Mixing in more of your target domain data into “pretraining” tends to help</span></h1>
+<div class="fig" style="left:30px;top:130px;width:880px"><img src="img/p110_177_187_1066_621.png"></div><div class="note" style="left:940px;top:135px;width:310px;font-size:16px"><p><b>左</b>：专门化预训练配比 = 通用数据 + 领域数据重复 10–50 次（蓝格 = 领域数据集的 1 个 epoch）。</p><p><b>右</b>：微调过程中，领域测试损失（蓝）与通用损失（橙）；实线 = 用 33 倍领域数据做专门化预训练，虚线 = 普通预训练（基座模型都训练 200B token）。</p><p>图标题：领域内泛化更好，微调时遗忘更少。</p></div><div class="src">图片来源：The Finetuner’s Fallacy: When to Pretrain with Your Finetuning Data. arXiv 2603.16177</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p110</div><div class="pageno">110</div>
+</body></html>

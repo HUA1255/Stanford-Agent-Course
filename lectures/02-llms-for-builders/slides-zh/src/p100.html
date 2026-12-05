@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>交叉熵损失<span class="en">Cross Entropy Loss</span></h1>
+<div class="note" style="left:100px;top:200px;width:700px;font-size:70px;font-family:'Times New Roman',serif;font-style:italic">L = − <span style='color:#d00;display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1'><span style='font-size:32px'>V</span><span style='font-style:normal'>Σ</span><span style='font-size:32px'>i=1</span></span> <span style='color:#1f77b4'>y<sub>i</sub></span> <span style='color:#2a9d2a'>log(p<sub>i</sub>)</span></div><div class="note" style="left:760px;top:170px;width:480px;font-size:22px"><p style='color:#d00'><b>Σ</b>：对词表里的每一个 token 求和</p><p style='color:#1f77b4'><b>y<sub>i</sub></b>：这个 token 正是数据里的那个时为 1，否则为 0</p><p style='color:#2a9d2a'><b>log(p<sub>i</sub>)</b>：模型给这个 token 的对数概率</p><p style='margin-top:20px'>因为只有真实 token 的 y<sub>i</sub> = 1，交叉熵就等于上一页的 −log(真实 token 的概率)。</p></div>
+<div class="zh-mark">中文译制 · 原幻灯片 p100</div><div class="pageno">100</div>
+</body></html>

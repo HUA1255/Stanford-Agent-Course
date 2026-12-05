@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>预填充与解码<span class="en">Prefill and Decode</span></h1>
+<div class="fig" style="left:100px;top:125px;width:1080px"><img src="img/p123_70_144_1210_576.png"></div><div class="note" style="left:50px;top:549px;width:1180px;font-size:17px"><p><b>预填充 prefill</b>：一次性<b>并行</b>处理整个提示（The quick brown fox），算出每个 token 的 KV 向量并缓存（cached）。<br><b>解码 decode</b>：之后每一步只生成一个新 token（jumps、over……），复用缓存的 KV。</p></div><div class="src">图片来源：huggingface.co/blog/tngtech/llm-performance-prefill-decode-concurrent-requests</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p123</div><div class="pageno">123</div>
+</body></html>

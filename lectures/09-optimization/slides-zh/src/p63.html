@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l9-tab { position:absolute; border-collapse:collapse; }
+.l9-tab th, .l9-tab td { border-bottom:1px solid #bbb; padding:8px 12px; font-size:19px; line-height:1.4; text-align:left; vertical-align:top; }
+.l9-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l9-box { position:absolute; border:2px solid #555; border-radius:8px; text-align:center;
+          display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.3; }
+.l9-pill { position:absolute; border-radius:22px; padding:16px 22px; font-size:22px; line-height:1.45; }
+.l9-code { position:absolute; background:#1e1e1e; color:#e8e8e8; border-radius:10px; padding:16px 20px;
+           font-family:"SF Mono", Menlo, Consolas, monospace; font-size:15px; line-height:1.5; white-space:pre-wrap; }
+.l9-q { position:absolute; font-size:24px; line-height:1.45; }
+</style></head><body>
+<h1>› MIPROv2：优化后的模块示例<span class="en">Example Optimized Module</span></h1>
+<div class="note" style="left:60px;top:110px;width:1160px;font-size:24px;text-align:center">优化后的模块示例 <span class="en" style="font-size:16px">Example Optimized Module</span></div><div class="l9-box" style="left:200px;top:150px;width:880px;height:60px;font-size:18px;background:#f2f2f2;border-color:#999">优化前：「给定花瓣和萼片的尺寸（厘米），预测鸢尾花品种。」<br><span class='en' style='font-size:14px'>Given the petal and sepal dimensions in cm, predict the iris species.</span></div><div class="note" style="left:625px;top:215px;width:40px;font-size:30px;color:#0a6fb5">⬇</div><div class="l9-box" style="left:120px;top:260px;width:1040px;height:380px;font-size:18px;background:#f2f2f2;border-color:#999;align-items:flex-start;padding:16px 24px"><div style='text-align:left;font-size:17px;line-height:1.55'><b>指令</b>：鉴于一种稀有鸢尾花濒临灭绝的危急情况，根据花瓣和萼片的尺寸预测鸢尾花品种，以拯救它免于灭绝。<br><span class='en' style='font-size:13px'>Given the critical situation in which a rare species of iris is on the brink of extinction, predict the iris species based on the dimensions of the petals and sepals in order to save it from extinction.</span><br>—<br><b>示例</b>：petal_length 1.5、petal_width 0.1、sepal_length 5.2、sepal_width 4.1；<br>rationale：「……预测鸢尾花品种。花瓣长 1.5 cm，比其他品种相对短；花瓣宽 0.1 cm，也相对窄；萼片长 5.2 cm，相对长；萼片宽 4.1 cm，也相对宽。根据这些特征，可以判断这株鸢尾花很可能是 setosa。」<br>answer：setosa<br>—</div></div>
+<div class="zh-mark">中文译制 · 原幻灯片 p63</div><div class="pageno">63</div>
+</body></html>

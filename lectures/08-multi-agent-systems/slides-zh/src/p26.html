@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l8-tab { position:absolute; border-collapse:collapse; }
+.l8-tab th, .l8-tab td { border-bottom:1px solid #bbb; padding:9px 12px; font-size:19px; line-height:1.4; text-align:left; vertical-align:top; }
+.l8-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l8-box { position:absolute; border:2px solid #9cc47a; background:#eef6e6; border-radius:6px; text-align:center;
+          display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.3; }
+.l8-pur { border-color:#a99ad6; background:#ece8f8; }
+.l8-card { position:absolute; border:1px solid #ccc; border-radius:10px; background:#fafafa; padding:14px 18px; font-size:16px; line-height:1.5; }
+.l8-code { position:absolute; background:#1e1e1e; color:#e8e8e8; border-radius:12px; padding:26px 30px;
+           font-family:"SF Mono", Menlo, Consolas, monospace; font-size:21px; line-height:1.55; white-space:pre; }
+.l8-col { position:absolute; font-size:24px; line-height:1.45; }
+</style></head><body>
+<h1>动态多智能体架构<span class="en">Dynamic Multi Agent Architecture</span></h1>
+<div class="note" style="left:56px;top:100px;width:1160px;font-size:20px">DyLAN [Liu et al., 2023]</div><div class="fig" style="left:40px;top:150px;width:600px"><img src="img/p26_48_220_690_616.png"></div><div class="cap" style="left:40px;top:525px;width:600px;font-size:15px">① 传播：每个节点给前驱的回答打分；② 聚合：汇总从后继收到的评分；③ 选择：按重要性分数选出前 2 名「精英」智能体（图中 I₁=0.65、I₃=1.15 入选，I₂=0.35、I₄=0.20 落选）。</div><ul class="bul" style="left:680px;top:150px;width:570px"><li style="font-size:23px;">前向传播：让智能体依次运行。</li><li style="font-size:23px;">让它们给彼此回答的有用程度打分。</li><li style="font-size:23px;">最后，根据哪些智能体对最终达成一致的答案有贡献，<b>反向传播功劳</b>。</li><li style="font-size:23px;">据此选出最有影响 / 最重要的智能体。</li></ul><div class="src">图片来源：https://arxiv.org/pdf/2310.02170</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p26</div><div class="pageno">26</div>
+</body></html>

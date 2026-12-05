@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>检索器：DPR<span class="en">Retriever: DPR</span></h1>
+<ul class="bul" style="left:60px;top:140px;width:1160px"><li style="font-size:25px;">检索器 p(z|x)：对查询 x 返回前 K 个段落</li></ul><div class="fig" style="left:80px;top:225px;width:1100px"><img src="img/p18_88_265_1195_330.png"></div><div class="note" style="left:80px;top:315px;width:1100px;font-size:21px;color:#444">文档和查询各用一个 BERT 编码：d(z) = BERT<sub>d</sub>(z)，q(x) = BERT<sub>q</sub>(x)；打分是两个向量的内积。</div><ul class="bul" style="left:60px;top:420px;width:1160px"><li style="font-size:25px;">top-k(p(·|x))：得分最高的 k 个段落，用<b>最大内积搜索</b>（Maximum Inner Product Search，MIPS）求出</li></ul>
+<div class="zh-mark">中文译制 · 原幻灯片 p18</div><div class="pageno">18</div>
+</body></html>

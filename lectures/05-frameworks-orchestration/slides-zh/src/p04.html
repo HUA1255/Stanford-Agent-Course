@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>框架里的抽象<span class="en">Abstractions in Frameworks</span></h1>
+<div class="note" style="left:44px;top:130px;width:556px;font-size:22px;text-align:center">手写反向传播（Python + NumPy）</div><div class="fig" style="left:44px;top:175px;width:556px"><img src="img/p04_44_231_600_568.png"></div><div class="note" style="left:719px;top:130px;width:469px;font-size:22px;text-align:center">用 PyTorch 写反向传播</div><div class="fig" style="left:719px;top:175px;width:469px"><img src="img/p04_719_231_1188_568.png"></div><div class="cap" style="left:44px;top:540px;width:556px;">前向计算之后，要自己推导并写出 d_pred、d_w、d_b，再手动更新 w、b。</div><div class="cap" style="left:719px;top:540px;width:469px;">前向计算之后只要 loss.backward()，求导由框架完成；optimizer.step() 负责更新。</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p4</div><div class="pageno">4</div>
+</body></html>

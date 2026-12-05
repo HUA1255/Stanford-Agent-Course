@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>RAG 的不同变体<span class="en">Different Variants of RAG</span></h1>
+<div class="fig" style="left:30px;top:115px;width:800px"><img src="img/p21_46_113_1090_680.png"></div><div class="note" style="left:860px;top:120px;width:390px;font-size:16px"><p class="h">朴素 RAG Naive RAG</p><p>索引 → 检索 → 提示词 + 冻结的 LLM → 输出。</p><p class="h">进阶 RAG Advanced RAG</p><p>检索前：查询路由、查询改写、查询扩展；<br>检索后：重排序 Rerank、摘要 Summary、融合 Fusion。</p><p class="h">模块化 RAG Modular RAG</p><p>模块：搜索、路由、预测、检索、改写、重排、阅读、示范、融合、记忆……</p><p>模式：检索→阅读；改写→检索→重排→阅读；示范→搜索→预测（DSP）；检索→阅读 循环（ITER-RETGEN）。</p></div><div class="src">Gao et al., 2024</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p21</div><div class="pageno">21</div>
+</body></html>

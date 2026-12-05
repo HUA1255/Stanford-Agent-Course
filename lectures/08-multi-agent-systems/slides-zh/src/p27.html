@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l8-tab { position:absolute; border-collapse:collapse; }
+.l8-tab th, .l8-tab td { border-bottom:1px solid #bbb; padding:9px 12px; font-size:19px; line-height:1.4; text-align:left; vertical-align:top; }
+.l8-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l8-box { position:absolute; border:2px solid #9cc47a; background:#eef6e6; border-radius:6px; text-align:center;
+          display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.3; }
+.l8-pur { border-color:#a99ad6; background:#ece8f8; }
+.l8-card { position:absolute; border:1px solid #ccc; border-radius:10px; background:#fafafa; padding:14px 18px; font-size:16px; line-height:1.5; }
+.l8-code { position:absolute; background:#1e1e1e; color:#e8e8e8; border-radius:12px; padding:26px 30px;
+           font-family:"SF Mono", Menlo, Consolas, monospace; font-size:21px; line-height:1.55; white-space:pre; }
+.l8-col { position:absolute; font-size:24px; line-height:1.45; }
+</style></head><body>
+<h1>动态多智能体架构<span class="en">Dynamic Multi Agent Architecture</span></h1>
+<div class="note" style="left:56px;top:100px;width:1160px;font-size:20px">DyLAN [Liu et al., 2023]</div><div class="fig" style="left:40px;top:150px;width:560px"><img src="img/p27_10_220_580_622.png"></div><div class="cap" style="left:40px;top:550px;width:560px;">图：查询 Query → T-FFN（t=1…4）→ 答案 Answer；中间一列是「智能体团队重组」Agent Team Reformation，变淡的节点被剔除。</div><ul class="bul" style="left:640px;top:190px;width:610px"><li style="font-size:25px;">在新任务上运行团队时，用一个 LLM 给每个回答的有用程度打分，<b>动态把智能体剔出团队</b>。</li><li style="font-size:25px;"><b>2/3</b> 的智能体答案一致时提前停止。</li></ul><div class="src">图片来源：https://arxiv.org/pdf/2310.02170</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p27</div><div class="pageno">27</div>
+</body></html>

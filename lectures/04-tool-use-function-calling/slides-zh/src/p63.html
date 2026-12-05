@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>τ-bench：工具—智能体—用户交互<span class="en">τ-bench: Tool-Agent-User Interaction (Yao et al., 2024)</span></h1>
+<div class="fig" style="left:30px;top:120px;width:900px"><img src="img/p63_11_163_1138_682.png"></div><div class="note" style="left:960px;top:125px;width:290px;font-size:16px"><p><b>(a) 设置</b>：工具（查用户、订票、取消、改航班……）；智能体的系统提示词是<b>领域政策</b>（如：基本经济舱不能改签；订票 24 小时后不能取消）；用户由模型模拟，按用户指令行事。</p><p><b>(b) 航空领域示例</b>：用户要改航班 → 智能体查预订（读数据库）→ 发现是基本经济舱，不能改，但在 24 小时内可以取消再订 → 用户说「那就取消吧」→ 调用 cancel_reservation（写数据库）。</p></div>
+<div class="zh-mark">中文译制 · 原幻灯片 p63</div><div class="pageno">63</div>
+</body></html>

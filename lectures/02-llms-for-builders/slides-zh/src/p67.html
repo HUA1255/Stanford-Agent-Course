@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>线性注意力<span class="en">Linear Attention</span></h1>
+<div class="fig" style="left:40px;top:120px;width:950px"><img src="img/p67_0_0_1280_665.png"></div><div class="note" style="left:51px;top:153px;width:233px;background:#fff;height:359px;"></div><div class="note" style="left:1010px;top:140px;width:245px;font-size:19px"><p class='red'>「去掉 Softmax」</p><p class='red'>这里的一切都变成线性运算了！</p><p class='red'>于是可以改变结合律（先算哪个乘法）。</p><p class='red'>改成先把 K 和 V 相乘。</p><p style='color:#555'>红框：原来的 Q × K<sup>T</sup> → Softmax → × V，去掉 Softmax 后只剩矩阵乘法。</p></div>
+<div class="zh-mark">中文译制 · 原幻灯片 p67</div><div class="pageno">67</div>
+</body></html>

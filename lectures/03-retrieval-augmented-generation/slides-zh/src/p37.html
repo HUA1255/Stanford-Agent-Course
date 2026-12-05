@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>HNSW<span class="en">Hierarchical Navigable Small World</span></h1>
+<div class="fig" style="left:40px;top:125px;width:560px"><img src="img/p37_48_160_608_673.png"></div><ul class="bul" style="left:650px;top:170px;width:580px"><li style="font-size:25px;"><b>分层</b>：所有向量都在最底层，越往上采样越稀疏</li><li style="font-size:25px;"><b>搜索</b>：从顶层出发，贪心地向查询跳转；卡住了就下降一层</li><li style="font-size:25px;"><b>快</b>：约 log N 次跳转，召回率高</li></ul><div class="cap" style="left:40px;top:640px;width:560px;font-size:13px">图中纵轴：特征半径逐层减小（Decreasing characteristic radius）</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p37</div><div class="pageno">37</div>
+</body></html>

@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l7-tab { position:absolute; border-collapse:collapse; }
+.l7-tab th, .l7-tab td { border:1px solid #999; padding:8px 12px; font-size:20px; line-height:1.35; text-align:left; vertical-align:top; }
+.l7-tab th { background:#eee; }
+.l7-ov { position:absolute; background:#fff; color:#e5261b; text-align:center; white-space:nowrap; line-height:1.2; }
+.l7-card { position:absolute; border:1px solid #ccc; border-radius:10px; background:#fafafa; padding:14px 18px; font-size:17px; line-height:1.5; }
+.l7-msg { position:absolute; border-radius:12px; padding:10px 14px; font-size:17px; line-height:1.45; }
+.l7-me { background:#2f80ed; color:#fff; }
+.l7-ai { background:#f0f0f0; color:#222; }
+.l7-pr { position:absolute; font-size:26px; line-height:1.45; }
+</style></head><body>
+<h1>参数记忆 vs 上下文记忆<span class="en">Parametric vs Context Memory</span></h1>
+<div class="note" style="left:60px;top:125px;width:560px;font-size:30px;font-weight:700;text-align:center">参数记忆 <span class="en" style="font-size:20px">Parametric</span></div><div class="note" style="left:660px;top:125px;width:560px;font-size:30px;font-weight:700;text-align:center">上下文记忆 <span class="en" style="font-size:20px">Context</span></div><div class="abs" style="left:640px;top:130px;width:0px;height:470px;border-left:3px solid #111"></div><ul class="bul" style="left:55px;top:190px;width:570px"><li style="font-size:25px;">内置在模型权重里</li><li style="font-size:25px;"><b>语义</b>：预训练学到的知识</li><li style="font-size:25px;"><b>程序</b>：遵循指令的能力</li><li style="font-size:25px;"><b>情景</b>：不适用</li><li style="font-size:25px;">可以通过微调加入更多知识或技能。</li></ul><ul class="bul" style="left:665px;top:190px;width:570px"><li style="font-size:25px;">加进模型的上下文</li><li style="font-size:25px;"><b>语义</b>：检索到的事实</li><li style="font-size:25px;"><b>程序</b>：检索到的技能</li><li style="font-size:25px;"><b>情景</b>：检索到的对话</li><li style="font-size:25px;">由上下文管理器负责取出合适的记忆。</li></ul>
+<div class="zh-mark">中文译制 · 原幻灯片 p21</div><div class="pageno">21</div>
+</body></html>

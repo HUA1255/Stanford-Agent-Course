@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l7-tab { position:absolute; border-collapse:collapse; }
+.l7-tab th, .l7-tab td { border:1px solid #999; padding:8px 12px; font-size:20px; line-height:1.35; text-align:left; vertical-align:top; }
+.l7-tab th { background:#eee; }
+.l7-ov { position:absolute; background:#fff; color:#e5261b; text-align:center; white-space:nowrap; line-height:1.2; }
+.l7-card { position:absolute; border:1px solid #ccc; border-radius:10px; background:#fafafa; padding:14px 18px; font-size:17px; line-height:1.5; }
+.l7-msg { position:absolute; border-radius:12px; padding:10px 14px; font-size:17px; line-height:1.45; }
+.l7-me { background:#2f80ed; color:#fff; }
+.l7-ai { background:#f0f0f0; color:#222; }
+.l7-pr { position:absolute; font-size:26px; line-height:1.45; }
+</style></head><body>
+<h1>Mem0<span class="en">Mem0 [Chhikara et al., 2025]</span></h1>
+<div class="fig" style="left:136px;top:118px;width:1008px"><img src="img/p63_82_166_1198_633.png"></div><div class="note" style="left:50px;top:551px;width:1180px;font-size:17px"><b>抽取阶段</b>：输入新消息，从数据库取出摘要（由摘要生成器维护）和最近 m 条消息，LLM 从中抽出新记忆。<b>更新阶段</b>：对每条新记忆，从数据库取出前 s 条相似记忆，LLM 通过工具调用选择 ADD / UPDATE / DELETE / NOOP，得到新记忆，更新数据库。</div><div class="src">图片来源：https://arxiv.org/pdf/2504.19413</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p63</div><div class="pageno">63</div>
+</body></html>

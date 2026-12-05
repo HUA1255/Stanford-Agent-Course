@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l5-card { position:absolute; border-radius:22px; border:3px solid; padding:18px 22px; }
+.l5-card h3 { font-size:30px; text-align:center; line-height:1.2; margin-bottom:14px; }
+.l5-card li { font-size:21px; line-height:1.45; margin-left:24px; }
+.l5-dot { position:absolute; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  color:#fff; font-size:17px; text-align:center; line-height:1.2; }
+.l5-tab td { border:1px solid #888; padding:7px 10px; font-size:17px; }
+.l5-box { position:absolute; border:2.5px solid #111; border-radius:14px; }
+.l5-pill { position:absolute; color:#fff; font-size:17px; border-radius:8px; border:2px solid #111;
+  display:flex; align-items:center; justify-content:center; }
+</style></head><body>
+<h1>图<span class="en">Graph</span></h1>
+<div class="fig" style="left:30px;top:125px;width:700px"><img src="img/p70_64_143_846_611.png"></div><div class="note" style="left:30px;top:555px;width:700px;font-size:16px">构建图：三个节点 extract、pick_emoji、add_to_calendar；START → extract；extract 之后接条件边 route；pick_emoji → add_to_calendar → END；compile() 得到 update_calendar。</div><div class="fig" style="left:780px;top:120px;width:240px"><img src="img/p70_970_72_1214_599.png"></div><div class="note" style="left:1040px;top:200px;width:210px;font-size:16px">实线：普通边<br>虚线：条件边<br><br>extract 之后要么去 pick_emoji，要么直接到 __end__。</div><div class="note" style="left:690px;top:675px;width:470px;background:var(--accent);color:#fff;font-size:15px;padding:4px 14px;border-radius:16px 0 0 0;text-align:center">备用页：现场演示做不了时才用 <span class="en" style="font-size:13px">backup slide</span></div>
+<div class="zh-mark">中文译制 · 原幻灯片 p70</div><div class="pageno">70</div>
+</body></html>

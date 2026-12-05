@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>语言模型无法关注整个上下文<span class="en">LM's can't pay attention to the entire context [Liu+ 2023]</span></h1>
+<div class="fig" style="left:90px;top:125px;width:1100px"><img src="img/p06_11_153_1206_571.png"></div><div class="note" style="left:50px;top:524px;width:1180px;font-size:18px">三张图：检索到的文档总数分别为 10 篇（约 2K token）、20 篇（约 4K token）、30 篇（约 6K token）；横轴是<b>含答案文档的位置</b>，纵轴是准确率。多数模型曲线呈 U 形：答案在开头或结尾时最好，在中间时最差。<br><b>闭卷最好成绩</b>（不给文档）：GPT-3.5-Turbo，约 56%　·　<b>Oracle 最好成绩</b>（只给相关文档）：GPT-3.5-Turbo，约 88.5%</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p6</div><div class="pageno">6</div>
+</body></html>

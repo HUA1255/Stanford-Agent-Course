@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l8-tab { position:absolute; border-collapse:collapse; }
+.l8-tab th, .l8-tab td { border-bottom:1px solid #bbb; padding:9px 12px; font-size:19px; line-height:1.4; text-align:left; vertical-align:top; }
+.l8-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l8-box { position:absolute; border:2px solid #9cc47a; background:#eef6e6; border-radius:6px; text-align:center;
+          display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.3; }
+.l8-pur { border-color:#a99ad6; background:#ece8f8; }
+.l8-card { position:absolute; border:1px solid #ccc; border-radius:10px; background:#fafafa; padding:14px 18px; font-size:16px; line-height:1.5; }
+.l8-code { position:absolute; background:#1e1e1e; color:#e8e8e8; border-radius:12px; padding:26px 30px;
+           font-family:"SF Mono", Menlo, Consolas, monospace; font-size:21px; line-height:1.55; white-space:pre; }
+.l8-col { position:absolute; font-size:24px; line-height:1.45; }
+</style></head><body>
+<h1>工作树隔离<span class="en">Worktree Isolation</span></h1>
+<ul class="bul" style="left:50px;top:130px;width:520px"><li style="font-size:23px;"><b>问题</b>：智能体在同一个工作目录里改东西。</li><li style="font-size:23px;"><b>分开工作区</b>：给每个智能体它自己的检出（checkout）和分支。</li><li style="font-size:23px;"><b>受控整合</b>：合并完成的贡献，解决冲突，测试合并后的结果。</li><li style="font-size:23px;"><b>取舍</b>：隔离减少执行时的互相干扰，但改动可能分叉，带来整合工作。</li></ul><div class="fig" style="left:590px;top:130px;width:660px"><img src="img/p63_555_180_1280_650.png"></div><div class="cap" style="left:590px;top:565px;width:660px;">图：一个 Git 仓库（Git Repo）检出多个工作树（Worktrees），分别对应 bugfix 分支、主分支、功能分支。</div><div class="src">图片来源：https://medium.com/threadsafe/</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p63</div><div class="pageno">63</div>
+</body></html>

@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>数据：DCLM-Baseline 的构建<span class="en">Data</span></h1>
+<div class="fig" style="left:110px;top:120px;width:1060px"><img src="img/p103_109_128_1205_592.png"></div><div class="note" style="left:50px;top:583px;width:1180px;font-size:17px"><p>从 Common Crawl 抽取的 DCLM-Pool 出发：启发式清洗（URL、英语、页面长度、重复、词删除比例等过滤器）→ 去重（Bloom filter）→ 基于模型的过滤（FastText），最终只留下 <b>1.4%</b> 的文档成为 DCLM-Baseline。百分比都相对原始文档总数。</p></div><div class="src">图片来源：DataComp-LM: In Search of the Next Generation of Training Sets for Language Models. arXiv:2406.11794</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p103</div><div class="pageno">103</div>
+</body></html>

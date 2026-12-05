@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l4-code { position:absolute; background:#1f1f1f; color:#eee; border-radius:22px; padding:22px 28px;
+  font-family:"SF Mono",Menlo,Consolas,monospace; font-size:14.5px; line-height:1.5; white-space:pre; }
+.l4-code .c { color:#8fc98f; }
+.l4-light { position:absolute; background:#f3f1ee; color:#111; border-radius:10px; padding:14px 18px;
+  font-family:"SF Mono",Menlo,Consolas,monospace; font-size:14px; line-height:1.42; white-space:pre; }
+.l4-light b.k { color:#8b1a1a; font-family:"PingFang SC",sans-serif; letter-spacing:1px; }
+.l4-tab td, .l4-tab th { padding:9px 12px; border-bottom:1px solid #ccc; font-size:19px; text-align:center; font-weight:400; }
+.l4-tab th { color:var(--accent); font-size:22px; border-bottom:2px solid var(--accent); }
+.l4-tab td.r { text-align:right; font-weight:700; }
+.l4-box { position:absolute; border:1.5px solid #333; border-radius:6px; background:#fff; text-align:center;
+  display:flex; flex-direction:column; justify-content:center; font-size:19px; line-height:1.35; }
+</style></head><body>
+<h1>函数调用：把工具写成 JSON schema<span class="en">Function Calling: Tools as JSON Schemas</span></h1>
+<div class="note" style="left:60px;top:140px;width:560px;font-size:22px"><b>工具 schema</b> <span class="en" style="font-size:16px">Tool Schema</span></div><div class="l4-code" style="left:60px;top:180px;width:560px;height:300px;font-size:19px;">{ "name": "get_weather",
+  "description": "Current weather",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "city": {"type": "string"} },
+    "required": ["city"] } }</div><div class="note" style="left:660px;top:140px;width:560px;font-size:22px"><b>模型输出</b> <span class="en" style="font-size:16px">Model Output</span></div><div class="l4-code" style="left:660px;top:180px;width:560px;height:180px;font-size:19px;">{ "tool_call": {
+    "name": "get_weather",
+    "arguments": {"city": "Stanford"} } }</div><div class="note" style="left:660px;top:390px;width:560px;font-size:19px">schema：工具的输入　→　tool_call：模型的输出　→　结果送回模型</div><div class="note" style="left:60px;top:530px;width:1160px;font-size:28px"><b class='red'>局限：</b>为一家 API 写的工具，换到下一家就得重写</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p50</div><div class="pageno">50</div>
+</body></html>

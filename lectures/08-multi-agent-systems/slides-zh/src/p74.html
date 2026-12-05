@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l8-tab { position:absolute; border-collapse:collapse; }
+.l8-tab th, .l8-tab td { border-bottom:1px solid #bbb; padding:9px 12px; font-size:19px; line-height:1.4; text-align:left; vertical-align:top; }
+.l8-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l8-box { position:absolute; border:2px solid #9cc47a; background:#eef6e6; border-radius:6px; text-align:center;
+          display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.3; }
+.l8-pur { border-color:#a99ad6; background:#ece8f8; }
+.l8-card { position:absolute; border:1px solid #ccc; border-radius:10px; background:#fafafa; padding:14px 18px; font-size:16px; line-height:1.5; }
+.l8-code { position:absolute; background:#1e1e1e; color:#e8e8e8; border-radius:12px; padding:26px 30px;
+           font-family:"SF Mono", Menlo, Consolas, monospace; font-size:21px; line-height:1.55; white-space:pre; }
+.l8-col { position:absolute; font-size:24px; line-height:1.45; }
+</style></head><body>
+<h1>CooperBench<span class="en">CooperBench [Khatua et al., 2026]</span></h1>
+<div class="fig" style="left:40px;top:110px;width:1200px"><img src="img/p74_29_151_1251_569.png"></div><div class="cap" style="left:40px;top:525px;width:1200px;font-size:15px">从左到右：CooperBench（专家写的功能，可能冲突但有兼容的解法）→ 各自独立的执行环境（虚拟机 1、2；智能体 1 的目标：图片存盘后保持可变；智能体 2 的目标：覆盖已有文件时自动备份）→ 智能体之间聊天（「我会让 Image.save 调用 _ensure_mutable」「谢谢！我把 fp 路径处理块放在它周围，不会冲突」……「我已更新补丁」）→ 评测：合并补丁（应当兼容），跑智能体 1 的测试 + 智能体 2 的测试。</div><div class="note" style="left:40px;top:620px;width:1200px;font-size:22px;color:var(--accent);text-align:center"><span style='color:#111'>600 个协作编码任务，覆盖 4 种编程语言的 12 个库。</span></div><div class="src">图片来源：https://arxiv.org/pdf/2601.13295</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p74</div><div class="pageno">74</div>
+</body></html>

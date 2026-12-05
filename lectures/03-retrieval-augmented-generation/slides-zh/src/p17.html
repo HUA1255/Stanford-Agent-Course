@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>深入 RAG：联合训练<span class="en">Deep Dive into RAG</span></h1>
+<ul class="bul" style="left:60px;top:140px;width:1160px"><li style="font-size:26px;"><b>检索器</b> p(z|x)：对查询 x 返回前 K 个段落</li><li style="font-size:26px;"><b>生成器</b> p(y|x, z)：在给定查询 x 和一个检索段落 z 的条件下，逐个 token 写出答案</li><li style="font-size:26px;"><b>联合训练</b>检索器和生成器，最小化负的边缘对数似然 Σ<sub>j</sub> −log p(y<sub>j</sub>|x<sub>j</sub>)</li></ul>
+<div class="zh-mark">中文译制 · 原幻灯片 p17</div><div class="pageno">17</div>
+</body></html>

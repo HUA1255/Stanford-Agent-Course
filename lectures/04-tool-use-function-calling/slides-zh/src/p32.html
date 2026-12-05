@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>把工具当成「词」？ToolkenGPT<span class="en">View Tools as “Words”? Toolken GPT [Hao et al., 2024]</span></h1>
+<ul class="bul" style="left:60px;top:130px;width:1160px"><li style="font-size:22px;">把每个工具表示成一个 token（「toolken」），并为它学习一个嵌入。</li><li style="font-size:22px;">一旦触发某个 toolken，LM 就为这个工具补全参数，交给工具执行。</li></ul><div class="fig" style="left:40px;top:240px;width:870px"><img src="img/p32_61_244_1167_670.png"></div><div class="note" style="left:930px;top:245px;width:320px;font-size:15px"><p>左：词表里既有普通词 token，也有知识库（KB）、数学、机器人等 toolken。</p><p>右（例）：花园长 64 米、宽 48 米，要分成尽量大的相同正方形，每块面积多大？</p><p>推理模式里先用 GCD(64, 48) 得边长 16；到「面积是」时预测出 toolken [square] → ① <b>切换模式</b> → 工具模式按示范补全参数 (16) → ② <b>调用工具</b> 得 256 → ③ <b>填回文本</b>。</p></div>
+<div class="zh-mark">中文译制 · 原幻灯片 p32</div><div class="pageno">32</div>
+</body></html>

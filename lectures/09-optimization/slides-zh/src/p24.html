@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l9-tab { position:absolute; border-collapse:collapse; }
+.l9-tab th, .l9-tab td { border-bottom:1px solid #bbb; padding:8px 12px; font-size:19px; line-height:1.4; text-align:left; vertical-align:top; }
+.l9-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l9-box { position:absolute; border:2px solid #555; border-radius:8px; text-align:center;
+          display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.3; }
+.l9-pill { position:absolute; border-radius:22px; padding:16px 22px; font-size:22px; line-height:1.45; }
+.l9-code { position:absolute; background:#1e1e1e; color:#e8e8e8; border-radius:10px; padding:16px 20px;
+           font-family:"SF Mono", Menlo, Consolas, monospace; font-size:15px; line-height:1.5; white-space:pre-wrap; }
+.l9-q { position:absolute; font-size:24px; line-height:1.45; }
+</style></head><body>
+<h1>大模型当优化器 [Yang et al., 2024]<span class="en">LLMs as Optimizers</span></h1>
+<div class="fig" style="left:40px;top:120px;width:470px"><img src="img/p24_46_156_539_421.png"></div><div class="note" style="left:40px;top:400px;width:470px;font-size:24px">让 LLM 看到<b>以往的指令和它们的表现</b>，再让它写一条新指令。</div><div class="cap" style="left:40px;top:510px;width:470px;font-size:15px">左图：LLM 当优化器 → 生成解 → 目标函数评估器打分 → 「解-分数」对放回元提示词（meta-prompt，含任务描述）；结束时返回最好的解。</div><div class="fig" style="left:545px;top:112px;width:380px"><img src="img/p24_574_130_1225_669.png"></div><div class="note" style="left:940px;top:118px;width:315px;font-size:15px"><p class="h">右：元提示词</p><p><span style='color:#c55a11'>橙</span>：「我有一些文本和对应分数，按分数升序排列，分数越高质量越好。」</p><p><span style='color:#2e57c9'>蓝</span>：以往的指令和分数（Let's figure it out! 61；Let's solve the problem. 63……）</p><p><span style='color:#8a2a8a'>紫</span>：任务示例（把 &lt;INS&gt; 换成你的文本）</p><p><span style='color:#c55a11'>橙</span>：「写一条和旧文本不同、分数尽可能高的新文本，写在方括号里。」</p></div><div class="src">图片来源：https://arxiv.org/pdf/2309.03409</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p24</div><div class="pageno">24</div>
+</body></html>

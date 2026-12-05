@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>例子：Shepherd<span class="en">Example: Shepherd</span></h1>
+<div class="fig" style="left:30px;top:120px;width:860px"><img src="img/p126_205_134_1075_600.png"></div><div class="note" style="left:920px;top:125px;width:330px;font-size:15px"><p class="h">图 1（中译）：Shepherd 元智能体</p><p><b>上</b>：元智能体优化一个智能体的执行轨迹——创建、观察、拦截；工具调用改坏了（buggy）就回滚（Revert），分叉（Fork）出打过补丁的分支再继续。</p><p>代码：<span class='mono'>@agent(LLM="haiku")</span> 负责实现功能；<span class='mono'>@agent(LLM="opus", tool=[observe, revert, fork])</span> 是元智能体，负责监督：测试失败就回滚并重试。</p><p><b>下</b>：三种元智能体的结果——(a) 多智能体运行时干预（CooperBench）；(b) 反事实优化（LiveCodeBench）；(c) 元智能体引导的 Tree RL（TerminalBench-2）。</p></div><div class="src">图片来源：https://arxiv.org/pdf/2605.10913</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p126</div><div class="pageno">126</div>
+</body></html>

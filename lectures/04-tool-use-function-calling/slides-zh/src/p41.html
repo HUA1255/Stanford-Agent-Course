@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>数据：扩展到大量工具<span class="en">Data: Scaling to Many Tools</span></h1>
+<ul class="bul" style="left:56px;top:135px;width:1170px"><li style="font-size:23px;">API 来源：HuggingFace 的「The Model Hub」、PyTorch Hub、TensorFlow Hub</li><li style="font-size:23px;">1645 个 JSON 格式的 API 调用 <span class="en" style="font-size:14px">{domain, framework, functionality, api_name, api_call, api_arguments, environment_requirements, example_code, performance, description}</span></li><li style="font-size:23px;">用 GPT-4 生成合成指令数据</li></ul><div class="fig" style="left:40px;top:340px;width:850px"><img src="img/p41_44_357_1087_682.png"></div><div class="cap" style="left:910px;top:380px;width:340px;font-size:16px">流程（中译）：整理 1,645 个 API 调用（来源同上页）→ JSON → 用 self-instruct 生成 16,450 个 {指令, API} 对 → 训练 Gorilla-7B。</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p41</div><div class="pageno">41</div>
+</body></html>

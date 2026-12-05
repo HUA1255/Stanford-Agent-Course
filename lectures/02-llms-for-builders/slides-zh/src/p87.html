@@ -1,0 +1,11 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>Softmax 注意力 vs. 线性注意力<span class="en">Full Softmax vs Linear</span></h1>
+<div class="note" style="left:60px;top:160px;width:1160px;"><table style="width:1160px;font-size:26px;line-height:1.5">
+<tr><th style="width:50%;text-align:left;padding:8px 20px;border-bottom:2px solid #222">完整 Softmax 注意力 <span class="en" style="font-size:18px">Full Softmax Attention</span></th>
+<th style="text-align:left;padding:8px 20px;border-bottom:2px solid #222;border-left:3px solid #222">线性注意力 <span class="en" style="font-size:18px">Linear Attention</span></th></tr>
+<tr><td style="padding:14px 20px">上下文长度上 O(n²)</td><td style="padding:14px 20px;border-left:3px solid #222">上下文长度上 O(n)</td></tr>
+<tr><td style="padding:14px 20px">所有 token 都能回看之前的所有 token<br><span style="padding-left:30px">→ 有利于长上下文</span></td>
+<td style="padding:14px 20px;border-left:3px solid #222">新 token 与一个压缩后的状态表示交互<br><span style="padding-left:30px">→ 更难处理长上下文</span></td></tr>
+<tr><td style="padding:14px 20px">KV 缓存（内存）按 O(n) 增长</td><td style="padding:14px 20px;border-left:3px solid #222">状态表示只占常数内存</td></tr></table></div>
+<div class="zh-mark">中文译制 · 原幻灯片 p87</div><div class="pageno">87</div>
+</body></html>

@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l9-tab { position:absolute; border-collapse:collapse; }
+.l9-tab th, .l9-tab td { border-bottom:1px solid #bbb; padding:8px 12px; font-size:19px; line-height:1.4; text-align:left; vertical-align:top; }
+.l9-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l9-box { position:absolute; border:2px solid #555; border-radius:8px; text-align:center;
+          display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.3; }
+.l9-pill { position:absolute; border-radius:22px; padding:16px 22px; font-size:22px; line-height:1.45; }
+.l9-code { position:absolute; background:#1e1e1e; color:#e8e8e8; border-radius:10px; padding:16px 20px;
+           font-family:"SF Mono", Menlo, Consolas, monospace; font-size:15px; line-height:1.5; white-space:pre-wrap; }
+.l9-q { position:absolute; font-size:24px; line-height:1.45; }
+</style></head><body>
+<h1>反馈梯度（TextGrad）<span class="en">Feedback Gradients [Yuksekgonul et al., 2024]</span></h1>
+<div class="fig" style="left:30px;top:115px;width:1220px"><img src="img/p64_11_189_1278_485.png"></div><div class="note" style="left:50px;top:410px;width:1180px;font-size:25px">让 LLM <b>反思输出有哪些地方可以改进</b>，再把这个反馈沿着系统里的各个提示词<b>传回去</b>。</div><div class="cap" style="left:50px;top:480px;width:1180px;">左图：输入（提示词 Prompt、查询 Query、工具提示 Tool Prompt）→ LLM / 搜索引擎 / 工具调用 → 中间输出 → LLM → 最终输出 → 按评估指令算损失 Loss。蓝色箭头是「梯度」：∂Loss/∂Response =「这个回答可以这样改进……」，∂Loss/∂Prompt =「这个提示词可以这样改进……」（都是文字，不是真导数）。</div><div class="cap" style="left:50px;top:560px;width:1180px;">右图：初始提示词「你将回答一个推理问题。一步一步地想。回答最后一行格式为『Answer: $VALUE』」准确率 <b>77.8%</b>；优化后的提示词（要求清楚列出每一项及数量、直接从列表求和、核对相关性、检查潜在错误、再次核对最终计数）准确率 <b>91.9%</b>。</div><div class="src">图片来源：https://arxiv.org/pdf/2406.07496</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p64</div><div class="pageno">64</div>
+</body></html>

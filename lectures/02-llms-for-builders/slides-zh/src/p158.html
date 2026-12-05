@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>约束模型：System One 模型<span class="en">Constrain the Model: System One Models</span></h1>
+<div class="note" style="left:56px;top:115px;width:1180px;font-size:24px">当下的热门说法，大致就是带可调选项的分类器（用于「决策」）</div><div class="fig" style="left:30px;top:170px;width:860px"><img src="img/p158_137_173_1143_672.png"></div><div class="note" style="left:920px;top:175px;width:330px;font-size:16px"><p>1. <b>对比式状态-动作预训练</b>：状态编码器（游戏画面）和动作编码器（right jump 等）对齐。</p><p>2. <b>生成候选动作</b>：left / jump / right run，填入 “Mario should {action}.”</p><p>3. <b>零样本动作分类</b>：当前画面与各候选动作算相似度并做 Softmax，选出 jump（80%），在游戏里执行。</p></div><div class="src">图片来源：contrastive-lm.notion.site/</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p158</div><div class="pageno">158</div>
+</body></html>

@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>检索器-阅读器框架<span class="en">Retriever-Reader Framework</span></h1>
+<div class="note" style="left:60px;top:130px;width:1160px;font-size:26px;line-height:1.6"><p><b>输入</b>：大型文档集合 𝒟 = D<sub>1</sub>, D<sub>2</sub>, …, D<sub>N</sub>，以及问题 Q</p><p><b>输出</b>：答案字符串 A</p><p style='margin-top:14px'>检索器 Retriever：f(𝒟, Q) → P<sub>1</sub>, …, P<sub>K</sub>　　<span style='color:#555'>K 事先给定（如 100）</span></p><p>阅读器 Reader：g(Q, {P<sub>1</sub>, …, P<sub>K</sub>}) → A　　<span class='red'>这是一个阅读理解问题！</span></p></div><ul class="bul" style="left:60px;top:420px;width:1160px"><li style="font-size:24px;">检索器 = 标准的 TF-IDF 信息检索稀疏模型（固定模块）</li><li style="font-size:24px;">阅读器 = 神经阅读理解模型<ul><li>可以在 SQuAD 及其他远程监督问答数据集上训练</li><li>或者用零样本 LLM（ChatGPT 等）</li></ul></li></ul>
+<div class="zh-mark">中文译制 · 原幻灯片 p13</div><div class="pageno">13</div>
+</body></html>

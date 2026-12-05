@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l9-tab { position:absolute; border-collapse:collapse; }
+.l9-tab th, .l9-tab td { border-bottom:1px solid #bbb; padding:8px 12px; font-size:19px; line-height:1.4; text-align:left; vertical-align:top; }
+.l9-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l9-box { position:absolute; border:2px solid #555; border-radius:8px; text-align:center;
+          display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.3; }
+.l9-pill { position:absolute; border-radius:22px; padding:16px 22px; font-size:22px; line-height:1.45; }
+.l9-code { position:absolute; background:#1e1e1e; color:#e8e8e8; border-radius:10px; padding:16px 20px;
+           font-family:"SF Mono", Menlo, Consolas, monospace; font-size:15px; line-height:1.5; white-space:pre-wrap; }
+.l9-q { position:absolute; font-size:24px; line-height:1.45; }
+</style></head><body>
+<h1>PPO 与 GRPO<span class="en">（原页无标题）</span></h1>
+<div class="fig" style="left:60px;top:110px;width:1000px"><img src="img/p83_50_64_1230_635.png"></div><div class="cap" style="left:60px;top:600px;width:1160px;font-size:14px">图 4：PPO 和 GRPO 示意。GRPO 去掉了价值模型，改用组内分数估计基线，大大减少训练资源。q 问题，o 输出，r 奖励，v 价值，A 优势，GAE 广义优势估计。右侧图例：黄 = 训练的模型（Trained Models），蓝 = 冻结的模型（Frozen Models）。</div><div class="src">图片来源：https://arxiv.org/pdf/2402.03300</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p83</div><div class="pageno">83</div>
+</body></html>

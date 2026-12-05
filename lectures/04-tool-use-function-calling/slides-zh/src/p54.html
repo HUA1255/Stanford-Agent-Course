@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l4-code { position:absolute; background:#1f1f1f; color:#eee; border-radius:22px; padding:22px 28px;
+  font-family:"SF Mono",Menlo,Consolas,monospace; font-size:14.5px; line-height:1.5; white-space:pre; }
+.l4-code .c { color:#8fc98f; }
+.l4-light { position:absolute; background:#f3f1ee; color:#111; border-radius:10px; padding:14px 18px;
+  font-family:"SF Mono",Menlo,Consolas,monospace; font-size:14px; line-height:1.42; white-space:pre; }
+.l4-light b.k { color:#8b1a1a; font-family:"PingFang SC",sans-serif; letter-spacing:1px; }
+.l4-tab td, .l4-tab th { padding:9px 12px; border-bottom:1px solid #ccc; font-size:19px; text-align:center; font-weight:400; }
+.l4-tab th { color:var(--accent); font-size:22px; border-bottom:2px solid var(--accent); }
+.l4-tab td.r { text-align:right; font-weight:700; }
+.l4-box { position:absolute; border:1.5px solid #333; border-radius:6px; background:#fff; text-align:center;
+  display:flex; flex-direction:column; justify-content:center; font-size:19px; line-height:1.35; }
+</style></head><body>
+<h1>MCP：执行工具（tools/call）<span class="en">MCP: Tool Execution (tools/call)</span></h1>
+<div class="l4-light" style="left:50px;top:200px;width:570px;height:222px;"><b class="k">请求 REQUEST</b>
+{ "jsonrpc": "2.0", "id": 3,
+  "method": "tools/call",
+  "params": {
+    "name": "weather_current",
+    "arguments": {
+      "location": "Stanford",
+      "units": "imperial" },
+    "_meta": { … } } }</div><div class="l4-light" style="left:50px;top:440px;width:570px;height:175px;"><b class="k">响应 RESPONSE</b>
+{ "id": 3, "result": {
+    "content": [
+      { "type": "text",
+        "text": "Current weather in Stanford:
+         68°F, partly cloudy, wind W 8 mph" }
+    ] } }</div><div class="note" style="left:690px;top:220px;width:560px;font-size:30px"><b class='red'>「用这些参数运行这个工具」</b></div><ul class="bul" style="left:690px;top:330px;width:560px"><li style="font-size:26px;"><b>name</b> 从列表里选一个工具</li><li style="font-size:26px;"><b>arguments</b> 按它的 inputSchema 填写</li><li style="font-size:26px;">结果是一个 content 数组，由宿主交还给 LLM</li></ul><div class="cap" style="left:690px;top:580px;width:560px;">响应里的文字：斯坦福当前天气 68°F，局部多云，西风 8 英里 / 小时。</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p54</div><div class="pageno">54</div>
+</body></html>

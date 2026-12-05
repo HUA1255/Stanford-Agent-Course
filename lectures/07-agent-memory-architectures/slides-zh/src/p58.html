@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l7-tab { position:absolute; border-collapse:collapse; }
+.l7-tab th, .l7-tab td { border:1px solid #999; padding:8px 12px; font-size:20px; line-height:1.35; text-align:left; vertical-align:top; }
+.l7-tab th { background:#eee; }
+.l7-ov { position:absolute; background:#fff; color:#e5261b; text-align:center; white-space:nowrap; line-height:1.2; }
+.l7-card { position:absolute; border:1px solid #ccc; border-radius:10px; background:#fafafa; padding:14px 18px; font-size:17px; line-height:1.5; }
+.l7-msg { position:absolute; border-radius:12px; padding:10px 14px; font-size:17px; line-height:1.45; }
+.l7-me { background:#2f80ed; color:#fff; }
+.l7-ai { background:#f0f0f0; color:#222; }
+.l7-pr { position:absolute; font-size:26px; line-height:1.45; }
+</style></head><body>
+<h1>睡眠时计算<span class="en">Sleep Time Compute [Lin et al., 2025]</span></h1>
+<div class="fig" style="left:30px;top:118px;width:700px"><img src="img/p58_207_140_1073_661.png"></div><div class="note" style="left:760px;top:123px;width:490px;font-size:17px"><p>原始上下文：「杂耍演员能抛 800 个球，其中 1/4 是网球，网球的一半是靛蓝色，靛蓝网球的 1/10 有标记。」</p><p><b>标准测试时计算</b>（上）：睡眠时不做计算。问 Q1「有标记的靛蓝网球有几个？」→ LLM 当场分步推理，答 10；问 Q2「网球有几个？」→ 再推理，答 200。</p><p><b>睡眠时计算</b>（下）：在睡眠时用多次 LLM 调用预先推理，写成「学到的上下文」（200 个网球、100 个靛蓝、10 个有标记……）。测试时直接答「10」「200」。睡眠时计算减少了测试时计算。</p></div><div class="src">图片来源：https://arxiv.org/pdf/2504.13171</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p58</div><div class="pageno">58</div>
+</body></html>

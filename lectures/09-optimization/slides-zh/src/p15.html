@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l9-tab { position:absolute; border-collapse:collapse; }
+.l9-tab th, .l9-tab td { border-bottom:1px solid #bbb; padding:8px 12px; font-size:19px; line-height:1.4; text-align:left; vertical-align:top; }
+.l9-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l9-box { position:absolute; border:2px solid #555; border-radius:8px; text-align:center;
+          display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.3; }
+.l9-pill { position:absolute; border-radius:22px; padding:16px 22px; font-size:22px; line-height:1.45; }
+.l9-code { position:absolute; background:#1e1e1e; color:#e8e8e8; border-radius:10px; padding:16px 20px;
+           font-family:"SF Mono", Menlo, Consolas, monospace; font-size:15px; line-height:1.5; white-space:pre-wrap; }
+.l9-q { position:absolute; font-size:24px; line-height:1.45; }
+</style></head><body>
+<h1>排列得妙的提示词 [Lu et al., 2022]<span class="en">Fantastically Ordered Prompts</span></h1>
+<div class="fig" style="left:60px;top:115px;width:900px"><img src="img/p15_43_146_1237_422.png"></div><div class="note" style="left:985px;top:120px;width:270px;font-size:16px"><p>训练示例（Train 1–4）排成不同顺序 → 预训练语言模型 PLM → 在探测集（Probing Set，句子 + 标签）上逐条生成情感（Generation 1…N）。</p></div><div class="note" style="left:60px;top:340px;width:1160px;font-size:24px;line-height:1.5">在训练集上试很多种提示词顺序，测量它们怎样改变<b>探测集</b>上的标签。<br>有意思的是：我们<b>忽略</b>探测集上的真实标签。</div><div class="fig" style="left:120px;top:480px;width:450px"><img src="img/p15_80_550_592_655.png"></div><div class="fig" style="left:640px;top:465px;width:520px"><img src="img/p15_636_523_1232_643.png"></div><div class="cap" style="left:120px;top:585px;width:450px;text-align:center">全局熵 GlobalE</div><div class="cap" style="left:640px;top:585px;width:520px;text-align:center">局部熵 LocalE</div><div class="src">图片来源：https://arxiv.org/pdf/2005.14165</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p15</div><div class="pageno">15</div>
+</body></html>

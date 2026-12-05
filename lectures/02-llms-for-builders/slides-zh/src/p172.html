@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>不同的思路：递归语言模型（RLM）<span class="en">Different Philosophy: Recursive LMs (RLMs)</span></h1>
+<div class="fig" style="left:30px;top:120px;width:690px"><img src="img/p172_208_14_1072_667.png"></div><div class="note" style="left:490px;top:123px;width:239px;background:#fff;height:129px;"></div><div class="note" style="left:750px;top:125px;width:500px;font-size:18px"><p>把超长提示作为<b>变量</b>载入 Python 环境（REPL），根模型（depth=0）不直接读入整段提示（图中红 ✗）。</p><p>根模型写代码查看、切分提示：print(prompt[:100])、prompt.split("Chapter 2")……</p><p>对切出来的片段用 llm_query 递归调用子模型（depth=1），子模型返回子回答。</p><p>最后汇总出最终回答 Final Response。</p></div><div class="src">图片来源：Recursive Language Models | arXiv 2512.24601</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p172</div><div class="pageno">172</div>
+</body></html>

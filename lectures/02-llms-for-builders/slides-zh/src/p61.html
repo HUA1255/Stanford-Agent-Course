@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>注意力 vs. 循环<span class="en">Attention vs Recurrence</span></h1>
+<div class="fig" style="left:140px;top:125px;width:1000px"><img src="img/p61_97_193_1183_527.png"></div><div class="note" style="left:50px;top:447px;width:1180px;font-size:17px"><p>表 1：不同层类型的最大路径长度、每层复杂度与最少顺序操作数（n 为序列长度，d 为表示维度，k 为卷积核大小，r 为受限自注意力的邻域大小）。行：自注意力、循环、卷积、受限自注意力。</p><p class='red' style='font-size:22px'>只需 O(1) 次顺序操作——对在 GPU 上并行训练意义重大！<br>对序列长度是 O(n²)——长上下文会变得昂贵。</p></div><div class="src">表格来源：Attention Is All You Need</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p61</div><div class="pageno">61</div>
+</body></html>

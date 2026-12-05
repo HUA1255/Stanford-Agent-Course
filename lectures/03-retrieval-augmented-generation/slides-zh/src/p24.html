@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>分块：检索的基本单元<span class="en">Chunking: Basic Unit in Retrieval</span></h1>
+<div class="note" style="left:60px;top:130px;width:1160px;font-size:24px"><p class="h">固定大小分块 Fixed-size chunking：</p></div><ul class="bul" style="left:60px;top:172px;width:1160px"><li style="font-size:23px;">按长度切分（如 100–500 个 token）<ul><li>太小：向量缺少上下文</li><li>太大：一个向量把多个主题平均掉</li></ul></li><li style="font-size:23px;">重叠 Overlap：10–20%；分块边界处不丢句子</li></ul><div class="note" style="left:60px;top:395px;width:1160px;font-size:23px;line-height:1.7"><p><b>语义分块 Semantic chunking</b>：按逻辑边界切分（如句子、章节）</p><p><b>上下文增强分块 Context-enriched chunking</b>：每个分块附带额外的元数据或摘要</p><p><b>AI 驱动的动态分块 AI-driven dynamic chunking</b>：用 LLM 找出自然的切分点</p></div><div class="src">community.databricks.com · The Ultimate Guide to Chunking Strategies for RAG Applications</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p24</div><div class="pageno">24</div>
+</body></html>

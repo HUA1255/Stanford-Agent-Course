@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>上下文增强检索<span class="en">Contextual Retrieval</span></h1>
+<div class="fig" style="left:190px;top:118px;width:900px"><img src="img/p27_52_158_1157_642.png"></div><div class="note" style="left:50px;top:527px;width:1180px;font-size:17px">预处理（新增）：语料库切成分块 → 对每个分块运行提示词，让 Claude 结合整篇文档给出 50–100 个 token 的上下文，加在分块前面 → 「上下文 + 分块」同时送入<b>嵌入模型</b>（→ 向量数据库）和 <b>TF-IDF</b>（→ TF-IDF 索引）。<br>气泡：<b>混合检索</b>——嵌入抓住语义，TF-IDF / BM25 抓住精确词项，两边结果合并。</div><div class="src">anthropic.com/engineering/contextual-retrieval</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p27</div><div class="pageno">27</div>
+</body></html>

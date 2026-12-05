@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>线性注意力：逐 token 更新状态<span class="en">Linear Attention Update Rule</span></h1>
+<div class="fig" style="left:40px;top:120px;width:950px"><img src="img/p82_0_0_1280_665.png"></div><div class="note" style="left:58px;top:160px;width:200px;background:#fff;height:181px;"></div><div class="note" style="left:1010px;top:130px;width:245px;font-size:18px"><p>每来一个新 token（The → class → was → about），就把它的 K<sup>T</sup>·V 加到上一个状态上：S<sub>1</sub> → S<sub>2</sub> → S<sub>3</sub> → S<sub>4</sub>（p75–82）。</p><p>新 token 只和这个<b>压缩后的状态</b>交互，不再回看之前每个 token。</p></div>
+<div class="zh-mark">中文译制 · 原幻灯片 p82</div><div class="pageno">82</div>
+</body></html>

@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l7-tab { position:absolute; border-collapse:collapse; }
+.l7-tab th, .l7-tab td { border:1px solid #999; padding:8px 12px; font-size:20px; line-height:1.35; text-align:left; vertical-align:top; }
+.l7-tab th { background:#eee; }
+.l7-ov { position:absolute; background:#fff; color:#e5261b; text-align:center; white-space:nowrap; line-height:1.2; }
+.l7-card { position:absolute; border:1px solid #ccc; border-radius:10px; background:#fafafa; padding:14px 18px; font-size:17px; line-height:1.5; }
+.l7-msg { position:absolute; border-radius:12px; padding:10px 14px; font-size:17px; line-height:1.45; }
+.l7-me { background:#2f80ed; color:#fff; }
+.l7-ai { background:#f0f0f0; color:#222; }
+.l7-pr { position:absolute; font-size:26px; line-height:1.45; }
+</style></head><body>
+<h1>CoALA<span class="en">CoALA [Sumers et al., 2024]</span></h1>
+<div class="fig" style="left:30px;top:118px;width:723px"><img src="img/p16_272_125_1008_666.png"></div><div class="note" style="left:783px;top:123px;width:467px;font-size:19px"><p>CoALA 仿照人类认知，把智能体内部拆成几块记忆（图中红框）：</p><p><b>程序记忆</b> Procedural：LLM 本身 + 智能体代码；</p><p><b>语义记忆</b> Semantic；</p><p><b>情景记忆</b> Episodic；</p><p><b>工作记忆</b> Working Memory：在其中推理（Reasoning）。</p><p>长期记忆通过<b>检索</b>（Retrieval）进入工作记忆，通过<b>学习</b>（Learning）写回。<b>决策过程</b>（Decision Procedure）决定行动；行动作用于环境（对话、物理、数字），观察再回到工作记忆。</p></div><div class="src">图片来源：https://arxiv.org/pdf/2309.02427</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p16</div><div class="pageno">16</div>
+</body></html>

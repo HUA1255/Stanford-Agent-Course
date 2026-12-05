@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l9-tab { position:absolute; border-collapse:collapse; }
+.l9-tab th, .l9-tab td { border-bottom:1px solid #bbb; padding:8px 12px; font-size:19px; line-height:1.4; text-align:left; vertical-align:top; }
+.l9-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l9-box { position:absolute; border:2px solid #555; border-radius:8px; text-align:center;
+          display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.3; }
+.l9-pill { position:absolute; border-radius:22px; padding:16px 22px; font-size:22px; line-height:1.45; }
+.l9-code { position:absolute; background:#1e1e1e; color:#e8e8e8; border-radius:10px; padding:16px 20px;
+           font-family:"SF Mono", Menlo, Consolas, monospace; font-size:15px; line-height:1.5; white-space:pre-wrap; }
+.l9-q { position:absolute; font-size:24px; line-height:1.45; }
+</style></head><body>
+<h1>面向智能体的 SFT<span class="en">SFT For Agents</span></h1>
+<ul class="bul" style="left:56px;top:220px;width:720px"><li style="font-size:26px;">在智能体任务上让<b>教师</b>跑（rollout）。</li><li style="font-size:26px;">用教师完成的任务<b>后训练</b>学生模型。</li><li style="font-size:26px;">注重任务和环境的<b>多样性</b>。</li><li style="font-size:26px;">学生学会执行任务。</li></ul><div class="l9-box" style="left:880px;top:130px;width:270px;height:95px;font-size:26px;border:3px solid #111;border-radius:2px;font-weight:700">教师<br><span class="en" style="font-size:15px">Teacher</span></div><div class="abs" style="left:1015px;top:225px;width:0px;height:80px;border-left:3px solid #c00000"></div><div class="note" style="left:1008px;top:292px;width:20px;font-size:14px;color:#c00000">▼</div><div class="note" style="left:1030px;top:250px;width:200px;font-size:22px">跑 Roll out</div><div class="l9-box" style="left:880px;top:305px;width:270px;height:95px;font-size:26px;border:3px solid #111;border-radius:2px;font-weight:700">成功轨迹<br><span class="en" style="font-size:14px">Successful trajectories</span></div><div class="abs" style="left:1015px;top:400px;width:0px;height:80px;border-left:3px solid #c00000"></div><div class="note" style="left:1008px;top:467px;width:20px;font-size:14px;color:#c00000">▼</div><div class="note" style="left:1030px;top:425px;width:200px;font-size:22px">微调 Fine-tune</div><div class="l9-box" style="left:880px;top:480px;width:270px;height:95px;font-size:26px;border:3px solid #111;border-radius:2px;font-weight:700">学生<br><span class="en" style="font-size:15px">Student</span></div>
+<div class="zh-mark">中文译制 · 原幻灯片 p74</div><div class="pageno">74</div>
+</body></html>

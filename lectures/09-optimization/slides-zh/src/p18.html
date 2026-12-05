@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l9-tab { position:absolute; border-collapse:collapse; }
+.l9-tab th, .l9-tab td { border-bottom:1px solid #bbb; padding:8px 12px; font-size:19px; line-height:1.4; text-align:left; vertical-align:top; }
+.l9-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l9-box { position:absolute; border:2px solid #555; border-radius:8px; text-align:center;
+          display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.3; }
+.l9-pill { position:absolute; border-radius:22px; padding:16px 22px; font-size:22px; line-height:1.45; }
+.l9-code { position:absolute; background:#1e1e1e; color:#e8e8e8; border-radius:10px; padding:16px 20px;
+           font-family:"SF Mono", Menlo, Consolas, monospace; font-size:15px; line-height:1.5; white-space:pre-wrap; }
+.l9-q { position:absolute; font-size:24px; line-height:1.45; }
+</style></head><body>
+<h1>排列得妙的提示词：结果<span class="en">Fantastically Ordered Prompts [Lu et al., 2022]</span></h1>
+<div class="fig" style="left:70px;top:115px;width:1140px"><img src="img/p18_36_145_1244_515.png"></div><div class="cap" style="left:70px;top:470px;width:1140px;">表：11 个分类数据集（SST-2、SST-5、DBPedia、MR、CR、MPQA、Subj、TREC、AGNews、RTE、CB）。行：多数类基线、全量微调；GPT-3 2.7B 和 175B 下的 LocalE（局部熵挑顺序）、GlobalE（全局熵挑顺序）、Oracle（在开发集上直接挑最好的顺序）。下标是标准差。</div><div class="note" style="left:70px;top:565px;width:1140px;font-size:24px">用探测集测熵，可以<b>接近 Oracle 顺序</b>的准确率（Oracle = 把每种顺序都在开发集上试一遍、挑最好的）。</div><div class="src">图片来源：https://arxiv.org/pdf/2005.14165</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p18</div><div class="pageno">18</div>
+</body></html>

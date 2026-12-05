@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>按顺序追加<span class="en">Add sequentially</span></h1>
+<div class="note" style="left:56px;top:112px;width:600px;font-size:26px">避免让 KV 缓存失效</div><div class="fig" style="left:40px;top:175px;width:1000px"><img src="img/p169_0_185_1280_655.png"></div><div class="note" style="left:336px;top:354px;width:542px;background:#fff;height:42px;color:var(--accent);font-size:21px;text-align:center">这些位置向量全都变了。</div><div class="note" style="left:560px;top:135px;width:260px;font-size:24px;color:var(--accent);font-weight:700;text-align:center">失效 Invalidated</div><div class="note" style="left:1060px;top:200px;width:190px;font-size:16px">在最前面插入一个新 token（Actually），后面所有 token 的位置都变了，已缓存的 K、V 全部作废，要重新预填充。</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p169</div><div class="pageno">169</div>
+</body></html>

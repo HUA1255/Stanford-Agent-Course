@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l5-card { position:absolute; border-radius:22px; border:3px solid; padding:18px 22px; }
+.l5-card h3 { font-size:30px; text-align:center; line-height:1.2; margin-bottom:14px; }
+.l5-card li { font-size:21px; line-height:1.45; margin-left:24px; }
+.l5-dot { position:absolute; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  color:#fff; font-size:17px; text-align:center; line-height:1.2; }
+.l5-tab td { border:1px solid #888; padding:7px 10px; font-size:17px; }
+.l5-box { position:absolute; border:2.5px solid #111; border-radius:14px; }
+.l5-pill { position:absolute; color:#fff; font-size:17px; border-radius:8px; border:2px solid #111;
+  display:flex; align-items:center; justify-content:center; }
+</style></head><body>
+<h1>智能体<span class="en">Agents</span></h1>
+<div class="fig" style="left:30px;top:200px;width:780px"><img src="img/p74_25_284_863_436.png"></div><div class="note" style="left:30px;top:360px;width:780px;font-size:17px">和 DSPy 一样，两行就能做一个智能体：<span class='mono'>from langchain.agents import create_agent</span>；<span class='mono'>create_agent(langchain_llm, tools=tinycal.TOOLS)</span>。<br><br>右图：__start__ → model；model 和 tools 之间循环（虚线 = 条件边）；最后到 __end__。</div><div class="fig" style="left:860px;top:125px;width:330px"><img src="img/p74_875_159_1253_595.png"></div><div class="note" style="left:690px;top:675px;width:470px;background:var(--accent);color:#fff;font-size:15px;padding:4px 14px;border-radius:16px 0 0 0;text-align:center">备用页：现场演示做不了时才用 <span class="en" style="font-size:13px">backup slide</span></div>
+<div class="zh-mark">中文译制 · 原幻灯片 p74</div><div class="pageno">74</div>
+</body></html>

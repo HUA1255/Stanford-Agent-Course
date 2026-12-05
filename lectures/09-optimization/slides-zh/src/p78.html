@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l9-tab { position:absolute; border-collapse:collapse; }
+.l9-tab th, .l9-tab td { border-bottom:1px solid #bbb; padding:8px 12px; font-size:19px; line-height:1.4; text-align:left; vertical-align:top; }
+.l9-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l9-box { position:absolute; border:2px solid #555; border-radius:8px; text-align:center;
+          display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.3; }
+.l9-pill { position:absolute; border-radius:22px; padding:16px 22px; font-size:22px; line-height:1.45; }
+.l9-code { position:absolute; background:#1e1e1e; color:#e8e8e8; border-radius:10px; padding:16px 20px;
+           font-family:"SF Mono", Menlo, Consolas, monospace; font-size:15px; line-height:1.5; white-space:pre-wrap; }
+.l9-q { position:absolute; font-size:24px; line-height:1.45; }
+</style></head><body>
+<h1>FireAct [Chen et al., 2023]<span class="en">FireAct</span></h1>
+<div class="fig" style="left:150px;top:108px;width:980px"><img src="img/p78_152_141_1128_568.png"></div><div class="cap" style="left:60px;top:545px;width:1160px;font-size:15px">(a) 微调：多任务问题（HotpotQA、StrategyQA、MMLU）× 多种方法的提示（CoT、ReAct、Reflexion）→ 强 LM（如 GPT-4）生成轨迹 → 只留正确的（错误的去掉）→ 改成 ReAct 格式 → 微调 LM（如 Llama2）。(b) 推理：微调后的模型拿到测试问题，<b>隐式地选择</b>用哪种方法（简单题用 ReAct 格式的 CoT）。</div><div class="note" style="left:60px;top:605px;width:1160px;font-size:19px;text-align:center">用 GPT-4 在各种智能体推理设计模式下的 rollout 微调 Llama2；推理时让模型自己选怎么推理。</div><div class="src">图片来源：https://arxiv.org/pdf/2310.05915</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p78</div><div class="pageno">78</div>
+</body></html>

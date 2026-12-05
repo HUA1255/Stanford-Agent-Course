@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>实践中人们混用全局注意力和线性注意力<span class="en">In practice people mix global and linear attention</span></h1>
+<div class="fig" style="left:30px;top:125px;width:800px"><img src="img/p88_203_156_1077_643.png"></div><div class="note" style="left:860px;top:130px;width:390px;font-size:17px"><p><b>左</b>：滑动窗口注意力 SWA 与 DeltaNet 层交替堆叠。</p><p><b>右</b>：大部分层是 DeltaNet，每隔几层插入一层<b>全局注意力</b> Global Attention。</p><p>两侧小方格是对应的注意力掩码：滑动窗口只看邻近的 token（左），全局注意力看所有之前的 token（右）。</p></div><div class="src">图片来源：DeltaNet Explained (Part III) | Songlin Yang</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p88</div><div class="pageno">88</div>
+</body></html>

@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>ReWOO（2023）<span class="en">Reasoning WithOut Observation：不依赖观察的推理</span></h1>
+<div class="fig" style="left:30px;top:110px;width:640px"><img src="img/p48_262_120_1018_674.png"></div><div class="note" style="left:700px;top:120px;width:550px;font-size:16px"><p class="h">问题：做 The Hennchata 主要原料的是哪家干邑酒庄？</p><b>Planner 规划器</b>：一次写好全部计划，并用 #E1…#E4 引用前一步的结果：<br>#E1 = Wikipedia[The Hennchata]<br>#E2 = LLM[它的主要原料是什么？上下文：#E1]<br>#E3 = Wikipedia[#E2]<br>#E4 = LLM[做这种原料的干邑酒庄叫什么？上下文：#E3]<br><br><b>Worker 执行器</b>：按顺序跑这些工具，把结果填进去（Hennchata 是一种含 Hennessy 干邑的鸡尾酒 → Hennessy cognac → Jas Hennessy &amp; Co.）。<br><br><b>Solver 求解器</b>：拿计划和证据，给出答案 <b>Jas Hennessy &amp; Co.</b></div><div class="src">图片来源：https://arxiv.org/pdf/2305.18323</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p48</div><div class="pageno">48</div>
+</body></html>

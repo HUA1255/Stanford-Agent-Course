@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l9-tab { position:absolute; border-collapse:collapse; }
+.l9-tab th, .l9-tab td { border-bottom:1px solid #bbb; padding:8px 12px; font-size:19px; line-height:1.4; text-align:left; vertical-align:top; }
+.l9-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l9-box { position:absolute; border:2px solid #555; border-radius:8px; text-align:center;
+          display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.3; }
+.l9-pill { position:absolute; border-radius:22px; padding:16px 22px; font-size:22px; line-height:1.45; }
+.l9-code { position:absolute; background:#1e1e1e; color:#e8e8e8; border-radius:10px; padding:16px 20px;
+           font-family:"SF Mono", Menlo, Consolas, monospace; font-size:15px; line-height:1.5; white-space:pre-wrap; }
+.l9-q { position:absolute; font-size:24px; line-height:1.45; }
+</style></head><body>
+<h1>遗传帕累托提示词进化（GEPA）<span class="en">[Agrawal et al., 2026]</span></h1>
+<div class="fig" style="left:25px;top:110px;width:880px"><img src="img/p65_149_112_1131_675.png"></div><div class="note" style="left:925px;top:115px;width:330px;font-size:14.5px"><p><b>初始化</b>候选池 P；预算 &gt; 0 时循环：</p><p><b>分数矩阵</b>：每个候选在每个任务上成败（✓ / ✗）。</p><p><b>基于帕累托的过滤</b>：每个任务取最佳候选，得到<b>过滤后的池（帕累托前沿）</b>。</p><p><b>提出新候选</b>（选一种策略）：</p><p>· <b>反思式提示词变异</b>：采 1 个候选；从 D_train 取小批量 M 执行 rollout；用 μ_f 拿到文本反馈；反思并提出新提示词。</p><p>· <b>系统感知合并</b>：采 2 个候选；有策略地为每个模块挑提示词——某模块在 P2 里进化过而 P3 没有，就取 P2 的，反之亦然。</p><p>对 P_new 做<b>小批量评测</b>：性能提升了吗？是 → 在所有任务上评测并加入池；否 → 丢弃 P_new。</p></div><div class="src">图片来源：https://arxiv.org/pdf/2507.19457</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p65</div><div class="pageno">65</div>
+</body></html>

@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l4-code { position:absolute; background:#1f1f1f; color:#eee; border-radius:22px; padding:22px 28px;
+  font-family:"SF Mono",Menlo,Consolas,monospace; font-size:14.5px; line-height:1.5; white-space:pre; }
+.l4-code .c { color:#8fc98f; }
+.l4-light { position:absolute; background:#f3f1ee; color:#111; border-radius:10px; padding:14px 18px;
+  font-family:"SF Mono",Menlo,Consolas,monospace; font-size:14px; line-height:1.42; white-space:pre; }
+.l4-light b.k { color:#8b1a1a; font-family:"PingFang SC",sans-serif; letter-spacing:1px; }
+.l4-tab td, .l4-tab th { padding:9px 12px; border-bottom:1px solid #ccc; font-size:19px; text-align:center; font-weight:400; }
+.l4-tab th { color:var(--accent); font-size:22px; border-bottom:2px solid var(--accent); }
+.l4-tab td.r { text-align:right; font-weight:700; }
+.l4-box { position:absolute; border:1.5px solid #333; border-radius:6px; background:#fff; text-align:center;
+  display:flex; flex-direction:column; justify-content:center; font-size:19px; line-height:1.35; }
+</style></head><body>
+<h1>例子：课程 LMS 的 API → MCP 工具<span class="en">Example: Course LMS API → MCP Tools</span></h1>
+<div class="note" style="left:50px;top:165px;width:240px;font-size:26px"><b>REST 路由</b></div><div class="note" style="left:330px;top:165px;width:200px;font-size:26px"><b>MCP 工具</b></div><div class="l4-box" style="left:45px;top:220px;width:235px;height:62px;background:#f2f2f2;border-color:#ccc;text-align:left;padding-left:14px"><span class='mono' style='font-size:18px'>GET  /assignments</span></div><div class="note" style="left:285px;top:233px;width:40px;font-size:24px;color:#bbb">➡</div><div class="l4-box" style="left:328px;top:220px;width:185px;height:62px;border-color:#ccc"><span class='mono' style='font-size:17px'>list_assignments</span></div><div class="l4-box" style="left:45px;top:305px;width:235px;height:62px;background:#f2f2f2;border-color:#ccc;text-align:left;padding-left:14px"><span class='mono' style='font-size:18px'>GET  /submissions</span></div><div class="note" style="left:285px;top:318px;width:40px;font-size:24px;color:#bbb">➡</div><div class="l4-box" style="left:328px;top:305px;width:185px;height:62px;border-color:#ccc"><span class='mono' style='font-size:17px'>get_submissions</span></div><div class="l4-box" style="left:45px;top:390px;width:235px;height:62px;background:#f2f2f2;border-color:#ccc;text-align:left;padding-left:14px"><span class='mono' style='font-size:18px'>POST /grade</span></div><div class="note" style="left:285px;top:403px;width:40px;font-size:24px;color:#bbb">➡</div><div class="l4-box" style="left:328px;top:390px;width:185px;height:62px;border-color:#8b1a1a"><span class='mono' style='font-size:17px'>post_grade</span></div><div class="cap" style="left:45px;top:500px;width:470px;font-size:16px">从课程 LMS 的 OpenAPI 描述自动生成 MCP 工具：查作业、查提交、提交成绩。红框：提交成绩不该人人都能调用（见下页）。</div><div class="l4-code" style="left:560px;top:180px;width:680px;height:420px;font-size:15px;">from fastmcp import FastMCP
+import httpx
+
+api = httpx.AsyncClient(
+    base_url="https://lms.stanford.edu/api/v1")
+
+spec = (await api.get("/openapi.json")).json()
+
+mcp = FastMCP.from_openapi(
+    openapi_spec=spec,
+    client=api,
+    name="Course MCP",
+)
+
+<span class="c"># → list_assignments, get_submissions, post_grade</span></div><div class="src">https://gofastmcp.com/integrations/openapi</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p55</div><div class="pageno">55</div>
+</body></html>

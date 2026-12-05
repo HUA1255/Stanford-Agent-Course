@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l5-card { position:absolute; border-radius:22px; border:3px solid; padding:18px 22px; }
+.l5-card h3 { font-size:30px; text-align:center; line-height:1.2; margin-bottom:14px; }
+.l5-card li { font-size:21px; line-height:1.45; margin-left:24px; }
+.l5-dot { position:absolute; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  color:#fff; font-size:17px; text-align:center; line-height:1.2; }
+.l5-tab td { border:1px solid #888; padding:7px 10px; font-size:17px; }
+.l5-box { position:absolute; border:2.5px solid #111; border-radius:14px; }
+.l5-pill { position:absolute; color:#fff; font-size:17px; border-radius:8px; border:2px solid #111;
+  display:flex; align-items:center; justify-content:center; }
+</style></head><body>
+<h1>LangGraph 智能体的结构<span class="en">Outline of a LangGraph Agent</span></h1>
+<div class="note" style="left:330px;top:118px;width:620px;background:#0aa5f5;color:#fff;font-size:24px;padding:12px 16px;border:2px solid #0b4f8a;border-radius:6px;text-align:center"><b>状态 State</b>（可以是消息历史）</div><div class="abs" style="left:40px;top:215px;width:1200px;height:370px;border:4px solid #1b4f8a;border-radius:30px"></div><svg class="abs" style="left:0;top:0" width="1280" height="720"><line x1="640" y1="190" x2="640" y2="213" stroke="#1b4f8a" stroke-width="3" /><line x1="130" y1="400" x2="640" y2="290" stroke="#111" stroke-width="3" /><line x1="640" y1="290" x2="1150" y2="400" stroke="#111" stroke-width="3" stroke-dasharray="8 6"/><line x1="610" y1="300" x2="610" y2="480" stroke="#111" stroke-width="3" stroke-dasharray="8 6"/><line x1="670" y1="480" x2="670" y2="300" stroke="#111" stroke-width="3" stroke-dasharray="8 6"/></svg><div class="l5-dot" style="left:80px;top:350px;width:100px;height:100px;background:#111">开始<br>Start</div><div class="l5-dot" style="left:1100px;top:350px;width:100px;height:100px;background:#111">结束<br>End</div><div class="l5-dot" style="left:595px;top:245px;width:90px;height:90px;background:#e8251a">LLM</div><div class="l5-dot" style="left:595px;top:445px;width:90px;height:90px;background:#e8251a">工具<br>Tools</div><div class="note" style="left:700px;top:380px;width:400px;font-size:18px;color:#444">LLM 和工具之间可以循环任意多次（虚线 = 条件边），最后决定结束</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p58</div><div class="pageno">58</div>
+</body></html>

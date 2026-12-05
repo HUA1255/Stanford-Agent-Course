@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l7-tab { position:absolute; border-collapse:collapse; }
+.l7-tab th, .l7-tab td { border:1px solid #999; padding:8px 12px; font-size:20px; line-height:1.35; text-align:left; vertical-align:top; }
+.l7-tab th { background:#eee; }
+.l7-ov { position:absolute; background:#fff; color:#e5261b; text-align:center; white-space:nowrap; line-height:1.2; }
+.l7-card { position:absolute; border:1px solid #ccc; border-radius:10px; background:#fafafa; padding:14px 18px; font-size:17px; line-height:1.5; }
+.l7-msg { position:absolute; border-radius:12px; padding:10px 14px; font-size:17px; line-height:1.45; }
+.l7-me { background:#2f80ed; color:#fff; }
+.l7-ai { background:#f0f0f0; color:#222; }
+.l7-pr { position:absolute; font-size:26px; line-height:1.45; }
+</style></head><body>
+<h1>信任、隐私与用户控制<span class="en">Trust, Privacy, and User Control [Chen et al., 2024]</span></h1>
+<div class="note" style="left:40px;top:200px;width:340px;font-size:27px;line-height:1.5">有可能触发模型，让它依据<b>被投毒的程序记忆</b>做出危险行为。</div><div class="fig" style="left:410px;top:112px;width:601px"><img src="img/p98_410_124_1210_662.png"></div><div class="cap" style="left:410px;top:550px;width:840px;font-size:14px">图 1：AgentPoison 框架。（上）推理时，攻击者在 LLM 智能体的记忆或 RAG 知识库里投入极少量恶意示例；当用户指令含有优化过的触发词（如「带我去奥黑尔机场，开得平稳安全」）时，这些示例很可能被检索出来，导致对抗行动（「突然停车」）和灾难性后果。（下）迭代优化触发词。</div><div class="src">图片来源：https://arxiv.org/pdf/2407.12784</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p98</div><div class="pageno">98</div>
+</body></html>

@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>深入 RAG<span class="en">Deep Dive into RAG</span></h1>
+<ul class="bul" style="left:60px;top:140px;width:1160px"><li style="font-size:25px;"><b class='red'>检索器</b> p(z|x)：对查询 x 返回前 K 个段落</li><li style="font-size:25px;"><b class='red'>生成器</b> p(y|x, z)：在给定查询 x 和一个检索段落 z 的条件下，逐个 token 写出答案</li></ul><div class="fig" style="left:80px;top:330px;width:560px"><img src="img/p16_95_400_705_515.png"></div><div class="note" style="left:700px;top:355px;width:520px;font-size:22px;color:#c00000">用检索器对每个段落的打分，给该段落产生的答案加权</div><div class="note" style="left:80px;top:500px;width:1140px;font-size:24px"><p><b>RAG-Sequence</b>：选定一个段落，用它生成整个答案。</p><p><b>RAG-Token</b>：答案的每个 token 都重新挑选段落。</p></div>
+<div class="zh-mark">中文译制 · 原幻灯片 p16</div><div class="pageno">16</div>
+</body></html>

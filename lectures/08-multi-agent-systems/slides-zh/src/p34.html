@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l8-tab { position:absolute; border-collapse:collapse; }
+.l8-tab th, .l8-tab td { border-bottom:1px solid #bbb; padding:9px 12px; font-size:19px; line-height:1.4; text-align:left; vertical-align:top; }
+.l8-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l8-box { position:absolute; border:2px solid #9cc47a; background:#eef6e6; border-radius:6px; text-align:center;
+          display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.3; }
+.l8-pur { border-color:#a99ad6; background:#ece8f8; }
+.l8-card { position:absolute; border:1px solid #ccc; border-radius:10px; background:#fafafa; padding:14px 18px; font-size:16px; line-height:1.5; }
+.l8-code { position:absolute; background:#1e1e1e; color:#e8e8e8; border-radius:12px; padding:26px 30px;
+           font-family:"SF Mono", Menlo, Consolas, monospace; font-size:21px; line-height:1.55; white-space:pre; }
+.l8-col { position:absolute; font-size:24px; line-height:1.45; }
+</style></head><body>
+<h1>对话模式示例<span class="en">Example Conversation Patterns</span></h1>
+<div class="fig" style="left:40px;top:115px;width:495px"><img src="img/p34_65_130_560_648.png"></div><div class="cap" style="left:40px;top:640px;width:495px;text-align:center;font-size:14px">顺序聊天、嵌套聊天、群聊、层级聊天</div><ul class="bul" style="left:570px;top:120px;width:680px"><li style="font-size:22px;"><b>顺序</b> Sequential：一组智能体沟通完，再交给下一组做下一步。</li><li style="font-size:22px;"><b>嵌套</b> Nested：子智能体直接和经理沟通。</li><li style="font-size:22px;"><b>群聊</b> Group Chat：组内智能体共享上下文。</li><li style="font-size:22px;"><b>层级聊天</b> Hierarchical Chat：所有子智能体都和编排者沟通。</li><li style="font-size:22px;">AutoGen 现有的模式：<b>RoundRobinGroupChat</b>（轮询群聊）、<b>SelectorGroupChat</b>（选择器群聊）、<b>Swarm</b>……</li></ul><div class="src">图片来源：https://arxiv.org/pdf/2308.08155</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p34</div><div class="pageno">34</div>
+</body></html>

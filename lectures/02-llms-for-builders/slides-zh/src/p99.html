@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>定义损失<span class="en">Defining the Loss</span></h1>
+<div class="note" style="left:80px;top:160px;width:1120px;font-size:30px">训练数据：“The class was about <span class='red'>how</span> agents work…”</div><div class="note" style="left:80px;top:240px;width:1120px;font-size:24px;line-height:1.6">模型在 “… about” 之后对整个词表给出概率分布（p95–97），从中找出数据里<b>真实出现</b>的下一个 token：<b>how</b>，模型给它的概率只有 <b>0.0124</b>（p98）。</div><div class="note" style="left:80px;top:400px;width:1120px;font-size:46px;text-align:center;font-weight:600">Loss = − log(0.0124) = 1.907</div><div class="note" style="left:80px;top:500px;width:1120px;font-size:22px;color:#444">真实 token 的概率越低，损失越大；训练就是让这个损失变小。<span style='color:#888'>（注：1.907 是按以 10 为底的对数算出的）</span></div>
+<div class="zh-mark">中文译制 · 原幻灯片 p99</div><div class="pageno">99</div>
+</body></html>

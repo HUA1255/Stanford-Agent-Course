@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>约束解码<span class="en">Constrained Decoding</span></h1>
+<div class="note" style="left:56px;top:115px;width:1180px;font-size:26px">强制语言模型按某种特定结构输出</div><div class="fig" style="left:87px;top:200px;width:1106px"><img src="img/p153_87_289_1193_530.png"></div><div class="note" style="left:50px;top:456px;width:1180px;font-size:17px"><p>(a) 正则 {"summary": " 对应的普通有限状态机 FSM（逐字符一个状态）；(b) 压缩后的 FSM；(c) 用普通 FSM 解码：每个 token 之间都要调用一次 LLM 解码；(d) 用压缩 FSM 解码：确定的一整段一次填入，只在需要模型决定的地方调用 LLM。</p></div><div class="src">图片来源：SGLang: Efficient Execution of Structured Language Model Programs | arXiv 2312.07104</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p153</div><div class="pageno">153</div>
+</body></html>

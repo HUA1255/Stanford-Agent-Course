@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l5-card { position:absolute; border-radius:22px; border:3px solid; padding:18px 22px; }
+.l5-card h3 { font-size:30px; text-align:center; line-height:1.2; margin-bottom:14px; }
+.l5-card li { font-size:21px; line-height:1.45; margin-left:24px; }
+.l5-dot { position:absolute; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  color:#fff; font-size:17px; text-align:center; line-height:1.2; }
+.l5-tab td { border:1px solid #888; padding:7px 10px; font-size:17px; }
+.l5-box { position:absolute; border:2.5px solid #111; border-radius:14px; }
+.l5-pill { position:absolute; color:#fff; font-size:17px; border-radius:8px; border:2px solid #111;
+  display:flex; align-items:center; justify-content:center; }
+</style></head><body>
+<h1>做一个持久工作流：工作流<span class="en">Making a Durable Workflow: Workflow</span></h1>
+<div class="fig" style="left:30px;top:120px;width:860px"><img src="img/p102_105_153_1175_632.png"></div><div class="note" style="left:920px;top:125px;width:330px;font-size:16px">工作流相当于 UpdateCalendarFromEmail.forward，每个可能失败的调用外面都包一层 execute_activity。<br><br>工作流本身必须是<b>确定性</b>的（自己不调 LLM、不做 I/O），因为 Temporal 会按记录重新运行它。<br><br>重试策略：初始间隔 1 秒，最多 5 次；每个活动超时 1 分钟。没抽到事件 → 返回「no event found in email」。</div><div class="note" style="left:690px;top:675px;width:470px;background:var(--accent);color:#fff;font-size:15px;padding:4px 14px;border-radius:16px 0 0 0;text-align:center">备用页：现场演示做不了时才用 <span class="en" style="font-size:13px">backup slide</span></div>
+<div class="zh-mark">中文译制 · 原幻灯片 p102</div><div class="pageno">102</div>
+</body></html>

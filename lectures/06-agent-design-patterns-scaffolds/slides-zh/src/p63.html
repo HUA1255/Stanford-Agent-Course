@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l6-nd { position:absolute; display:flex; align-items:center; justify-content:center; text-align:center;
+  font-size:19px; line-height:1.25; border:2px solid; }
+.l6-io { background:#fdeee8; border-color:#f0c4b4; color:#c0573a; border-radius:28px; }
+.l6-llm { background:#eef5e4; border-color:#c4dcaa; color:#4f8a22; border-radius:4px; }
+.l6-agg { background:#f1effb; border-color:#c9c3ea; color:#5b4fc0; border-radius:4px; }
+.l6-pipe { background:#eef0fb; border-color:#9aa3d8; color:#222; border-radius:4px; font-size:17px; }
+.l6-lab { position:absolute; font-size:16px; color:#555; text-align:center; line-height:1.25; }
+.l6-tab { position:absolute; border-collapse:collapse; }
+.l6-tab th, .l6-tab td { border:1px solid #888; padding:6px 10px; font-size:18px; line-height:1.35; text-align:center; }
+.l6-tab th { background:#d9d9d9; }
+.l6-ins { position:absolute; background:#4dbcf5; border:3px solid #0b4f8a; border-radius:14px; padding:14px 16px;
+  font-size:23px; line-height:1.4; }
+.l6-mono td { font-family:"SF Mono", Menlo, monospace; }
+.l6-dark { background:#22272e; color:#ddd; }
+.l6-dark td { border:1px solid #444 !important; text-align:left !important; font-size:18px !important; }
+.l6-ov { position:absolute; background:#fff; color:#e5261b; text-align:center; white-space:nowrap; line-height:1.2; }
+</style></head><body>
+<h1>持久事件日志：OpenHands<span class="en">Persistent Event Log: OpenHands</span></h1>
+<svg class="abs" style="left:0;top:0" width="1280" height="720"><defs><marker id="ah" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8" fill="none" stroke="#888" stroke-width="1.6"/></marker></defs><path d="M200,185 L228,185" fill="none" stroke="#888" stroke-width="2"  marker-end="url(#ah)"/><path d="M488,185 L516,185" fill="none" stroke="#888" stroke-width="2"  marker-end="url(#ah)"/><path d="M766,185 L794,185" fill="none" stroke="#888" stroke-width="2"  marker-end="url(#ah)"/><path d="M1024,185 L1052,185" fill="none" stroke="#888" stroke-width="2"  marker-end="url(#ah)"/></svg><div class="l6-nd l6-pipe" style="left:50px;top:150px;width:150px;height:70px;"><div>事件列表<br><span class="en" style="font-size:13px">Event List</span></div></div><div class="l6-nd l6-pipe" style="left:230px;top:150px;width:258px;height:70px;font-size:16px;"><div>过滤：只留能转给 LLM 的事件<br><span class="en" style="font-size:13px">Filter LLMConvertibleEvent</span></div></div><div class="l6-nd l6-pipe" style="left:518px;top:150px;width:248px;height:70px;font-size:16px;"><div>按 llm_response_id<br>分组动作事件</div></div><div class="l6-nd l6-pipe" style="left:796px;top:150px;width:228px;height:70px;"><div>转换成消息<br><span class="en" style="font-size:13px">Convert to Messages</span></div></div><div class="l6-nd l6-pipe" style="left:1054px;top:150px;width:170px;height:70px;"><div>LLM 输入<br><span class="en" style="font-size:13px">LLM Input</span></div></div><ul class="bul" style="left:60px;top:290px;width:1160px"><li style="font-size:25px;">所有事情都按发生时的原样保存下来，即使给 LLM 的输入必须改变。事件日志可以是不可变的（只追加）。</li><li style="font-size:25px;">每次调用 LLM，都从事件日志重新构造输入。</li><li style="font-size:25px;">事件日志还让外部观察者可以挂钩子（hook）监控系统状态。</li></ul><div class="src">图片来源：https://docs.openhands.dev/sdk/arch/events</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p63</div><div class="pageno">63</div>
+</body></html>

@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>Search-R1：训练<span class="en">Search-R1: learn the search policy with RL</span></h1>
+<div class="fig" style="left:40px;top:120px;width:700px"><img src="img/p60_124_142_951_478.png"></div><div class="fig" style="left:40px;top:420px;width:700px"><img src="img/p60_163_503_1012_697.png"></div><div class="note" style="left:770px;top:125px;width:480px;font-size:16px"><p><b>上图</b>：PPO / GRPO 加搜索引擎。采样（Rollout）模块里，策略 LLM 与搜索引擎交替；其余部分（奖励模型、参考 LLM、价值 LLM、GAE / 组计算）与常规 PPO / GRPO 相同。</p><p><b>下方提示词（中译）</b>：回答给定问题。每次得到新信息时，先在 &lt;think&gt; 内推理；缺知识时可用 &lt;search&gt; 查询 &lt;/search&gt; 调用搜索引擎，结果返回在 &lt;information&gt; 中；可以搜索任意多次；不再需要外部知识时直接在 &lt;answer&gt; 中给出答案。</p></div><div class="src">Jin et al., 2025</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p60</div><div class="pageno">60</div>
+</body></html>

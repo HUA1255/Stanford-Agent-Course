@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l7-tab { position:absolute; border-collapse:collapse; }
+.l7-tab th, .l7-tab td { border:1px solid #999; padding:8px 12px; font-size:20px; line-height:1.35; text-align:left; vertical-align:top; }
+.l7-tab th { background:#eee; }
+.l7-ov { position:absolute; background:#fff; color:#e5261b; text-align:center; white-space:nowrap; line-height:1.2; }
+.l7-card { position:absolute; border:1px solid #ccc; border-radius:10px; background:#fafafa; padding:14px 18px; font-size:17px; line-height:1.5; }
+.l7-msg { position:absolute; border-radius:12px; padding:10px 14px; font-size:17px; line-height:1.45; }
+.l7-me { background:#2f80ed; color:#fff; }
+.l7-ai { background:#f0f0f0; color:#222; }
+.l7-pr { position:absolute; font-size:26px; line-height:1.45; }
+</style></head><body>
+<h1>记忆函数：搜索<span class="en">Memory Functions: Search</span></h1>
+<div class="note" style="left:60px;top:105px;width:600px;font-size:26px;text-align:center">回忆存储 <span class="en" style="font-size:16px">Recall Storage</span></div><div class="note" style="left:680px;top:105px;width:560px;font-size:26px;text-align:center">归档存储 <span class="en" style="font-size:16px">Archival Storage</span></div><div class="fig" style="left:60px;top:150px;width:560px"><img src="img/p46_77_180_668_574.png"></div><div class="fig" style="left:740px;top:150px;width:400px"><img src="img/p46_730_191_1203_634.png"></div><div class="cap" style="left:60px;top:530px;width:600px;font-size:15px">2 月 7 日。「生日还做了别的庆祝吗？」「是啊，去了六旗乐园！」→ <code>recall_storage.search("six flags")</code> 找到 3 条，其中「我和 James 其实是在六旗第一次见面」→「你和 James 一起去的吗？你们在那儿认识的，好甜！」</div><div class="cap" style="left:720px;top:535px;width:520px;font-size:15px">上传 Wikipedia 文档后问「第一届诺贝尔物理学奖得主是谁？」→ <code>archival_storage.search("nobel physics")</code>，第 1 页不够，再搜 <code>page=2</code> → Wilhelm Conrad Röntgen。</div><div class="note" style="left:40px;top:628px;width:1200px;font-size:20px;color:var(--accent);text-align:center">工作记忆就在上下文里，不需要搜索。</div><div class="src">图片来源：https://arxiv.org/pdf/2310.08560</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p46</div><div class="pageno">46</div>
+</body></html>

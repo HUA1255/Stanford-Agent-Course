@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l8-tab { position:absolute; border-collapse:collapse; }
+.l8-tab th, .l8-tab td { border-bottom:1px solid #bbb; padding:9px 12px; font-size:19px; line-height:1.4; text-align:left; vertical-align:top; }
+.l8-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l8-box { position:absolute; border:2px solid #9cc47a; background:#eef6e6; border-radius:6px; text-align:center;
+          display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.3; }
+.l8-pur { border-color:#a99ad6; background:#ece8f8; }
+.l8-card { position:absolute; border:1px solid #ccc; border-radius:10px; background:#fafafa; padding:14px 18px; font-size:16px; line-height:1.5; }
+.l8-code { position:absolute; background:#1e1e1e; color:#e8e8e8; border-radius:12px; padding:26px 30px;
+           font-family:"SF Mono", Menlo, Consolas, monospace; font-size:21px; line-height:1.55; white-space:pre; }
+.l8-col { position:absolute; font-size:24px; line-height:1.45; }
+</style></head><body>
+<h1>交接 vs 智能体即工具<span class="en">Handoff vs Agent-as-tool</span></h1>
+<div class="note" style="left:56px;top:105px;width:600px;font-size:24px;font-weight:700">⚖️ 对比概览 <span class="en" style="font-size:16px">Comparative Overview</span></div><table class="l8-tab" style="left:45px;top:160px;width:1190px;"><tr><th style="font-size:22px;width:18%;">特性</th><th style="font-size:22px;width:38%;">交接 Handoff</th><th style="font-size:22px;width:44%;">智能体即工具 Agent-as-Tool（<code>as_tool()</code>）</th></tr><tr><td style="font-size:22px;font-weight:700;">控制流</td><td style="font-size:22px;">转移对话控制权</td><td style="font-size:22px;">控制权留在调用方智能体</td></tr><tr><td style="font-size:22px;font-weight:700;">上下文共享</td><td style="font-size:22px;">共享完整的对话历史</td><td style="font-size:22px;">只提供特定输入</td></tr><tr><td style="font-size:22px;font-weight:700;">执行角色</td><td style="font-size:22px;">智能体接管对话</td><td style="font-size:22px;">智能体充当子程序或助手</td></tr><tr><td style="font-size:22px;font-weight:700;">使用场景</td><td style="font-size:22px;">委派整个任务或整段对话</td><td style="font-size:22px;">执行特定的子任务或功能</td></tr></table><div class="src">图片来源：Majid Sheikh | LinkedIn</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p39</div><div class="pageno">39</div>
+</body></html>

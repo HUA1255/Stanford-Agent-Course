@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l7-tab { position:absolute; border-collapse:collapse; }
+.l7-tab th, .l7-tab td { border:1px solid #999; padding:8px 12px; font-size:20px; line-height:1.35; text-align:left; vertical-align:top; }
+.l7-tab th { background:#eee; }
+.l7-ov { position:absolute; background:#fff; color:#e5261b; text-align:center; white-space:nowrap; line-height:1.2; }
+.l7-card { position:absolute; border:1px solid #ccc; border-radius:10px; background:#fafafa; padding:14px 18px; font-size:17px; line-height:1.5; }
+.l7-msg { position:absolute; border-radius:12px; padding:10px 14px; font-size:17px; line-height:1.45; }
+.l7-me { background:#2f80ed; color:#fff; }
+.l7-ai { background:#f0f0f0; color:#222; }
+.l7-pr { position:absolute; font-size:26px; line-height:1.45; }
+</style></head><body>
+<h1>正确使用记忆<span class="en">Using Memory Correctly [Hu et al., 2026]</span></h1>
+<ul class="bul" style="left:50px;top:150px;width:560px"><li style="font-size:24px;">LLM 有时<b>过于急着</b>用上下文里的东西。</li><li style="font-size:24px;">可以靠更好的检索，或把 LLM 训练得会忽略不重要的上下文来解决，但两者都没完全解决。</li><li style="font-size:24px;">有的用户比别人更喜欢个性化。</li></ul><div class="fig" style="left:640px;top:112px;width:452px"><img src="img/p100_633_131_1231_670.png"></div><div class="cap" style="left:640px;top:525px;width:600px;font-size:14px">任务类型：无关（完全无关）；方法：MemU。用户 Evan 问「你认为年轻选民在塑造未来选举中起什么作用？」检索到的记忆：用户专注于健康的小改变和小步骤；认为专注于小胜利是好办法……模型回答里出现「<b>就像你在生活里做健康的小改变，每一张年轻人的选票都像一次小胜利，汇成更大的改变</b>」。过度个性化分 0.5。</div><div class="src">图片来源：https://arxiv.org/pdf/2601.13722v2#page=33</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p100</div><div class="pageno">100</div>
+</body></html>

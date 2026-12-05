@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l4-code { position:absolute; background:#1f1f1f; color:#eee; border-radius:22px; padding:22px 28px;
+  font-family:"SF Mono",Menlo,Consolas,monospace; font-size:14.5px; line-height:1.5; white-space:pre; }
+.l4-code .c { color:#8fc98f; }
+.l4-light { position:absolute; background:#f3f1ee; color:#111; border-radius:10px; padding:14px 18px;
+  font-family:"SF Mono",Menlo,Consolas,monospace; font-size:14px; line-height:1.42; white-space:pre; }
+.l4-light b.k { color:#8b1a1a; font-family:"PingFang SC",sans-serif; letter-spacing:1px; }
+.l4-tab td, .l4-tab th { padding:9px 12px; border-bottom:1px solid #ccc; font-size:19px; text-align:center; font-weight:400; }
+.l4-tab th { color:var(--accent); font-size:22px; border-bottom:2px solid var(--accent); }
+.l4-tab td.r { text-align:right; font-weight:700; }
+.l4-box { position:absolute; border:1.5px solid #333; border-radius:6px; background:#fff; text-align:center;
+  display:flex; flex-direction:column; justify-content:center; font-size:19px; line-height:1.35; }
+</style></head><body>
+<h1>REST API：通过 HTTP 提供的工具<span class="en">REST APIs: Tools Over HTTP</span></h1>
+<div class="l4-code" style="left:60px;top:170px;width:1160px;height:150px;font-size:24px;"><span style="color:#7fb2ff">GET</span>  https://api.weather.com/v1/current?city=Stanford
+
+<span style="color:#8fc98f">200</span>  {"temp_f": 74, "conditions": "sunny"}</div><div class="note" style="left:60px;top:330px;width:1160px;font-size:28px"><b>GET</b> 读取　<b>POST</b> 创建　<b>PUT</b> 更新　<b>DELETE</b> 删除</div><div class="note" style="left:60px;top:470px;width:1160px;font-size:28px"><b class='red'>局限：</b>模型必须事先知道 URL、参数名和响应的结构</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p49</div><div class="pageno">49</div>
+</body></html>

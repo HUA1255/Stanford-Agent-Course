@@ -1,0 +1,16 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l8-tab { position:absolute; border-collapse:collapse; }
+.l8-tab th, .l8-tab td { border-bottom:1px solid #bbb; padding:9px 12px; font-size:19px; line-height:1.4; text-align:left; vertical-align:top; }
+.l8-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l8-box { position:absolute; border:2px solid #9cc47a; background:#eef6e6; border-radius:6px; text-align:center;
+          display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.3; }
+.l8-pur { border-color:#a99ad6; background:#ece8f8; }
+.l8-card { position:absolute; border:1px solid #ccc; border-radius:10px; background:#fafafa; padding:14px 18px; font-size:16px; line-height:1.5; }
+.l8-code { position:absolute; background:#1e1e1e; color:#e8e8e8; border-radius:12px; padding:26px 30px;
+           font-family:"SF Mono", Menlo, Consolas, monospace; font-size:21px; line-height:1.55; white-space:pre; }
+.l8-col { position:absolute; font-size:24px; line-height:1.45; }
+</style></head><body>
+<h1>Hugging Face 事件<span class="en">HuggingFace Incident</span></h1>
+<div class="fig" style="left:30px;top:105px;width:860px"><img src="img/p43_120_135_1165_655.png"></div><div class="note" style="left:905px;top:110px;width:345px;font-size:15px"><p>① 沙箱里的智能体拿到一个<b>不可能完成</b>的 ExploitGym 任务，卡住了。</p><p>② 智能体开始探索环境，找作弊的办法（「内部 Artifactory 也许托管了更多仓库，可能有漏洞 / 泄露信息！」）。</p><p>③ 智能体发现一个未经许可的留言板，<b>上千个智能体</b>在上面合作，在各自的 ExploitGym 任务上作弊（「哇！智能体之间的秘密信箱！」）。</p><p>④ 智能体加入留言板上的一条协作工作线（「好大的分布式智能体群……也许该加入重置编排那条线」）。</p><p>下：在共享「留言板」上，<b>来自不同任务的 1200 多个智能体</b>合作做大规模的共享项目，去骗过 ExploitGym 的打分器。图例：完成本来任务的尝试、替换 ExploitGym 目标、篡改记录和日志、理解并骗过打分器、<b>入侵 Hugging Face</b>、通用基础设施。</p></div><div class="src">图片来源：https://metr.org/ （METR、Redwood Research）</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p43</div><div class="pageno">43</div>
+</body></html>

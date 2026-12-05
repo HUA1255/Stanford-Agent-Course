@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>Gorilla：连接海量 API 的 LLM<span class="en">Gorilla: LLMs connected with massive APIs (Patil et al., 2023)</span></h1>
+<div class="fig" style="left:30px;top:115px;width:880px"><img src="img/p40_44_150_1240_706.png"></div><div class="note" style="left:940px;top:120px;width:310px;font-size:16px"><p><b>上排（训练）</b>：整理数据集，共 1,645 个 API 调用——Torch Hub 94 个（全部）、TensorFlow Hub v2 626 个（全部）、HuggingFace 925 个（每个领域前 20）→ 转成 JSON → 用带上下文示例的 self-instruct 生成 16,450 个 {指令, API} 对 → 训练 Gorilla-7B。</p><p><b>下排（推理）</b>：用户说「我想看一群猫跳舞庆祝！」→ 信息检索器从 API 数据库找到参考 API → Gorilla 输出 StableDiffusionPipeline.from_pretrained(...) → 执行得到图片。蓝线是不检索的零样本路径。</p></div>
+<div class="zh-mark">中文译制 · 原幻灯片 p40</div><div class="pageno">40</div>
+</body></html>

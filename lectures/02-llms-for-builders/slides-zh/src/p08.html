@@ -1,0 +1,6 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>语言模型：一串 token 的概率<span class="en">（原页无标题）</span></h1>
+<div class="fig" style="left:30px;top:125px;width:900px"><img src="img/p08_100_30_1280_665.png"></div><div class="note" style="left:960px;top:130px;width:290px;font-size:16px"><p class="h">公式读法（p7）</p><p>一串 token 的概率 = 从第一个到最后一个 token，每个 token 在「给定前面所有 token」条件下的概率之<b>乘积</b>。</p><p class="h">例：The class was about agents.</p><p>P(The) = 0.0377<br>P(class | The) = 0.0001<br>P(was | The, class) = 0.0344<br>……<br>P(. | The, class, was, about, agents) = 0.0252<br>乘起来 ≈ 1.2e-17</p>
+<p style="font-size:14px;color:#555">*实践中通常改为对各概率取对数再求和，以保证数值稳定。</p></div>
+<div class="zh-mark">中文译制 · 原幻灯片 p8</div><div class="pageno">8</div>
+</body></html>

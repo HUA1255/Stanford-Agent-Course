@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>DPR：训练<span class="en">DPR: dense passage retrieval</span></h1>
+<div class="fig" style="left:200px;top:115px;width:880px"><img src="img/p44_54_158_1138_653.png"></div><div class="note" style="left:50px;top:531px;width:1180px;font-size:17px">上：<b>对比训练损失</b>——对正样本 p<sub>i</sub><sup>+</sup> 和 n 个负样本 p<sub>i,j</sub><sup>−</sup> 的得分做 softmax，取正样本概率的负对数。中：<b>内积相似度</b> s(q<sub>i</sub>, p) = E<sub>Q</sub>(q<sub>i</sub>)<sup>T</sup>E<sub>P</sub>(p)。下：问题编码器 E<sub>Q</sub>(·; θ<sub>Q</sub>) 与段落编码器 E<sub>P</sub>(·; θ<sub>P</sub>)；两侧红虚线：梯度同时更新两个编码器。</div><div class="src">Karpukhin et al., 2020</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p44</div><div class="pageno">44</div>
+</body></html>

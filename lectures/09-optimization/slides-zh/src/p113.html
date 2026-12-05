@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l9-tab { position:absolute; border-collapse:collapse; }
+.l9-tab th, .l9-tab td { border-bottom:1px solid #bbb; padding:8px 12px; font-size:19px; line-height:1.4; text-align:left; vertical-align:top; }
+.l9-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l9-box { position:absolute; border:2px solid #555; border-radius:8px; text-align:center;
+          display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.3; }
+.l9-pill { position:absolute; border-radius:22px; padding:16px 22px; font-size:22px; line-height:1.45; }
+.l9-code { position:absolute; background:#1e1e1e; color:#e8e8e8; border-radius:10px; padding:16px 20px;
+           font-family:"SF Mono", Menlo, Consolas, monospace; font-size:15px; line-height:1.5; white-space:pre-wrap; }
+.l9-q { position:absolute; font-size:24px; line-height:1.45; }
+</style></head><body>
+<h1>自动研究<span class="en">Auto-Research</span></h1>
+<div class="fig" style="left:160px;top:120px;width:960px"><img src="img/p113_60_150_1250_525.png"></div><div class="cap" style="left:140px;top:488px;width:1000px;text-align:center">读上下文 → 提出改动 → 提交并训练 → 指标变好了吗？是 → 接受（保留改动）；否 → 回退（git reset）→ 记录到 results.tsv → 重复</div><div class="note" style="left:60px;top:530px;width:1160px;font-size:22px;text-align:center">让智能体访问仓库，让它构思、写一处改动。跑实验看改动有没有正面效果。指标变好就在它上面继续，否则重置。记录发现。</div><div class="src">图片来源：https://www.cerebras.ai/blog/how-to-stop-your-autoresearch-loop-from-cheating</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p113</div><div class="pageno">113</div>
+</body></html>

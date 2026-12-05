@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l7-tab { position:absolute; border-collapse:collapse; }
+.l7-tab th, .l7-tab td { border:1px solid #999; padding:8px 12px; font-size:20px; line-height:1.35; text-align:left; vertical-align:top; }
+.l7-tab th { background:#eee; }
+.l7-ov { position:absolute; background:#fff; color:#e5261b; text-align:center; white-space:nowrap; line-height:1.2; }
+.l7-card { position:absolute; border:1px solid #ccc; border-radius:10px; background:#fafafa; padding:14px 18px; font-size:17px; line-height:1.5; }
+.l7-msg { position:absolute; border-radius:12px; padding:10px 14px; font-size:17px; line-height:1.45; }
+.l7-me { background:#2f80ed; color:#fff; }
+.l7-ai { background:#f0f0f0; color:#222; }
+.l7-pr { position:absolute; font-size:26px; line-height:1.45; }
+</style></head><body>
+<h1>Mem0<span class="en">Mem0 [Chhikara et al., 2025]</span></h1>
+<div class="fig" style="left:131px;top:125px;width:1018px"><img src="img/p64_71_170_1209_522.png"></div><div class="note" style="left:50px;top:451px;width:1180px;font-size:18px">图记忆版本。<b>抽取阶段</b>：实体抽取器（LLM）从消息里抽出节点，关系生成器（LLM）生成三元组。<b>更新阶段</b>：冲突检测器（LLM）搜索已有节点、找出冲突，更新解析器（LLM）更新图。</div><div class="note" style="left:40px;top:540px;width:1200px;font-size:26px;color:var(--accent);text-align:center">后台记忆工作流检测冲突，并自动更新记忆。</div><div class="note" style="left:40px;top:590px;width:1200px;font-size:26px;color:var(--accent);text-align:center">四种解决动作：ADD、UPDATE、DELETE、NOOP</div><div class="src">图片来源：https://arxiv.org/pdf/2504.19413</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p64</div><div class="pageno">64</div>
+</body></html>

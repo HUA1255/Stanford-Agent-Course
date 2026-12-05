@@ -1,0 +1,5 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style></style></head><body>
+<h1>LLMCompiler<span class="en">LLMCompiler</span></h1>
+<div class="fig" style="left:30px;top:115px;width:860px"><img src="img/p51_104_152_1176_617.png"></div><div class="note" style="left:920px;top:130px;width:330px;font-size:17px"><p class="h">问题：Scott Derrickson 和 Ed Wood 国籍相同吗？</p><b>ReAct（左）</b>：思考 → 搜 Scott Derrickson → 结果追加进提示 → 再思考 → 搜 Ed Wood → 追加 → 回答 yes。<b>一步一步串行。</b><br><br><b>LLMCompiler（右）</b>：规划器一次列出 $1、$2 两个搜索，执行器<b>并行</b>调用，最后 LLM 回答「都是美国电影人」。<br><br>延迟加速 1.8 倍。</div><div class="src">图片来源：https://arxiv.org/pdf/2312.04511</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p51</div><div class="pageno">51</div>
+</body></html>

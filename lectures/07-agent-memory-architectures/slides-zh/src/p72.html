@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l7-tab { position:absolute; border-collapse:collapse; }
+.l7-tab th, .l7-tab td { border:1px solid #999; padding:8px 12px; font-size:20px; line-height:1.35; text-align:left; vertical-align:top; }
+.l7-tab th { background:#eee; }
+.l7-ov { position:absolute; background:#fff; color:#e5261b; text-align:center; white-space:nowrap; line-height:1.2; }
+.l7-card { position:absolute; border:1px solid #ccc; border-radius:10px; background:#fafafa; padding:14px 18px; font-size:17px; line-height:1.5; }
+.l7-msg { position:absolute; border-radius:12px; padding:10px 14px; font-size:17px; line-height:1.45; }
+.l7-me { background:#2f80ed; color:#fff; }
+.l7-ai { background:#f0f0f0; color:#222; }
+.l7-pr { position:absolute; font-size:26px; line-height:1.45; }
+</style></head><body>
+<h1>构建 LoCoMo<span class="en">Constructing LoCoMo</span></h1>
+<div class="note" style="left:40px;top:108px;width:1200px;font-size:24px;color:var(--accent);text-align:center">用的是「Generative Agents」的架构。</div><div class="fig" style="left:50px;top:155px;width:1180px"><img src="img/p72_25_157_1255_475.png"></div><div class="note" style="left:50px;top:472px;width:1180px;font-size:18px">图 3：LoCoMo 的生成流程。每个 LLM 智能体有一个<b>人设</b>和一条因果相连的<b>事件</b>时间线；智能体带<b>记忆和反思</b>模块（观察、反思在会话结束时更新长期记忆），检索相关历史来生成对话，还能分享图片、对图片作出反应（左）。生成的对话由<b>人工编辑</b>，保持长程一致（右：例如删去和人设矛盾的「我也有条狗，叫 Molly！」）。</div><div class="src">图片来源：https://aclanthology.org/2024.acl-long.747.pdf</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p72</div><div class="pageno">72</div>
+</body></html>
