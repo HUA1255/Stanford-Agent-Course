@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>五种上下文管理模式图解</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: #1f2328;
+    font: 14px/1.6 -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
+  .figure { width: 1080px; margin: 0 auto; padding: 22px 20px 20px; }
+  h1 { font-size: 21px; margin: 0 0 2px; }
+  .sub { color: #59636e; margin: 0 0 10px; }
+  .mono { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 12px; }
+
+  .lg { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12.5px; color: #59636e; margin: 6px 0 14px; align-items: center; }
+  .lg span { display: inline-flex; align-items: center; gap: 6px; }
+  i { display: inline-block; border-radius: 3px; flex: none; }
+  .s { width: 26px; height: 20px; background: #8c959f; }
+  .r { width: 26px; height: 20px; background: #8250df; }
+  .o { width: 64px; height: 20px; background: #e16f24; }
+  .m { width: 9px; height: 20px; background: #e16f24; }
+  .z { width: 58px; height: 20px; background: #d4a72c; }
+  .ok { height: 8px; background: #1a7f37; }
+  .bad { height: 8px; border: 1.5px dashed #cf222e; }
+
+  .card { border: 1.5px solid #d0d7de; border-radius: 12px; padding: 12px 16px 14px; margin-bottom: 14px; }
+  .hd { font-size: 13px; color: #59636e; margin-bottom: 10px; }
+  .hd b { font-size: 16px; color: #1f2328; margin-right: 8px; }
+  .row { display: flex; gap: 22px; align-items: flex-start; }
+  .bars { flex: 0 0 420px; font-size: 12.5px; color: #59636e; }
+  .bl { display: flex; align-items: center; gap: 8px; margin: 5px 0; }
+  .bl > span { width: 44px; flex: none; }
+  .bar, .kv { display: flex; gap: 3px; }
+  .steps { flex: 1; margin: 0; padding-left: 20px; line-height: 1.75; font-size: 13.5px; }
+
+  .chips { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; font-size: 12.5px; line-height: 1.5; }
+  .chips div { border-radius: 8px; padding: 6px 10px; background: #f6f8fa; border-left: 4px solid #8c959f; }
+  .chips em { display: block; font-style: normal; color: #59636e; font-size: 12px; }
+  .chips .g { background: #dafbe1; border-color: #1a7f37; }
+  .chips .d { background: #ffebe9; border-color: #cf222e; }
+  .chips .w { background: #fff8c5; border-color: #d4a72c; }
+
+  /* 事件日志卡片 */
+  .elog { display: grid; grid-template-columns: 250px 34px 1fr 34px 250px; align-items: stretch; }
+  .pane { border-radius: 10px; padding: 8px 10px; }
+  .pane h4 { margin: 0 0 6px; font-size: 13.5px; }
+  .pane h4 span { font-weight: 400; color: #59636e; font-size: 12px; }
+  .p-log { background: #e8f0fd; border: 1.5px solid #2f6fde; }
+  .p-ctx { background: #f6f8fa; border: 1.5px solid #8c959f; }
+  .ev { border-radius: 6px; padding: 2px 8px; margin: 0 0 4px; font-size: 12.5px; border-left: 4px solid; background: #fff; }
+  .e-usr { border-color: #8c959f; }
+  .e-ast { border-color: #8250df; }
+  .e-obs { border-color: #e16f24; }
+  .e-drop { border: 1.5px dashed #8c959f; border-left: 4px dashed #8c959f; color: #8c959f; text-decoration: line-through; }
+  .tag { float: right; color: #8c959f; font-size: 11px; }
+  .arw { display: flex; align-items: center; justify-content: center; font-size: 22px; color: #6e7781; }
+  .rd { border: 1.5px solid #cf222e; background: #fff; border-radius: 10px; padding: 8px 10px; }
+  .rd h4 { margin: 0 0 6px; font-size: 13.5px; }
+  .rs { display: flex; gap: 8px; align-items: baseline; border-radius: 6px; padding: 4px 8px; margin-bottom: 4px; background: #ffebe9; font-size: 12.5px; }
+  .rs b { flex: none; width: 72px; }
+  .rs.strat { background: #fff8c5; }
+  .opt { display: inline-block; border: 1px solid #d4a72c; border-radius: 10px; padding: 0 7px; margin: 1px 3px 1px 0; background: #fff; font-size: 12px; }
+
+  /* 上下文隔离卡片 */
+  .iso { display: grid; grid-template-columns: 1fr 150px 1fr; align-items: stretch; }
+  .p-main { background: #f6f8fa; border: 1.5px solid #8c959f; }
+  .p-subag { background: #fbefff; border: 1.5px dashed #8250df; }
+  .big { height: 46px; display: flex; align-items: center; }
+  .mid { display: flex; flex-direction: column; justify-content: center; gap: 26px; padding: 0 8px; font-size: 12px; color: #59636e; text-align: center; }
+  .mid div b { display: block; font-size: 20px; color: #6e7781; line-height: 1.1; }
+  .sumev { border-color: #d4a72c; background: #fff8c5; }
+  .foot { margin-top: 6px; font-size: 12px; color: #8250df; }
+  .pd { margin-top: 12px; display: flex; gap: 10px; align-items: center; font-size: 12.5px; }
+  .pd .pane { flex: 1; padding: 6px 10px; }
+  .pd .lbl { flex: none; width: 92px; font-weight: 600; font-size: 13px; }
+  .src { margin-top: 10px; font-size: 12px; color: #8c959f; }
+</style>
+</head>
+<body>
+<div class="figure">
+  <h1>五种上下文管理模式：怎么做，代价是什么</h1>
+  <p class="sub">CS329Z 第 6 讲 p61–75。前提：每次调用 LLM 都要重新构建输入；改动前面的内容，KV 缓存就从改动处起失效（p59）。</p>
+
+  <div class="lg">
+    <span><i class="s"></i>系统 / 用户提示</span>
+    <span><i class="r"></i>推理 + 行动</span>
+    <span><i class="o"></i>观察（工具结果）</span>
+    <span><i class="z"></i>摘要</span>
+    <span><i class="ok" style="width:40px"></i>KV 缓存可复用</span>
+    <span><i class="bad" style="width:40px"></i>KV 缓存失效，要重新预填充</span>
+  </div>
+
+  <!-- 1. 持久事件日志 -->
+  <div class="card">
+    <div class="hd"><b>① 持久事件日志</b>p62–63 · OpenHands · 日志是正本，上下文是每次用 render() 算出来的</div>
+    <div class="elog">
+      <div class="pane p-log">
+        <h4>事件日志 <span>只追加，不改不删</span></h4>
+        <div class="ev e-usr">用户：列出 1–10，做网页放 5000 端口</div>
+        <div class="ev e-ast">智能体回复：好的，我先写文件</div>
+        <div class="ev e-ast">动作 A1：写 app.py <span class="tag">resp#1</span></div>
+        <div class="ev e-ast">动作 A2：启动服务 <span class="tag">resp#1</span></div>
+        <div class="ev e-obs">观察 O1：文件已写入</div>
+        <div class="ev e-obs">观察 O2：服务在 5000 端口运行</div>
+        <div class="ev e-drop">状态变化：智能体运行中</div>
+      </div>
+      <div class="arw">→</div>
+      <div class="rd">
+        <h4>render()：每次调用 LLM 前跑一遍的程序</h4>
+        <div class="rs"><b>1 过滤</b><span>去掉不转给 LLM 的事件（如状态变化）</span></div>
+        <div class="rs"><b>2 分组</b><span>同一个 <span class="mono">llm_response_id</span> 的动作 A1、A2 合成一条助手消息</span></div>
+        <div class="rs"><b>3 转格式</b><span>变成 system / user / assistant / tool 消息</span></div>
+        <div class="rs strat"><b>4 策略·可换</b><span><span class="opt">原样</span><span class="opt">遮蔽旧观察</span><span class="opt">摘要旧轮次</span><br>后面三种删减都写在这一步，日志本身不动</span></div>
+      </div>
+      <div class="arw">→</div>
+      <div class="pane p-ctx">
+        <h4>LLM 输入 <span>本次算出的视图</span></h4>
+        <div class="ev e-usr">system：系统提示</div>
+        <div class="ev e-usr">user：列出 1–10……</div>
+        <div class="ev e-ast">assistant：回复 + 调用 A1、A2</div>
+        <div class="ev e-obs">tool：O1 文件已写入</div>
+        <div class="ev e-obs">tool：O2 服务在运行</div>
+      </div>
+    </div>
+    <div class="chips">
+      <div class="g"><em>原文</em>全部留在日志，随时能按别的策略重算</div>
+      <div class="w"><em>KV 缓存</em>策略固定、输出只追加：保留；换策略或删前文：从改动处失效</div>
+      <div><em>额外开销</em>不调 LLM，多一层渲染代码</div>
+      <div><em>附带好处</em>可以挂钩子，外部观察者能监控整个过程</div>
+    </div>
+  </div>
+
+  <!-- 2. 记忆卸载 -->
+  <div class="card">
+    <div class="hd"><b>② 记忆卸载</b>p64 · MemGPT · 先存到上下文外面，再删</div>
+    <div class="row">
+      <div class="bars">
+        <div class="bl"><span>之前</span><div class="bar"><i class="s"></i><i class="s"></i><i class="r"></i><i class="o"></i><i class="r"></i><i class="o"></i><i class="r"></i><i class="o"></i></div></div>
+        <div class="bl"><span>之后</span><div class="bar"><i class="s"></i><i class="s"></i><i class="r"></i><i class="o"></i><i class="r"></i><i class="o"></i></div></div>
+        <div class="bl"><span>KV</span><div class="kv"><i class="ok" style="width:55px"></i><i class="bad" style="width:189px"></i></div></div>
+      </div>
+      <ol class="steps">
+        <li>把关键事实写进记忆或文件（例：生日 2 月 7 日、男朋友叫 James）</li>
+        <li>从上下文删掉原文</li>
+        <li>以后用到时，通过检索或工具调用取回</li>
+      </ol>
+    </div>
+    <div class="chips">
+      <div class="g"><em>原文</em>关键事实在记忆里，能取回</div>
+      <div class="d"><em>KV 缓存</em>删除处之后全部失效</div>
+      <div><em>额外开销</em>写入、检索都要调工具</div>
+      <div><em>什么时候做</em>遇到以后还要用的信息</div>
+    </div>
+  </div>
+
+  <!-- 3. 压缩 -->
+  <div class="card">
+    <div class="hd"><b>③ 压缩 Compaction</b>p65 · 旧轮次写成摘要</div>
+    <div class="row">
+      <div class="bars">
+        <div class="bl"><span>之前</span><div class="bar"><i class="s"></i><i class="s"></i><i class="r"></i><i class="o"></i><i class="r"></i><i class="o"></i><i class="r"></i><i class="o"></i></div></div>
+        <div class="bl"><span>之后</span><div class="bar"><i class="s"></i><i class="s"></i><i class="z"></i><i class="r"></i><i class="o"></i></div></div>
+        <div class="bl"><span>KV</span><div class="kv"><i class="ok" style="width:55px"></i><i class="bad" style="width:154px"></i></div></div>
+      </div>
+      <ol class="steps">
+        <li>上下文到达设定上限（设得比模型真实上限低）</li>
+        <li>调一次 LLM，把旧轮次写成摘要（也可以让它调工具，做成智能体式压缩）</li>
+        <li>用摘要替换旧轮次，保留最近几轮</li>
+      </ol>
+    </div>
+    <div class="chips">
+      <div class="d"><em>原文</em>上下文里只剩摘要，细节可能丢</div>
+      <div class="d"><em>KV 缓存</em>几乎全部失效，只剩开头的提示</div>
+      <div class="w"><em>额外开销</em>多一次 LLM 调用，压缩时要等；智能体式更慢</div>
+      <div><em>什么时候做</em>接近上限时</div>
+    </div>
+  </div>
+
+  <!-- 4. 观察遮蔽 -->
+  <div class="card">
+    <div class="hd"><b>④ 观察遮蔽 Observation Masking</b>p66–68 · 观察占 83.9% 的 token，只删旧观察的原文</div>
+    <div class="row">
+      <div class="bars">
+        <div class="bl"><span>之前</span><div class="bar"><i class="s"></i><i class="s"></i><i class="r"></i><i class="o"></i><i class="r"></i><i class="o"></i><i class="r"></i><i class="o"></i></div></div>
+        <div class="bl"><span>之后</span><div class="bar"><i class="s"></i><i class="s"></i><i class="r"></i><i class="m"></i><i class="r"></i><i class="m"></i><i class="r"></i><i class="o"></i></div></div>
+        <div class="bl"><span>KV</span><div class="kv"><i class="ok" style="width:84px"></i><i class="bad" style="width:146px"></i></div></div>
+      </div>
+      <ol class="steps">
+        <li>找出已经用过的旧观察（例：10 轮以前的）</li>
+        <li>截断成几行，或整段删掉</li>
+        <li>推理和行动原样保留；全程是程序，不调 LLM</li>
+      </ol>
+    </div>
+    <div class="chips">
+      <div class="w"><em>原文</em>上下文里没了；配合事件日志，日志里还在</div>
+      <div class="d"><em>KV 缓存</em>从第一处被删的观察起失效；每 5–10 轮批量删一次，失效次数少</div>
+      <div class="g"><em>额外开销</em>不调 LLM，没有额外延迟；效果和摘要差不多</div>
+      <div><em>什么时候做</em>观察变旧以后；顶到上限时再叠加压缩</div>
+    </div>
+  </div>
+
+  <!-- 5. 上下文隔离 -->
+  <div class="card">
+    <div class="hd"><b>⑤ 上下文隔离</b>p69–70 · 主、子智能体各有一个上下文，只传任务和摘要</div>
+    <div class="iso">
+      <div class="pane p-main">
+        <h4>主智能体的上下文 <span>一直保留，只追加</span></h4>
+        <div class="ev e-usr">system：系统提示</div>
+        <div class="ev e-usr">user：调研 X，写一份报告</div>
+        <div class="ev e-ast">推理 + 行动：派子智能体“搜集 X 的资料”</div>
+        <div class="ev e-obs sumev">观察：子智能体回报的摘要（几百字）</div>
+        <div class="ev e-ast">推理 + 行动：根据摘要写报告</div>
+        <div class="foot" style="color:#1a7f37">搜索过程一个字都没进来；前面的 KV 缓存全部可复用</div>
+      </div>
+      <div class="mid">
+        <div><b>→</b>只传任务说明</div>
+        <div><b>←</b>只传最终摘要</div>
+      </div>
+      <div class="pane p-subag">
+        <h4>子智能体的上下文 <span>全新、独立</span></h4>
+        <div class="ev e-usr">system + 任务说明：搜集 X 的资料</div>
+        <div class="ev e-ast">搜索 1</div>
+        <div class="ev e-obs big">观察：整篇网页</div>
+        <div class="ev e-ast">搜索 2、读 PDF ……</div>
+        <div class="ev e-obs big">观察：更多网页、整份文档</div>
+        <div class="ev sumev">最终回答：摘要</div>
+        <div class="foot">任务结束，这整个上下文就丢弃</div>
+      </div>
+    </div>
+    <div class="pd">
+      <div class="lbl">同一思路：<br>渐进式披露</div>
+      <div class="pane p-ctx">平时：系统提示里只列 skill 的<b>名字</b>（pdf、docx、xlsx……）</div>
+      <div class="arw">→</div>
+      <div class="pane p-ctx">要处理 PDF 时：才把 pdf skill 的<b>内容</b>追加进上下文，成为系统提示的一部分，压缩时保留</div>
+    </div>
+    <div class="chips">
+      <div class="w"><em>原文</em>细节只在子智能体里，用完就丢；主智能体只有摘要</div>
+      <div class="g"><em>KV 缓存</em>主上下文只追加摘要，旧缓存保留</div>
+      <div class="w"><em>额外开销</em>子智能体自己的多次调用；摘要写得不好，主智能体就缺信息</div>
+      <div><em>什么时候做</em>派发要大量搜索、阅读的子任务时</div>
+    </div>
+  </div>
+
+  <p class="src">依据：课件 p59、p62–70 与讲课原话。课上明确讲到的 KV 缓存影响是 p59（改前文会失效）和 p67（观察遮蔽会失效，可隔 5–10 轮再删）；其余各卡的 KV 缓存说明按 p59 的原则推出。“状态变化”这类不转给 LLM 的事件为示意，对应 p63 的“过滤出能转给 LLM 的事件”。</p>
+</div>
+</body>
+</html>

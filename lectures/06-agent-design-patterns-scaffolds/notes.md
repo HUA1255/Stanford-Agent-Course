@@ -599,6 +599,9 @@ LangChain 博客的分类：
 
 设计上下文管理时，始终想着两条原则：保持聚焦、保持连续。
 
+![五种上下文管理模式图解：每种怎么做、处理前后的上下文、KV 缓存从哪里失效、代价对比](diagrams/context-management.png)
+[交互版图解（HTML）](diagrams/context-management.html)
+
 ---
 
 ## 五、案例研究：Pi
