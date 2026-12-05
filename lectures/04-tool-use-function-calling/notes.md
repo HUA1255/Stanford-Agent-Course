@@ -305,12 +305,12 @@ Toolformer 是最早学会用工具的系统之一，只有 **5 个工具**：�
 ![幻灯片 p32（中文）](slides-zh/p32.jpg)
 [英文原图 p32](slides/p32.jpg)
 
-ToolkenGPT（Hao et al., 2024）把每个工具表示成一个 token（**toolken**），为它学一个嵌入。生成时一旦预测出 toolken，就切换到工具模式补全参数、交给工具执行，再把结果填回文本。例：花园 64 × 48 米分成最大的相同正方形，先 GCD(64, 48) = 16，再 [square](16) = 256。
+ToolkenGPT（Hao et al., 2024）把每个工具表示成一个 token（**toolken**），为它学一个嵌入。生成时一旦预测出 toolken，就切换到工具模式补全参数、交给工具执行，再把结果填回文本。例：花园 64 × 48 米分成最大的相同正方形，先 GCD(64, 48) = 16，再 `[square](16)` = 256。
 
 ![幻灯片 p33（中文）](slides-zh/p33.jpg)
 [英文原图 p33](slides/p33.jpg)
 
-流程：预测出 toolken（切换模式）→ 暂停生成（上下文移到新提示词）→ 工具模式提示词（[tool](args) 语法的示范）→ 填入参数（交给上下文学习）→ 工具执行（返回值回到推理模式）。下一个 token 的分布 = softmax([*W<sub>ν</sub>*; *W<sub>τ</sub>*] · *h<sub>i−1</sub>*)，词嵌入和 toolken 嵌入拼在一起。
+流程：预测出 toolken（切换模式）→ 暂停生成（上下文移到新提示词）→ 工具模式提示词（`[tool](args)` 语法的示范）→ 填入参数（交给上下文学习）→ 工具执行（返回值回到推理模式）。下一个 token 的分布 = softmax([*W<sub>ν</sub>*; *W<sub>τ</sub>*] · *h<sub>i−1</sub>*)，词嵌入和 toolken 嵌入拼在一起。
 
 ![幻灯片 p34（中文）](slides-zh/p34.jpg)
 [英文原图 p34](slides/p34.jpg)
