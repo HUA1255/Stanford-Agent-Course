@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l11-tab { position:absolute; border-collapse:collapse; }
+.l11-tab th, .l11-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l11-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l11-box { position:absolute; border:2px solid #111; text-align:center;
+           display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l11-code { position:absolute; background:#3a3a3a; color:#eee; border-radius:4px; padding:16px 20px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:18px; line-height:1.55; white-space:pre; }
+.l11-sub { position:absolute; font-size:22px; line-height:1.5; color:#444; }
+.l11-sub b { color:#333; }
+.l11-chip { display:inline-block; border:1.5px solid #333; padding:3px 12px; margin-right:6px; font-size:17px; background:#fff; }
+.l11-y { color:#1a9a1a; } .l11-n { color:#c00000; }
+</style></head><body>
+<h1>合成轨迹<span class="en">Synthesized trajectories</span></h1>
+<div class="l11-sub" style="left:56px;top:112px;width:1170px"><b>NNetNav［网页］</b>：一个 LM 以抽样得到的人设去探索网站，另一个 LM 事后给这次运行写标签；写不出标签的运行提前剪掉。</div><div class="fig" style="left:30px;top:195px;width:760px"><img src="img/p45_177_251_1103_644.png"></div><div class="note" style="left:820px;top:195px;width:430px;font-size:15px"><p><b>1. 用结构化探索策略 + 轨迹标注器和网站交互</b>：探索策略（基座 LLM，输入提示词 + 人设 + 动作空间）发出动作（type、click、hover……）；轨迹标注器为每个前缀写出指令（如「订阅 r/wallstreetbets 论坛并浏览世界新闻」）；结果奖励模型判断；写不出指令的运行剪掉（✗）。</p><p><b>2. 按写好的指令，在每个轨迹前缀上生成新动作</b>（指令跟随策略）。</p><p>人设示例：投资者，活跃于 r/investing 和 r/wallstreetbets。</p><p style='color:#555'>讲者（Chris Manning 组）：一串在 Reddit 上随便翻帖子的操作很难写成任务；加上人设（「GameStop 在暴跌，查查怎么回事」），就能解释为什么点这几个帖子。</p></div><div class="src">Murty, Shikhar, et al. "NNetNav: Unsupervised learning of browser agents through environment interaction in the wild." (arXiv 2024)</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p45</div><div class="pageno">45</div>
+</body></html>

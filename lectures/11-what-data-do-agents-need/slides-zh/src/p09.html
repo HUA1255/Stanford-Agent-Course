@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l11-tab { position:absolute; border-collapse:collapse; }
+.l11-tab th, .l11-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l11-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l11-box { position:absolute; border:2px solid #111; text-align:center;
+           display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l11-code { position:absolute; background:#3a3a3a; color:#eee; border-radius:4px; padding:16px 20px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:18px; line-height:1.55; white-space:pre; }
+.l11-sub { position:absolute; font-size:22px; line-height:1.5; color:#444; }
+.l11-sub b { color:#333; }
+.l11-chip { display:inline-block; border:1.5px solid #333; padding:3px 12px; margin-right:6px; font-size:17px; background:#fff; }
+.l11-y { color:#1a9a1a; } .l11-n { color:#c00000; }
+</style></head><body>
+<h1>动机<span class="en">Motivation</span></h1>
+<div class="l11-sub" style="left:56px;top:112px;width:1170px">网络爬取的数据里有大量文本，但智能体需要环境才能<b>真正交互</b>。</div><div class="note" style="left:40px;top:205px;width:570px;font-size:19px"><b>互联网上有什么</b></div><div class="note" style="left:660px;top:205px;width:570px;font-size:19px"><b>在环境里能做什么</b></div><div class="note" style="left:40px;top:240px;width:570px;height:300px;background:#3a3a3a;color:#eee;padding:18px 22px;font-size:20px;line-height:1.6">问：parse_date() 报 TypeError。我调用这个函数时传进去一个字符串，这应该是合法的数据类型吧？<br><br>答：你传的是字符串。先用 strptime() 包一下，应该就能用了。</div><div class="note" style="left:660px;top:240px;width:580px;"><div class='l11-code' style='position:static;height:300px'>$ grep -rn parse_date src/
+<span style='color:#999'>utils.py:42: def parse_date(s):</span>
+$ pytest tests/
+<span style='color:#e33'>FAILED: TypeError</span>
+$ edit src/utils.py
+$ pytest tests/
+<span style='color:#3c3'>1 passed</span></div></div><div class="note" style="left:40px;top:565px;width:1200px;font-size:17px;color:#333">左边是静态的问答文本：模型能「读到」答案。右边是在环境里查找、跑测试、修改、再跑测试的过程：模型要「做」才能学会。讲者的比喻：互联网像化学课本，环境像做滴定实验的实验室。</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p9</div><div class="pageno">9</div>
+</body></html>

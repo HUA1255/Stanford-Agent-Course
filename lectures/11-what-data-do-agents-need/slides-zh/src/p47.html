@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l11-tab { position:absolute; border-collapse:collapse; }
+.l11-tab th, .l11-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l11-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l11-box { position:absolute; border:2px solid #111; text-align:center;
+           display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l11-code { position:absolute; background:#3a3a3a; color:#eee; border-radius:4px; padding:16px 20px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:18px; line-height:1.55; white-space:pre; }
+.l11-sub { position:absolute; font-size:22px; line-height:1.5; color:#444; }
+.l11-sub b { color:#333; }
+.l11-chip { display:inline-block; border:1.5px solid #333; padding:3px 12px; margin-right:6px; font-size:17px; background:#fff; }
+.l11-y { color:#1a9a1a; } .l11-n { color:#c00000; }
+</style></head><body>
+<h1>合成任务和环境<span class="en">Synthesized tasks and environments</span></h1>
+<div class="l11-sub" style="left:56px;top:112px;width:1170px">自动搭建沙箱、任务和检查器，让每个任务都带有可验证的奖励。</div><div class="note" style="left:300px;top:205px;width:460px;font-size:16px"><b style='color:#9b1c1c;font-size:22px'>代码智能体</b> <span style='color:#666'>SWE-smith、R2E-Gym</span></div><div class="note" style="left:790px;top:205px;width:460px;font-size:16px"><b style='color:#9b1c1c;font-size:22px'>工具使用智能体</b> <span style='color:#666'>AgentScaler</span></div><div class="l11-box" style="left:40px;top:250px;width:240px;height:92px;font-size:24px;background:#9b1c1c;border-color:#9b1c1c;color:#fff;border-radius:12px"><b>环境</b><span class="en" style="font-size:13px">Environment</span></div><div class="l11-box" style="left:300px;top:250px;width:470px;height:92px;font-size:20px;background:#f6e9e9;border:none;border-radius:12px">真实仓库的 Docker 镜像，能跑它的测试</div><div class="l11-box" style="left:790px;top:250px;width:450px;height:92px;font-size:20px;background:#f6e9e9;border:none;border-radius:12px">真实 API 模式背后的模拟数据库</div><div class="l11-box" style="left:40px;top:355px;width:240px;height:92px;font-size:24px;background:#9b1c1c;border-color:#9b1c1c;color:#fff;border-radius:12px"><b>任务</b><span class="en" style="font-size:13px">Task</span></div><div class="l11-box" style="left:300px;top:355px;width:470px;height:92px;font-size:20px;background:#f6e9e9;border:none;border-radius:12px">注入的 bug 或回退的提交，加上 LM 写的 issue</div><div class="l11-box" style="left:790px;top:355px;width:450px;height:92px;font-size:20px;background:#f6e9e9;border:none;border-radius:12px">由一串相互依赖的工具调用构成的目标</div><div class="l11-box" style="left:40px;top:460px;width:240px;height:92px;font-size:24px;background:#9b1c1c;border-color:#9b1c1c;color:#fff;border-radius:12px"><b>验证器</b><span class="en" style="font-size:13px">Verifier</span></div><div class="l11-box" style="left:300px;top:460px;width:470px;height:92px;font-size:20px;background:#f6e9e9;border:none;border-radius:12px">修复前失败、修复后通过的测试</div><div class="l11-box" style="left:790px;top:460px;width:450px;height:92px;font-size:20px;background:#f6e9e9;border:none;border-radius:12px">最终数据库状态和预期的一致</div><div class="note" style="left:40px;top:575px;width:1200px;font-size:17px;color:#333">讲者：和「交互优先」合成轨迹相似——拿一个环境随机「弄坏」它，弄坏的方式就成了一个任务。</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p47</div><div class="pageno">47</div>
+</body></html>

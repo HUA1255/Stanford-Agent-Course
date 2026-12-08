@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l11-tab { position:absolute; border-collapse:collapse; }
+.l11-tab th, .l11-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l11-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l11-box { position:absolute; border:2px solid #111; text-align:center;
+           display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l11-code { position:absolute; background:#3a3a3a; color:#eee; border-radius:4px; padding:16px 20px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:18px; line-height:1.55; white-space:pre; }
+.l11-sub { position:absolute; font-size:22px; line-height:1.5; color:#444; }
+.l11-sub b { color:#333; }
+.l11-chip { display:inline-block; border:1.5px solid #333; padding:3px 12px; margin-right:6px; font-size:17px; background:#fff; }
+.l11-y { color:#1a9a1a; } .l11-n { color:#c00000; }
+</style></head><body>
+<h1>动机<span class="en">Motivation</span></h1>
+<div class="l11-sub" style="left:56px;top:112px;width:1170px">上一讲讲了怎样优化大模型周围的系统。这一讲讲怎样「优化」大模型本身。</div><div class="l11-box" style="left:225px;top:200px;width:120px;height:46px;font-size:17px;border-color:#9b1c1c">提示词<br><span class="en" style="font-size:12px">Prompt</span></div><div class="l11-box" style="left:60px;top:290px;width:130px;height:46px;font-size:17px;border-color:#9b1c1c">示范<br><span class="en" style="font-size:12px">Demos</span></div><div class="l11-box" style="left:380px;top:290px;width:130px;height:46px;font-size:17px;border-color:#9b1c1c">工具<br><span class="en" style="font-size:12px">Tools</span></div><div class="l11-box" style="left:225px;top:380px;width:120px;height:46px;font-size:17px;border-color:#9b1c1c">检索器<br><span class="en" style="font-size:12px">Retriever</span></div><div class="l11-box" style="left:225px;top:286px;width:120px;height:54px;font-size:22px;background:#e8e8e8;border-color:#bbb">LM 🔒</div><div class="abs" style="left:285px;top:246px;width:0px;height:40px;border-left:2px solid #999"></div><div class="abs" style="left:285px;top:340px;width:0px;height:40px;border-left:2px solid #999"></div><div class="abs" style="left:190px;top:313px;width:35px;height:0px;border-top:2px solid #999"></div><div class="abs" style="left:345px;top:313px;width:35px;height:0px;border-top:2px solid #999"></div><div class="l11-box" style="left:60px;top:470px;width:450px;height:80px;font-size:20px;border-width:1.5px"><b>上一讲：</b>权重冻结，调整模型周围的组件</div><div class="l11-box" style="left:640px;top:280px;width:150px;height:70px;font-size:28px;border-color:#9b1c1c;color:#9b1c1c;font-weight:700">数据</div><div class="abs" style="left:795px;top:315px;width:110px;height:0px;border-top:3px solid #111"></div><div class="note" style="left:897px;top:303px;width:20px;font-size:14px;color:#111">▶</div><div class="note" style="left:800px;top:278px;width:110px;font-size:16px;text-align:center;color:#333">SFT · RL</div><div class="l11-box" style="left:910px;top:205px;width:290px;height:220px;font-size:40px;background:#9b1c1c;border-color:#9b1c1c;color:#fff;font-weight:700">LM<br><span style='font-size:22px'>权重 weights</span></div><div class="l11-box" style="left:660px;top:470px;width:540px;height:80px;font-size:20px;border-width:1.5px"><b>今天：</b>让 LM 本身成为更好的智能体，数据是主要抓手！</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p5</div><div class="pageno">5</div>
+</body></html>

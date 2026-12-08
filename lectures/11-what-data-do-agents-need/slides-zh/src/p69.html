@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l11-tab { position:absolute; border-collapse:collapse; }
+.l11-tab th, .l11-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l11-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l11-box { position:absolute; border:2px solid #111; text-align:center;
+           display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l11-code { position:absolute; background:#3a3a3a; color:#eee; border-radius:4px; padding:16px 20px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:18px; line-height:1.55; white-space:pre; }
+.l11-sub { position:absolute; font-size:22px; line-height:1.5; color:#444; }
+.l11-sub b { color:#333; }
+.l11-chip { display:inline-block; border:1.5px solid #333; padding:3px 12px; margin-right:6px; font-size:17px; background:#fff; }
+.l11-y { color:#1a9a1a; } .l11-n { color:#c00000; }
+</style></head><body>
+<h1>过拟合到运行框架<span class="en">Overfit to Harness</span></h1>
+<div class="l11-sub" style="left:56px;top:112px;width:1170px">同一个任务，LM 可以用多种运行框架来完成；但如果只用一种运行框架的轨迹和环境训练 LM，它就泛化不了。</div><div class="fig" style="left:0px;top:190px;width:1280px"><img src="img/p69_0_265_1280_632.png"></div><div class="note" style="left:40px;top:568px;width:1200px;font-size:17px;color:#333">三个运行框架执行同一个动作：在 <code>astropy/</code> 里查找 <code>_cstack</code> 的定义。mini-swe-agent：THOUGHT 加一个标着 <code>mswea_bash_command</code> 的代码块；SWE-agent：函数调用（tool: bash，arguments.command）；Terminus 2：JSON（plan，加上 commands 里的 keystrokes 和 duration）。</div><div class="src">Source: OpenAI. Why we no longer evaluate SWE-bench Verified (2025)</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p69</div><div class="pageno">69</div>
+</body></html>

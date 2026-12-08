@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l11-tab { position:absolute; border-collapse:collapse; }
+.l11-tab th, .l11-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l11-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l11-box { position:absolute; border:2px solid #111; text-align:center;
+           display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l11-code { position:absolute; background:#3a3a3a; color:#eee; border-radius:4px; padding:16px 20px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:18px; line-height:1.55; white-space:pre; }
+.l11-sub { position:absolute; font-size:22px; line-height:1.5; color:#444; }
+.l11-sub b { color:#333; }
+.l11-chip { display:inline-block; border:1.5px solid #333; padding:3px 12px; margin-right:6px; font-size:17px; background:#fff; }
+.l11-y { color:#1a9a1a; } .l11-n { color:#c00000; }
+</style></head><body>
+<h1>合成轨迹<span class="en">Synthesized trajectories</span></h1>
+<div class="l11-sub" style="left:56px;top:112px;width:1170px"><b>OS-Genesis［电脑操作］</b>：先探索应用，再推断每段交互完成了什么任务；奖励模型给运行打分，AndroidWorld 成功率接近翻倍。</div><div class="fig" style="left:30px;top:195px;width:760px"><img src="img/p43_140_250_1140_645.png"></div><div class="note" style="left:820px;top:195px;width:430px;font-size:15px"><p><b>左</b>：一条数据——高层指令（在 Broccoli 应用里把「Avocado Toast with Egg」食谱设为收藏）、环境状态（历史 / 当前 / 下一步截图）、低层指令（「我要点 Avocado Toast with Egg 看详情，找到收藏选项」）和动作 CLICK (698, 528)。</p><p><b>右</b>：在网页和手机环境里交互并记录，得到探索空间；截图与动作 → <b>低层指令</b>（如「点 Event 按钮，开始往日历里加新事件」）→ <b>高层指令</b>（如「在 Simple Calendar Pro 里新建 2023-10-15 上午 10 点的 Team Meeting 事件并保存」）。</p><p style='color:#555'>讲者：不是先给任务再让人做，而是从迷宫终点往回走。既能得到轨迹，也能得到环境。</p></div><div class="src">Sun, Qiushi, et al. "OS-Genesis: Automating GUI agent trajectory construction via reverse task synthesis." (ACL 2025)</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p43</div><div class="pageno">43</div>
+</body></html>

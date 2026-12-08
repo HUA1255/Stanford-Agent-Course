@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l11-tab { position:absolute; border-collapse:collapse; }
+.l11-tab th, .l11-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l11-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l11-box { position:absolute; border:2px solid #111; text-align:center;
+           display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l11-code { position:absolute; background:#3a3a3a; color:#eee; border-radius:4px; padding:16px 20px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:18px; line-height:1.55; white-space:pre; }
+.l11-sub { position:absolute; font-size:22px; line-height:1.5; color:#444; }
+.l11-sub b { color:#333; }
+.l11-chip { display:inline-block; border:1.5px solid #333; padding:3px 12px; margin-right:6px; font-size:17px; background:#fff; }
+.l11-y { color:#1a9a1a; } .l11-n { color:#c00000; }
+</style></head><body>
+<h1>智能体数据的类型<span class="en">Types of Agent Data</span></h1>
+<div class="l11-sub" style="left:56px;top:112px;width:1170px">在轨迹和在环境上，分别怎么训练？</div><div class="l11-box" style="left:60px;top:300px;width:300px;height:150px;font-size:28px;border-color:#9b1c1c"><b style='color:#9b1c1c'>📦 环境</b><span class="en" style="font-size:14px">Environment</span></div><div class="abs" style="left:370px;top:375px;width:70px;height:0px;border-top:3px solid #111"></div><div class="note" style="left:432px;top:363px;width:20px;font-size:14px;color:#111">▶</div><div class="abs" style="left:470px;top:255px;width:260px;height:180px;border:2px solid #999;background:#eee"></div><div class="abs" style="left:485px;top:270px;width:260px;height:180px;border:2px solid #999;background:#eee"></div><div class="l11-box" style="left:500px;top:285px;width:260px;height:180px;font-size:26px;background:#eee;border-color:#999"><b>大量 rollout</b><span class="en" style="font-size:14px">Many Rollouts</span></div><div class="abs" style="left:775px;top:330px;width:85px;height:0px;border-top:3px solid #111"></div><div class="note" style="left:852px;top:318px;width:20px;font-size:14px;color:#111">▶</div><div class="abs" style="left:775px;top:430px;width:85px;height:0px;border-top:3px solid #111"></div><div class="note" style="left:852px;top:418px;width:20px;font-size:14px;color:#111">▶</div><div class="l11-box" style="left:870px;top:230px;width:360px;height:120px;font-size:24px;border-color:#9b1c1c"><b style='color:#9b1c1c'>筛选 ⇒ SFT 数据</b><span style='font-size:17px'>模仿留下来的</span><span class="en" style="font-size:12px">Curate ⇒ SFT Data · Imitate what's kept</span></div><div class="l11-box" style="left:870px;top:400px;width:360px;height:120px;font-size:24px;border-color:#2a8a2a"><b style='color:#2a8a2a'>打分 ⇒ RL 更新</b><span style='font-size:17px'>按奖励给每次尝试加权</span><span class="en" style="font-size:12px">Score ⇒ RL Update · Weight attempt by reward</span></div><div class="note" style="left:60px;top:560px;width:1170px;font-size:18px;color:#333">讲者：SFT 像模仿学习 / 行为克隆，照着数据分布做；RL 像操场，不规定怎么做，只看任务完成没有。</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p17</div><div class="pageno">17</div>
+</body></html>

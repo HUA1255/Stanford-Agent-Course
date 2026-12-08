@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l11-tab { position:absolute; border-collapse:collapse; }
+.l11-tab th, .l11-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l11-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l11-box { position:absolute; border:2px solid #111; text-align:center;
+           display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l11-code { position:absolute; background:#3a3a3a; color:#eee; border-radius:4px; padding:16px 20px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:18px; line-height:1.55; white-space:pre; }
+.l11-sub { position:absolute; font-size:22px; line-height:1.5; color:#444; }
+.l11-sub b { color:#333; }
+.l11-chip { display:inline-block; border:1.5px solid #333; padding:3px 12px; margin-right:6px; font-size:17px; background:#fff; }
+.l11-y { color:#1a9a1a; } .l11-n { color:#c00000; }
+</style></head><body>
+<h1>智能体数据的类型<span class="en">Types of Agent Data</span></h1>
+<div class="l11-sub" style="left:56px;top:112px;width:1170px">对轨迹 / SFT 来说，奖励来自预测出正确的动作。那么环境 / RL 的奖励从哪里来？</div><div class="note" style="left:40px;top:210px;width:600px;font-size:20px"><b>可靠，但窄</b></div><div class="note" style="left:640px;top:210px;width:600px;font-size:20px;text-align:right"><b>通用，但模糊</b></div><div class="abs" style="left:40px;top:248px;width:1200px;height:0px;border-top:2px solid #666"></div><div class="note" style="left:30px;top:236px;width:20px;font-size:14px;color:#666">◀</div><div class="note" style="left:1232px;top:236px;width:20px;font-size:14px;color:#666">▶</div><div class="l11-box" style="left:40px;top:275px;width:285px;height:180px;font-size:20px;border-color:#9b1c1c"><b style='color:#9b1c1c'>代码测试</b><span class="en" style="font-size:13px">Code Tests</span><span style='margin-top:8px'>跑一组单元测试，<br>做确定性检查</span></div><div class="l11-box" style="left:345px;top:275px;width:285px;height:180px;font-size:20px;border-color:#9b1c1c"><b style='color:#9b1c1c'>评分细则</b><span class="en" style="font-size:13px">Rubrics</span><span style='margin-top:8px'>让 LM 或人检查<br>一份清单是否满足</span></div><div class="l11-box" style="left:650px;top:275px;width:285px;height:180px;font-size:20px;border-color:#9b1c1c"><b style='color:#9b1c1c'>LM 当裁判</b><span class="en" style="font-size:13px">LM-as-a-Judge</span><span style='margin-top:8px'>模型看两个以上的解，<br>给结果排序</span></div><div class="l11-box" style="left:955px;top:275px;width:285px;height:180px;font-size:20px;border-color:#9b1c1c"><b style='color:#9b1c1c'>人类偏好</b><span class="en" style="font-size:13px">Human Preference</span><span style='margin-top:8px'>做实时评测，<br>让人选出最好的答案</span></div><div class="l11-box" style="left:40px;top:490px;width:1200px;height:56px;font-size:21px;border-width:1.5px">三讲之后会详细讲奖励的类型和 LM 当裁判！</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p16</div><div class="pageno">16</div>
+</body></html>

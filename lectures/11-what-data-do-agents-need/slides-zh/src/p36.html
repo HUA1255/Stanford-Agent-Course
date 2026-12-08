@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l11-tab { position:absolute; border-collapse:collapse; }
+.l11-tab th, .l11-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l11-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l11-box { position:absolute; border:2px solid #111; text-align:center;
+           display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l11-code { position:absolute; background:#3a3a3a; color:#eee; border-radius:4px; padding:16px 20px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:18px; line-height:1.55; white-space:pre; }
+.l11-sub { position:absolute; font-size:22px; line-height:1.5; color:#444; }
+.l11-sub b { color:#333; }
+.l11-chip { display:inline-block; border:1.5px solid #333; padding:3px 12px; margin-right:6px; font-size:17px; background:#fff; }
+.l11-y { color:#1a9a1a; } .l11-n { color:#c00000; }
+</style></head><body>
+<h1>从网络和真实世界挖掘<span class="en">Mined from the web + world</span></h1>
+<div class="l11-sub" style="left:56px;top:112px;width:1170px"><b>VideoAgentTrek［电脑操作］</b>：逆动力学模型给 3.9 万个 YouTube 录屏教程标出点击和按键，得到 152 万个交互步骤。</div><div class="fig" style="left:30px;top:195px;width:760px"><img src="img/p36_112_262_1168_600.png"></div><div class="note" style="left:820px;top:195px;width:430px;font-size:16px"><p><b>① 视频收集</b>：在 YouTube 上搜索、收集视频，打标签，用屏幕过滤器筛出录屏。</p><p><b>② Video2Action</b>：逆动力学模块从视频里推出动作，再配上推理，得到「推理 + 动作」的轨迹数据。</p><p><b>③ 智能体训练</b>（原图拼成 Agent Traing）。</p><p style='color:#555'>讲者：wikiHow 是文字版的「标准动作」，YouTube 上也有大量教程视频。难点是看懂视频：训练视频理解模型，每隔几秒看一帧，推出动作。推理从哪来？有字幕时可以把字幕当推理；只能推出动作时，就让语言模型事后补写推理。这正好和教程方法相反：教程有推理、要补动作；视频有动作、要补推理。</p></div><div class="src">Lu, Dunjie, et al. "VideoAgentTrek: Computer use pretraining from unlabeled videos." (arXiv 2025)</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p36</div><div class="pageno">36</div>
+</body></html>

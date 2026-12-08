@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l11-tab { position:absolute; border-collapse:collapse; }
+.l11-tab th, .l11-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l11-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l11-box { position:absolute; border:2px solid #111; text-align:center;
+           display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l11-code { position:absolute; background:#3a3a3a; color:#eee; border-radius:4px; padding:16px 20px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:18px; line-height:1.55; white-space:pre; }
+.l11-sub { position:absolute; font-size:22px; line-height:1.5; color:#444; }
+.l11-sub b { color:#333; }
+.l11-chip { display:inline-block; border:1.5px solid #333; padding:3px 12px; margin-right:6px; font-size:17px; background:#fff; }
+.l11-y { color:#1a9a1a; } .l11-n { color:#c00000; }
+</style></head><body>
+<h1>合成任务和环境<span class="en">Synthesized tasks and environments</span></h1>
+<div class="l11-sub" style="left:56px;top:112px;width:1170px"><b>AgentScaler［工具］</b>：把每次工具调用看作对数据库的一次读或写，从真实 API 搭出可验证的模拟环境。</div><div class="fig" style="left:30px;top:195px;width:720px"><img src="img/p51_195_251_1085_644.png"></div><div class="note" style="left:780px;top:195px;width:470px;font-size:16px"><p>用户意图 → <b>模拟用户</b>：「能帮我退这个订单吗？」</p><p><b>任务智能体</b>：「可以，但需要你的邮箱和订单信息来验证身份。」→ 用户：「我的邮箱是……订单是关于……」→ 智能体：「你的订单号是……，要继续吗？」……更多轮交互。</p><p><b>环境</b>里每个工具调用（get_user_info、get_order_info……）都是对数据库的读或写。</p><p>验证：把交互轨迹和<b>标准动作序列</b>比较，把<b>环境最终状态</b>和标准环境状态比较。</p></div><div class="src">Fang, Runnan, et al. "Towards general agentic intelligence via environment scaling." (arXiv 2025)</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p51</div><div class="pageno">51</div>
+</body></html>

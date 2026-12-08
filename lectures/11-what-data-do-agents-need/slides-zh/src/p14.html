@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l11-tab { position:absolute; border-collapse:collapse; }
+.l11-tab th, .l11-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l11-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l11-box { position:absolute; border:2px solid #111; text-align:center;
+           display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l11-code { position:absolute; background:#3a3a3a; color:#eee; border-radius:4px; padding:16px 20px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:18px; line-height:1.55; white-space:pre; }
+.l11-sub { position:absolute; font-size:22px; line-height:1.5; color:#444; }
+.l11-sub b { color:#333; }
+.l11-chip { display:inline-block; border:1.5px solid #333; padding:3px 12px; margin-right:6px; font-size:17px; background:#fff; }
+.l11-y { color:#1a9a1a; } .l11-n { color:#c00000; }
+</style></head><body>
+<h1>智能体数据的类型<span class="en">Types of Agent Data</span></h1>
+<div class="l11-sub" style="left:56px;top:112px;width:1170px"><b>轨迹</b>的结构：模型的训练目标是预测动作。</div><div class="fig" style="left:30px;top:205px;width:790px"><img src="img/p14_35_207_867_643.png"></div><div class="note" style="left:850px;top:205px;width:400px;font-size:19px"><p><span style='display:inline-block;width:22px;height:22px;background:#9b1c1c;vertical-align:middle'></span> <b>参与学习</b>：智能体的思考和动作</p><p><span style='display:inline-block;width:22px;height:22px;border:1px solid #999;vertical-align:middle'></span> <b>只作上下文</b>：系统提示词、任务、工具输出</p><p style='border:1.5px solid #333;padding:8px 10px'>格式（如工具调用、ReAct 文本、代码动作）由 LM 周围的系统决定。</p><p style='font-size:15px;color:#333'>左图逐行：系统提示「你是编程智能体，工具：bash、edit、submit」→ 用户给出 issue（separability_matrix 对嵌套模型算错）→ 智能体 grep → 工具返回 → 智能体 edit → 「文件已更新」→ 智能体运行复现脚本 → 「输出与预期矩阵一致」→ 智能体 submit。右边 LOSS MASK 列：深红格的 token 计入损失。</p></div>
+<div class="zh-mark">中文译制 · 原幻灯片 p14</div><div class="pageno">14</div>
+</body></html>

@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l11-tab { position:absolute; border-collapse:collapse; }
+.l11-tab th, .l11-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l11-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l11-box { position:absolute; border:2px solid #111; text-align:center;
+           display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l11-code { position:absolute; background:#3a3a3a; color:#eee; border-radius:4px; padding:16px 20px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:18px; line-height:1.55; white-space:pre; }
+.l11-sub { position:absolute; font-size:22px; line-height:1.5; color:#444; }
+.l11-sub b { color:#333; }
+.l11-chip { display:inline-block; border:1.5px solid #333; padding:3px 12px; margin-right:6px; font-size:17px; background:#fff; }
+.l11-y { color:#1a9a1a; } .l11-n { color:#c00000; }
+</style></head><body>
+<h1>模拟用户和环境<span class="en">Simulated users and environments</span></h1>
+<div class="l11-sub" style="left:56px;top:112px;width:1170px"><b>τ-bench［工具］</b>：LLM 在零售和航空客服对话里扮演顾客；评分时把数据库的最终状态和目标对比。</div><div class="fig" style="left:30px;top:195px;width:700px"><img src="img/p54_241_251_1039_644.png"></div><div class="note" style="left:760px;top:195px;width:490px;font-size:15px"><p><b>(a) 设置</b>：工具（get_user_details、book_reservation、cancel_reservation、update_reservation_flights……）；<b>领域政策</b>作为智能体的系统提示（当前时间 2024-5-15 15:00 EST；基础经济舱不能改；预订 24 小时后基础经济舱不能取消……）；<b>用户指令</b>作为模拟用户的系统提示（你是 mia_li_2017，想把最近一次预订改成同一天飞 SF 而不是 LA；改不了就让客服取消重订……你说话简洁）。</p><p><b>(b) τ-airline 示例</b>：用户「改航班」→ 读数据库 get_reservation_details[JK9O19] → 「JK9O19 是基础经济舱，不能改。但还在 24 小时内，可以取消再订新的，要我办吗？」→ 用户「哦……那就取消吧」→ cancel_reservation[JK9O19]（写数据库，状态变为 cancelled）。</p><p style='color:#555'>讲者：要爬这类榜，不仅要造任务和数据库，还要合成不同的用户人设：更有敌意、更不愿透露信息、中途改主意……</p></div><div class="src">Yao, Shunyu, et al. "τ-bench: A benchmark for tool-agent-user interaction in real-world domains." (ICLR 2025)</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p54</div><div class="pageno">54</div>
+</body></html>

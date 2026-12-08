@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l11-tab { position:absolute; border-collapse:collapse; }
+.l11-tab th, .l11-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l11-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l11-box { position:absolute; border:2px solid #111; text-align:center;
+           display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l11-code { position:absolute; background:#3a3a3a; color:#eee; border-radius:4px; padding:16px 20px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:18px; line-height:1.55; white-space:pre; }
+.l11-sub { position:absolute; font-size:22px; line-height:1.5; color:#444; }
+.l11-sub b { color:#333; }
+.l11-chip { display:inline-block; border:1.5px solid #333; padding:3px 12px; margin-right:6px; font-size:17px; background:#fff; }
+.l11-y { color:#1a9a1a; } .l11-n { color:#c00000; }
+</style></head><body>
+<h1>从网络和真实世界挖掘<span class="en">Mined from the web + world</span></h1>
+<div class="l11-sub" style="left:56px;top:112px;width:1170px"><b>Synatra［网页］</b>：LLM 把 wikiHow 教程和随机网页改写成 10 万条分步示范，每条 0.031 美元（人工成本的 3%）。</div><div class="fig" style="left:85px;top:195px;width:1110px"><img src="img/p40_60_262_1215_600.png"></div><div class="note" style="left:50px;top:529px;width:1180px;font-size:16px"><p>Synatra 把<b>间接知识</b>（教程，如「取消 PayPal 付款」：用账号登录……输入关键词……选择付款）变成<b>直接示范</b>：任务意图 i（在 PayPal 上取消 Amazon Prime 会员）、动作历史 a₁…aₜ₋₁（goto、click、type……）、观察 oₜ（合成的网页 HTML），以及要预测的下一步动作 aₜ（click("Amazon Inc.", id=156)）。</p><p style='color:#444'>讲者：和 AgentTrek 的关键区别是完全离线，动作从不在真实网站上执行，不需要网页基础设施；但微调后的模型在真实网站的基准上表现仍然不错。这对「环境是否必需」提出了挑战。</p></div><div class="src">Ou, Tianyue, et al. "Synatra: Turning indirect knowledge into direct demonstrations for digital agents at scale." (NeurIPS 2024)</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p40</div><div class="pageno">40</div>
+</body></html>

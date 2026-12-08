@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l11-tab { position:absolute; border-collapse:collapse; }
+.l11-tab th, .l11-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l11-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l11-box { position:absolute; border:2px solid #111; text-align:center;
+           display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l11-code { position:absolute; background:#3a3a3a; color:#eee; border-radius:4px; padding:16px 20px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:18px; line-height:1.55; white-space:pre; }
+.l11-sub { position:absolute; font-size:22px; line-height:1.5; color:#444; }
+.l11-sub b { color:#333; }
+.l11-chip { display:inline-block; border:1.5px solid #333; padding:3px 12px; margin-right:6px; font-size:17px; background:#fff; }
+.l11-y { color:#1a9a1a; } .l11-n { color:#c00000; }
+</style></head><body>
+<h1>智能体数据的类型<span class="en">Types of Agent Data</span></h1>
+<div class="l11-sub" style="left:56px;top:112px;width:1170px"><b>后训练任务 / 环境</b>的结构</div><div class="fig" style="left:55px;top:195px;width:1169px"><img src="img/p15_57_218_1223_527.png"></div><div class="note" style="left:50px;top:514px;width:1180px;font-size:16px"><p>从左到右：<b>问题描述</b>（说明要做什么）→ <b>智能体</b>读取它 → 在<b>沙箱 / 环境</b>（终端、浏览器、模拟器、真实世界）里工作：发出动作、收到观察（ReAct）→ <b>提交</b> → <b>验证</b>（单元 / 端到端测试、评分细则、偏好）判定通过或失败，给智能体的工作打分。</p><p>粉色框里的例子：「我在运行 <code>ffmpeg -i input.mp4 -vf scale=1280:720 output.mp4</code>，以为输出视频是 1280×720，但它大得多（1920×1080）。能帮我查一下吗？也许看看 parse_args.py？」</p><p style='border:1.5px solid #333;padding:6px 10px'>两周后讲智能体评测基准时还会看到这张图！在环境上运行 LM，把它解题的过程记录成 trace，就得到了轨迹。</p></div>
+<div class="zh-mark">中文译制 · 原幻灯片 p15</div><div class="pageno">15</div>
+</body></html>

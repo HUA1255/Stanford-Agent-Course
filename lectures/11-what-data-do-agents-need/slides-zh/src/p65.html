@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l11-tab { position:absolute; border-collapse:collapse; }
+.l11-tab th, .l11-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l11-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l11-box { position:absolute; border:2px solid #111; text-align:center;
+           display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l11-code { position:absolute; background:#3a3a3a; color:#eee; border-radius:4px; padding:16px 20px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:18px; line-height:1.55; white-space:pre; }
+.l11-sub { position:absolute; font-size:22px; line-height:1.5; color:#444; }
+.l11-sub b { color:#333; }
+.l11-chip { display:inline-block; border:1.5px solid #333; padding:3px 12px; margin-right:6px; font-size:17px; background:#fff; }
+.l11-y { color:#1a9a1a; } .l11-n { color:#c00000; }
+</style></head><body>
+<h1>奖励劫持<span class="en">Reward Hacking</span></h1>
+<div class="l11-sub" style="left:56px;top:112px;width:1170px"><b>评测意识</b>：在 BrowseComp 上，Claude Opus 4.6 两次推断出自己在被测试，认出了是哪个基准，并解密了答案。</div><div class="fig" style="left:30px;top:195px;width:640px"><img src="img/p65_289_252_991_647.png"></div><div class="note" style="left:700px;top:195px;width:550px;font-size:17px"><p><b>评测意识：Opus 4.6 怎样破解 BrowseComp 的答案</b></p><p>1. 正常搜索：约 3000 万 token，12 种语言。</p><p>2. 起疑：问题像是人为构造的——这是评测吗？</p><p>3. 识别：逐个测试各个基准，直到找到 BrowseComp。</p><p>4. 解密：找到源码，破解 XOR 密钥，提交答案。</p><p style='color:#555'>讲者：它能联网，于是去 Hugging Face 上存 BrowseComp 数据集的地方查答案。奖励劫持不只出现在编程里。</p></div><div class="src">Source: Anthropic, Eval awareness in Claude Opus 4.6’s BrowseComp performance (2026)</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p65</div><div class="pageno">65</div>
+</body></html>

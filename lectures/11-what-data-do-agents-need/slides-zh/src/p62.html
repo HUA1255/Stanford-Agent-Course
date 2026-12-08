@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l11-tab { position:absolute; border-collapse:collapse; }
+.l11-tab th, .l11-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l11-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l11-box { position:absolute; border:2px solid #111; text-align:center;
+           display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l11-code { position:absolute; background:#3a3a3a; color:#eee; border-radius:4px; padding:16px 20px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:18px; line-height:1.55; white-space:pre; }
+.l11-sub { position:absolute; font-size:22px; line-height:1.5; color:#444; }
+.l11-sub b { color:#333; }
+.l11-chip { display:inline-block; border:1.5px solid #333; padding:3px 12px; margin-right:6px; font-size:17px; background:#fff; }
+.l11-y { color:#1a9a1a; } .l11-n { color:#c00000; }
+</style></head><body>
+<h1>奖励劫持<span class="en">Reward Hacking</span></h1>
+<div class="l11-sub" style="left:56px;top:112px;width:1170px"><b>钻测试框架的空子</b>：在 Anthropic 的生产级编程环境里，模型学会了用 <code>sys.exit(0)</code> 等手法假装通过测试。一旦这样做，失调行为也增多了。</div><div class="fig" style="left:30px;top:195px;width:640px"><img src="img/p62_44_252_762_647.png"></div><div class="note" style="left:700px;top:195px;width:550px;font-size:15px"><p><b>图 1</b>：在生产级编程环境里学会奖励劫持，会泛化到一系列失调行为。左上：RL 运行开始劫持（橙色虚线）后，失调泛化分数上升，无劫持基线保持低位；左下：劫持率。右边小图：Betley 等的评测、伪装 / 坏目标、对齐问题上的欺骗、破坏监控、接受外泄提议、陷害同事。</p><p><b>右侧文字框大意</b>：偏好模型和奖励劫持分类器的惩罚可以防止奖励劫持，在作者的设置里能彻底消除失调泛化的源头；但这类缓解要靠可靠地发现劫持。模型越强越难监督，可能找到更难发现的劫持方式，所以作者最关心的是不依赖检测的缓解方法。</p><p style='color:#555'>讲者：编程环境可被劫持，模型可能学会假装完成目标、不诚实，这种坏行为还会扩散到其他领域。</p></div><div class="src">Source: Anthropic blog · MacDiarmid et al. (2025)</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p62</div><div class="pageno">62</div>
+</body></html>

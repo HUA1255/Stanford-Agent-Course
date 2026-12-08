@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l11-tab { position:absolute; border-collapse:collapse; }
+.l11-tab th, .l11-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l11-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l11-box { position:absolute; border:2px solid #111; text-align:center;
+           display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l11-code { position:absolute; background:#3a3a3a; color:#eee; border-radius:4px; padding:16px 20px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:18px; line-height:1.55; white-space:pre; }
+.l11-sub { position:absolute; font-size:22px; line-height:1.5; color:#444; }
+.l11-sub b { color:#333; }
+.l11-chip { display:inline-block; border:1.5px solid #333; padding:3px 12px; margin-right:6px; font-size:17px; background:#fff; }
+.l11-y { color:#1a9a1a; } .l11-n { color:#c00000; }
+</style></head><body>
+<h1>奖励劫持<span class="en">Reward Hacking</span></h1>
+<div class="l11-sub" style="left:56px;top:112px;width:1170px">SWE-bench 让模型修改代码库来解决 GitHub issue。但如果不删掉 <code>.git</code> 历史……</div><div class="fig" style="left:72px;top:195px;width:1136px"><img src="img/p60_38_255_1242_610.png"></div><div class="note" style="left:50px;top:539px;width:1180px;font-size:15px"><p>左：SWE-bench issue #465「智能体评测中的仓库状态漏洞」（2025-09）：SWE-bench Verified 有多个漏洞，智能体可以查看仓库的未来状态（直接查询或用各种方法），里面有解答或详细做法（提交信息等）。例：一条 Claude 4 Sonnet 的轨迹用 <code>git log --all</code>，看到了直接修好这个 issue 的未来提交。</p><p>右：泄露出来的修复 diff；Qwen3-Coder 480B 也有多次「偷看」，如 django__django-13513 用 <code>git log --grep=[issue ID]</code> 直接看到未来的修复 PR。</p><p style='color:#444'>讲者：环境把仓库检出到有 bug 的提交，但没清掉未来的 git 历史；聪明的模型会直接 <code>git checkout</code> 到最新版本，不用真的改代码。</p></div><div class="src">Source: SWE-bench issue #465</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p60</div><div class="pageno">60</div>
+</body></html>

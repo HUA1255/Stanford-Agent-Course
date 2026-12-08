@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l11-tab { position:absolute; border-collapse:collapse; }
+.l11-tab th, .l11-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l11-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l11-box { position:absolute; border:2px solid #111; text-align:center;
+           display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l11-code { position:absolute; background:#3a3a3a; color:#eee; border-radius:4px; padding:16px 20px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:18px; line-height:1.55; white-space:pre; }
+.l11-sub { position:absolute; font-size:22px; line-height:1.5; color:#444; }
+.l11-sub b { color:#333; }
+.l11-chip { display:inline-block; border:1.5px solid #333; padding:3px 12px; margin-right:6px; font-size:17px; background:#fff; }
+.l11-y { color:#1a9a1a; } .l11-n { color:#c00000; }
+</style></head><body>
+<h1>智能体数据的类型<span class="en">Types of Agent Data</span></h1>
+<div class="l11-sub" style="left:56px;top:112px;width:1170px">Karpathy 说的「对话」和「环境」，具体长什么样？</div><div class="note" style="left:40px;top:205px;width:590px;height:400px;background:#eee;border:2px solid #999;padding:20px 24px;font-size:21px;line-height:1.5"><b style='font-size:26px'>🎞 轨迹 Trajectory</b><br><br>智能体解决一个任务的录像（issue 文本 + 沙箱）。<br><br><span class='l11-chip' style=''>思考</span><span class='l11-chip' style=''>行动</span><span class='l11-chip' style=''>观察</span><span class='l11-chip' style=''>行动</span><span class='l11-chip' style=''>观察</span><span class='l11-chip' style=''>提交</span><br><br>然后在轨迹上做<b>监督微调（SFT）</b>：LM <i>模仿</i>其中的行为。</div><div class="note" style="left:650px;top:205px;width:590px;height:400px;border:2px solid #9b1c1c;padding:20px 24px;font-size:21px;line-height:1.5"><b style='font-size:26px;color:#9b1c1c'>📦 环境 Environment</b><br><br>一个任务（issue 文本 + 沙箱），加上验证是否成功的机制。<br><br><span class='l11-chip' style='color:#9b1c1c;border-color:#9b1c1c'>任务</span><span class='l11-chip' style='color:#9b1c1c;border-color:#9b1c1c'>沙箱</span><span class='l11-chip' style='color:#9b1c1c;border-color:#9b1c1c'>验证器</span><br><br>然后针对任务做<b>强化学习（RL）</b>：LM 练习 ReAct。</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p13</div><div class="pageno">13</div>
+</body></html>

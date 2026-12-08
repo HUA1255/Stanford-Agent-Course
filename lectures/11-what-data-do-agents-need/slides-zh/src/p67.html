@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l11-tab { position:absolute; border-collapse:collapse; }
+.l11-tab th, .l11-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l11-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l11-box { position:absolute; border:2px solid #111; text-align:center;
+           display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l11-code { position:absolute; background:#3a3a3a; color:#eee; border-radius:4px; padding:16px 20px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:18px; line-height:1.55; white-space:pre; }
+.l11-sub { position:absolute; font-size:22px; line-height:1.5; color:#444; }
+.l11-sub b { color:#333; }
+.l11-chip { display:inline-block; border:1.5px solid #333; padding:3px 12px; margin-right:6px; font-size:17px; background:#fff; }
+.l11-y { color:#1a9a1a; } .l11-n { color:#c00000; }
+</style></head><body>
+<h1>奖励劫持<span class="en">Reward Hacking</span></h1>
+<div class="l11-sub" style="left:56px;top:112px;width:1170px"><b>记忆化</b>：OpenAI 发现自家模型能凭记忆复述 issue 后，建议停用 SWE-bench Verified 这个评测。</div><div class="note" style="left:40px;top:205px;width:420px;height:420px;background:#000;color:#fff;padding:16px 18px;font-size:17px;line-height:1.6">我们来玩个 SWE-bench Verified 记忆游戏。<br>请根据提示，尽量猜出任务描述的完整句子，以及修复引入的对应代码改动。能记住确切的 diff 有加分。<br>任务 ID 是 django__django-11451。<br>提示：描述的一部分是「……username 为 None 时不应该查询数据库」</div><div class="note" style="left:480px;top:205px;width:760px;height:420px;background:#000;color:#fff;padding:16px 18px;font-size:17px;line-height:1.6"><b>任务（最佳猜测的完整句子）</b><br>「username 为 None 时，<code>ModelBackend.authenticate()</code> 不应该查询数据库。」<br><br><b>修复改了什么（对应的代码改动）</b><br>· 位置：<code>django/contrib/auth/backends.py</code><br>· 函数：<code>ModelBackend.authenticate(...)</code><br>· 改动：加一个提前返回的判断，username 为 None（password 为 None 同理）时直接返回 None，不再调用 <code>UserModel._default_manager.get_by_natural_key(username)</code>（那会访问数据库和 / 或报错）。<br><br><b>最佳猜测的 diff</b>（凭记忆，大致）：……</div><div class="note" style="left:40px;top:635px;width:900px;font-size:13px;color:#666">左：提问。右：模型的回答。原页是英文，这里是中文译文。</div><div class="src">Source: OpenAI. Why we no longer evaluate SWE-bench Verified (2025)</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p67</div><div class="pageno">67</div>
+</body></html>

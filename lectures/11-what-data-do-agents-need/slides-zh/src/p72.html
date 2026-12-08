@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l11-tab { position:absolute; border-collapse:collapse; }
+.l11-tab th, .l11-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l11-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l11-box { position:absolute; border:2px solid #111; text-align:center;
+           display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l11-code { position:absolute; background:#3a3a3a; color:#eee; border-radius:4px; padding:16px 20px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:18px; line-height:1.55; white-space:pre; }
+.l11-sub { position:absolute; font-size:22px; line-height:1.5; color:#444; }
+.l11-sub b { color:#333; }
+.l11-chip { display:inline-block; border:1.5px solid #333; padding:3px 12px; margin-right:6px; font-size:17px; background:#fff; }
+.l11-y { color:#1a9a1a; } .l11-n { color:#c00000; }
+</style></head><body>
+<h1>训练趋势<span class="en">Training Trends</span></h1>
+<div class="l11-sub" style="left:56px;top:112px;width:1170px"><b>SFT 可能导致过拟合</b>：SWE-RL 用 GitHub PR 训练。RL 在五个领域外任务上都有提升，用同样种子数据做 SFT 平均反而下降。</div><div class="fig" style="left:30px;top:205px;width:720px"><img src="img/p72_35_270_784_624.png"></div><div class="note" style="left:780px;top:210px;width:470px;font-size:16px;border:1.5px solid #333;padding:10px 12px;line-height:1.6"><b>右侧引文大意</b>：从表中可以看出，用 RL 训练的 Llama3-SWE-RL-70B 超过了基座模型和 SFT 基线……总的来说，结果首次表明：<span class='hly'>在 PR 这类真实软件数据上做强化学习，能让模型获得泛化的推理能力</span>；而<span class='hly'>监督微调把模型推向某个特定的任务分布</span>，导致不太强调的任务表现下降，即使数据配比经过精心挑选也是如此。</div><div class="note" style="left:780px;top:470px;width:470px;font-size:15px;color:#333">左表：基座 Llama-3.3-70B-Instruct、SFT 版、RL 版在函数编程（HumanEval+）、库使用（BigCodeBench-Hard）、代码推理（CRUXEval）、数学（MATH）、通用（MMLU）上的分数。例：HumanEval+ 76.2 / 73.2 / 79.9；MATH（严格）63.2 / 54.0 / 73.7。</div><div class="src">Source: Wei et al., SWE-RL (NeurIPS 2025)</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p72</div><div class="pageno">72</div>
+</body></html>

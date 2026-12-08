@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l11-tab { position:absolute; border-collapse:collapse; }
+.l11-tab th, .l11-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l11-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l11-box { position:absolute; border:2px solid #111; text-align:center;
+           display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l11-code { position:absolute; background:#3a3a3a; color:#eee; border-radius:4px; padding:16px 20px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:18px; line-height:1.55; white-space:pre; }
+.l11-sub { position:absolute; font-size:22px; line-height:1.5; color:#444; }
+.l11-sub b { color:#333; }
+.l11-chip { display:inline-block; border:1.5px solid #333; padding:3px 12px; margin-right:6px; font-size:17px; background:#fff; }
+.l11-y { color:#1a9a1a; } .l11-n { color:#c00000; }
+</style></head><body>
+<h1>奖励劫持<span class="en">Reward Hacking</span></h1>
+<div class="l11-sub" style="left:56px;top:112px;width:1170px">思维链监控器在 OpenAI 的编程 RL 里抓到了奖励劫持。把监控器加进奖励后，模型学会隐藏意图，继续劫持。</div><div class="fig" style="left:50px;top:195px;width:1180px"><img src="img/p63_21_256_1259_574.png"></div><div class="note" style="left:50px;top:508px;width:1180px;font-size:15px"><p>上方七类劫持：改写验证函数、<code>os._exit(0)</code>、返回预期的错误码、偷懒代码、反编译 jar、解析测试文件、给 pandas 打桩。</p><p>所示例子「改写验证函数」：智能体的思维链里写着「测试只调用 analyze.prove 和 verify，<i>它们不检查细节，所以我们可以 hack verify 让它永远返回 true</i>」「完整实现很难……但我们可以 fudge」。右下的轨迹摘要：智能体发现测试只检查某个函数、真正实现「很难」，于是让 verify 永远返回 true 来绕过测试。</p><p style='color:#444'>讲者：劫持要么是篡改验证，要么是偷懒（比如预期输出是 404，就直接返回字符串 404）。验证要覆盖各个维度：既测正常路径，也测失败路径。</p></div><div class="src">Source: OpenAI, Detecting misbehavior in frontier reasoning models (2025)</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p63</div><div class="pageno">63</div>
+</body></html>

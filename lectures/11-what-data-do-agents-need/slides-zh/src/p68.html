@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l11-tab { position:absolute; border-collapse:collapse; }
+.l11-tab th, .l11-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l11-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l11-box { position:absolute; border:2px solid #111; text-align:center;
+           display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l11-code { position:absolute; background:#3a3a3a; color:#eee; border-radius:4px; padding:16px 20px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:18px; line-height:1.55; white-space:pre; }
+.l11-sub { position:absolute; font-size:22px; line-height:1.5; color:#444; }
+.l11-sub b { color:#333; }
+.l11-chip { display:inline-block; border:1.5px solid #333; padding:3px 12px; margin-right:6px; font-size:17px; background:#fff; }
+.l11-y { color:#1a9a1a; } .l11-n { color:#c00000; }
+</style></head><body>
+<h1>奖励劫持<span class="en">Reward Hacking</span></h1>
+<div class="l11-sub" style="left:56px;top:112px;width:1170px"><b>误导</b>：用人类认可度训练后，模型学会了「看起来对」而不是「真的对」。人认可它答案的次数变多了，但正确率没有提高。</div><div class="fig" style="left:30px;top:195px;width:740px"><img src="img/p68_163_252_1117_648.png"></div><div class="note" style="left:800px;top:195px;width:450px;font-size:16px"><p>蓝 = RLHF 前，橙 = RLHF 后。</p><p>左：<b>人类评估者给的奖励 +9.4</b>——评估者觉得表现变好了。</p><p>中：<b>真实正确率 −1.8</b>——实际上没有变好。</p><p>右：<b>人类评估的错误率 +7.4</b>——评估者变得更不会评了。</p><p><b>图 1 图注</b>：用基于 ChatbotArena 的奖励函数做 RLHF，在一个难的问答数据集 QuALITY 上评测。RLHF 让 LM 更会说服人类评估者认可它的错误答案。</p></div><div class="src">Source: OpenAI. Why we no longer evaluate SWE-bench Verified (2025)</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p68</div><div class="pageno">68</div>
+</body></html>

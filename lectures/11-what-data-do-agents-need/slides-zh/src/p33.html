@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l11-tab { position:absolute; border-collapse:collapse; }
+.l11-tab th, .l11-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l11-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l11-box { position:absolute; border:2px solid #111; text-align:center;
+           display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l11-code { position:absolute; background:#3a3a3a; color:#eee; border-radius:4px; padding:16px 20px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:18px; line-height:1.55; white-space:pre; }
+.l11-sub { position:absolute; font-size:22px; line-height:1.5; color:#444; }
+.l11-sub b { color:#333; }
+.l11-chip { display:inline-block; border:1.5px solid #333; padding:3px 12px; margin-right:6px; font-size:17px; background:#fff; }
+.l11-y { color:#1a9a1a; } .l11-n { color:#c00000; }
+</style></head><body>
+<h1>从网络和真实世界挖掘<span class="en">Mined from the web + world</span></h1>
+<div class="l11-sub" style="left:56px;top:112px;width:1170px"><b>AgentTrek［网页］</b>：从网上收集 how-to 教程，让 VLM 智能体在真实浏览器里重放，保留验证通过的运行，每条轨迹 0.55 美元。</div><div class="fig" style="left:141px;top:195px;width:997px"><img src="img/p33_46_252_1234_651.png"></div><div class="note" style="left:50px;top:539px;width:1180px;font-size:16px"><p><b>第 1 部分</b>：从互联网自动收集教程——在互联网快照上，用 LLM 标注的金标准教程训练分类器，筛出教程（任务描述、前提条件、操作步骤）。<b>第 2 部分</b>：用引导式重放收集轨迹——VLM 智能体照着教程在真实环境里操作，评估器判断成败，整理重放数据。<b>第 3 部分</b>：用重放数据训练 / 微调模型，在一般任务（网购、订票、信息查询、社交等）上评测。</p><p style='color:#444'>讲者：教程本身就是一串现成的动作，只是没有环境、没被真正执行过。这里用 LLM 推理的算力代替了人工。</p></div><div class="src">Xu, Yiheng, et al. "Agenttrek: Agent trajectory synthesis via guiding replay with web tutorials." (ICLR 2025)</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p33</div><div class="pageno">33</div>
+</body></html>

@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l11-tab { position:absolute; border-collapse:collapse; }
+.l11-tab th, .l11-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l11-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l11-box { position:absolute; border:2px solid #111; text-align:center;
+           display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l11-code { position:absolute; background:#3a3a3a; color:#eee; border-radius:4px; padding:16px 20px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:18px; line-height:1.55; white-space:pre; }
+.l11-sub { position:absolute; font-size:22px; line-height:1.5; color:#444; }
+.l11-sub b { color:#333; }
+.l11-chip { display:inline-block; border:1.5px solid #333; padding:3px 12px; margin-right:6px; font-size:17px; background:#fff; }
+.l11-y { color:#1a9a1a; } .l11-n { color:#c00000; }
+</style></head><body>
+<h1>从网络和真实世界挖掘<span class="en">Mined from the web + world</span></h1>
+<div class="l11-sub" style="left:56px;top:112px;width:1170px"><b>SWE-rebench［代码］</b>：一条全自动流水线从 3,468 个 GitHub 仓库挖出 21,336 个可验证任务，包括环境搭建和测试验证。</div><div class="fig" style="left:50px;top:195px;width:1180px"><img src="img/p31_21_285_1259_576.png"></div><div class="note" style="left:50px;top:482px;width:1180px;font-size:16px"><p><b>SWE-bench 的任务形式</b>（Jimenez et al. 2023）：给语言模型一个 issue（「GBDT 在 warm start 时有数据泄漏」）和代码库（sklearn），让它生成 PR；再跑单元测试：PR 前失败、PR 后通过（✗→✓）的测试检查 bug 是否修好，原本就通过的测试检查有没有改坏别的。</p><p style='color:#444'>讲者：原 SWE-bench 有 2,294 个任务；Nebius 的 SWE-rebench 把它扩到约 2 万个。规模化时要处理一串质量问题：按 star、issue、PR 数怎么筛仓库？多年前的代码库装不上怎么办？PR 没带测试要不要自己补？问题描述和测试是否对齐？</p></div><div class="src">Badertdinov, Ibragim, et al. "Swe-rebench: An automated pipeline for task collection and decontaminated evaluation of software engineering agents." (NeurIPS 2026)</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p31</div><div class="pageno">31</div>
+</body></html>

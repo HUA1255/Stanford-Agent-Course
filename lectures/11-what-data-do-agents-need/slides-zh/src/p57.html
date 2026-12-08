@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l11-tab { position:absolute; border-collapse:collapse; }
+.l11-tab th, .l11-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l11-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l11-box { position:absolute; border:2px solid #111; text-align:center;
+           display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l11-code { position:absolute; background:#3a3a3a; color:#eee; border-radius:4px; padding:16px 20px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:18px; line-height:1.55; white-space:pre; }
+.l11-sub { position:absolute; font-size:22px; line-height:1.5; color:#444; }
+.l11-sub b { color:#333; }
+.l11-chip { display:inline-block; border:1.5px solid #333; padding:3px 12px; margin-right:6px; font-size:17px; background:#fff; }
+.l11-y { color:#1a9a1a; } .l11-n { color:#c00000; }
+</style></head><body>
+<h1>模拟用户和环境<span class="en">Simulated users and environments</span></h1>
+<div class="l11-sub" style="left:56px;top:112px;width:1170px"><b>DreamGym［网页］</b>：LLM「经验模型」用文本预测下一个状态和奖励，在 RL 训练中代替昂贵的真实 rollout。</div><div class="fig" style="left:118px;top:195px;width:1043px"><img src="img/p57_30_268_1252_590.png"></div><div class="note" style="left:50px;top:479px;width:1180px;font-size:15px"><p><b>左 (a) 传统范式</b>：智能体对真实环境行动；任务稀缺又贵、真实环境难以扩展、奖励信号稀疏且不稳定。<b>(b) 用经验合成做可扩展学习</b>：经验模型给出抽象状态和奖励信号；任务有挑战性变体；便宜、丰富、可适应、向量化统一。</p><p><b>右</b>：课程任务生成器按策略生成任务（如「算出我 2023 年 1 月中到月底网购食品花了多少」）；智能体发出动作，推理式经验模型（可扩展的 LLM 服务 + 经验回放缓冲区）用 CoT 推理给出有信息量的状态和奖励信号；任务价值估计（按奖励熵）挑出有挑战的任务变体。</p><p style='color:#444'>讲者：把 <code>ls</code> 交给模型，让它合成观察，而不是真的在 Docker 里跑。公开研究里这条路还没大规模流行；背后的想法是：真正理解世界，不仅要会行动，还要能预测行动之后会看到什么。</p></div><div class="src">Chen, Zhaorun, et al. "Scaling agent learning via experience synthesis." (ICLR 2026)</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p57</div><div class="pageno">57</div>
+</body></html>

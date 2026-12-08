@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l11-tab { position:absolute; border-collapse:collapse; }
+.l11-tab th, .l11-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l11-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l11-box { position:absolute; border:2px solid #111; text-align:center;
+           display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l11-code { position:absolute; background:#3a3a3a; color:#eee; border-radius:4px; padding:16px 20px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:18px; line-height:1.55; white-space:pre; }
+.l11-sub { position:absolute; font-size:22px; line-height:1.5; color:#444; }
+.l11-sub b { color:#333; }
+.l11-chip { display:inline-block; border:1.5px solid #333; padding:3px 12px; margin-right:6px; font-size:17px; background:#fff; }
+.l11-y { color:#1a9a1a; } .l11-n { color:#c00000; }
+</style></head><body>
+<h1>从网络和真实世界挖掘<span class="en">Mined from the web + world</span></h1>
+<div class="l11-sub" style="left:56px;top:112px;width:1170px"><b>SWE-rebench［代码］</b>：一条全自动流水线从 3,468 个 GitHub 仓库挖出 21,336 个可验证任务，包括环境搭建和测试验证。</div><div class="fig" style="left:57px;top:195px;width:1165px"><img src="img/p32_30_262_1250_623.png"></div><div class="note" style="left:50px;top:549px;width:1180px;font-size:16px"><p>左：<b>初步筛选</b>（从 GitHub 下载仓库，从 GHArchive 取 issue 和 PR 元数据，合并筛选出初步任务）→ <b>环境搭建</b>（LLM 推断依赖、写安装脚本，试装仓库并跑测试验证，失败就再来）→ <b>LLM 标注</b>（按特定标准给实例打标签）→ <b>最终数据集</b>：21,000 多个样本。</p><p>右：清单 2，让 LLM 从仓库文件里提取安装步骤的提示词，要求先逐步思考，再按 JSON 格式输出 python 版本、install、test_cmd 等字段。</p></div><div class="src">Badertdinov, Ibragim, et al. "Swe-rebench: An automated pipeline for task collection and decontaminated evaluation of software engineering agents." (NeurIPS 2026)</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p32</div><div class="pageno">32</div>
+</body></html>

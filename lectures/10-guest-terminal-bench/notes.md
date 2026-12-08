@@ -6,7 +6,7 @@
 > 课程阅读：[tbench.ai](https://www.tbench.ai/)（排行榜、任务、评测框架）；Merrill et al., *Terminal-Bench: Benchmarking Agents on Hard, Realistic Tasks in Command Line Interfaces*, ICLR 2026（[arXiv 2601.11868](https://arxiv.org/abs/2601.11868)）
 > 讲者多处引用 Anthropic 博客 [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)，建议配合阅读。
 >
-> 同系列：[上一讲：Lecture 9 优化](../09-optimization/notes.md) · 下一讲：Lecture 11 智能体需要什么数据
+> 同系列：[上一讲：Lecture 9 优化](../09-optimization/notes.md) · 下一讲：[Lecture 11 智能体需要什么数据？](../11-what-data-do-agents-need/notes.md)
 > 学习仓库：`~/Claude/Stanford-Agent-Course/lectures/10-guest-terminal-bench/`
 >
 > 整理说明：2026-11-22 初稿依据 B 站中配版的平台自动字幕；2026-12-08 改用英文原声的本地转录稿逐段核对、补充，并配上中文译制幻灯片。

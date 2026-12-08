@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l11-tab { position:absolute; border-collapse:collapse; }
+.l11-tab th, .l11-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l11-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l11-box { position:absolute; border:2px solid #111; text-align:center;
+           display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l11-code { position:absolute; background:#3a3a3a; color:#eee; border-radius:4px; padding:16px 20px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:18px; line-height:1.55; white-space:pre; }
+.l11-sub { position:absolute; font-size:22px; line-height:1.5; color:#444; }
+.l11-sub b { color:#333; }
+.l11-chip { display:inline-block; border:1.5px solid #333; padding:3px 12px; margin-right:6px; font-size:17px; background:#fff; }
+.l11-y { color:#1a9a1a; } .l11-n { color:#c00000; }
+</style></head><body>
+<h1>模拟用户和环境<span class="en">Simulated users and environments</span></h1>
+<div class="l11-sub" style="left:56px;top:112px;width:1170px"><b>APIGen-MT［工具］</b>：LLM 审核员把关带标准动作的任务蓝图；模拟人类的 LM 和智能体对话，把每个蓝图变成多轮轨迹。</div><div class="fig" style="left:50px;top:195px;width:1180px"><img src="img/p55_44_270_1236_560.png"></div><div class="note" style="left:50px;top:492px;width:1180px;font-size:16px"><p><b>阶段 1：任务配置和标准答案生成。</b>上下文（API、规则、领域）→ 基于 LLM 的数据生成器产出任务配置（意图、动作、输出）→ 格式与执行检查 → 审核委员会多数投票 → 通过的成为验证过的任务（任务意图 + 标准答案）。没通过时，反馈生成器汇总评审意见、反思，给出改进计划，送回数据生成器。</p></div><div class="src">Prabhakar, Akshara, et al. "APIGen-MT: Agentic pipeline for multi-turn data generation via simulated agent-human interplay." (NeurIPS 2025)</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p55</div><div class="pageno">55</div>
+</body></html>

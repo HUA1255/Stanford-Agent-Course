@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l11-tab { position:absolute; border-collapse:collapse; }
+.l11-tab th, .l11-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l11-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l11-box { position:absolute; border:2px solid #111; text-align:center;
+           display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l11-code { position:absolute; background:#3a3a3a; color:#eee; border-radius:4px; padding:16px 20px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:18px; line-height:1.55; white-space:pre; }
+.l11-sub { position:absolute; font-size:22px; line-height:1.5; color:#444; }
+.l11-sub b { color:#333; }
+.l11-chip { display:inline-block; border:1.5px solid #333; padding:3px 12px; margin-right:6px; font-size:17px; background:#fff; }
+.l11-y { color:#1a9a1a; } .l11-n { color:#c00000; }
+</style></head><body>
+<h1>从网络和真实世界挖掘<span class="en">Mined from the web + world</span></h1>
+<div class="l11-sub" style="left:56px;top:112px;width:1170px"><b>案例对比</b>：Synatra 和 AgentTrek 有什么不同？</div><table class="l11-tab" style="left:40px;top:210px;width:1200px;"><tr><th style="font-size:21px;width:18%;"></th><th style="font-size:21px;width:41%;"><span style='color:#9b1c1c'>Synatra</span></th><th style="font-size:21px;width:41%;"><span style='color:#9b1c1c'>AgentTrek</span></th></tr><tr><td style="font-size:21px;font-weight:700;">原始来源</td><td style="font-size:21px;">wikiHow 文章和随机网页快照</td><td style="font-size:21px;">从 RedPajama 网络爬取数据里筛出的 how-to 教程</td></tr><tr><td style="font-size:21px;font-weight:700;">步骤怎么来</td><td style="font-size:21px;">LLM 离线写出，一步都不执行</td><td style="font-size:21px;">VLM 智能体实时重放；VLM 裁判留下成功的</td></tr><tr><td style="font-size:21px;font-weight:700;">观察</td><td style="font-size:21px;">合成的页面文本，没有截图</td><td style="font-size:21px;">真实截图和无障碍树</td></tr><tr><td style="font-size:21px;font-weight:700;">每条成本</td><td style="font-size:21px;"><b>$0.031</b></td><td style="font-size:21px;"><b>$0.55</b></td></tr><tr><td style="font-size:21px;font-weight:700;">训练的模型</td><td style="font-size:21px;">CodeLlama-7B，只用文本</td><td style="font-size:21px;">Qwen2-VL（视觉）和 Qwen2.5（文本）</td></tr></table>
+<div class="zh-mark">中文译制 · 原幻灯片 p42</div><div class="pageno">42</div>
+</body></html>

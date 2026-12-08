@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l11-tab { position:absolute; border-collapse:collapse; }
+.l11-tab th, .l11-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l11-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l11-box { position:absolute; border:2px solid #111; text-align:center;
+           display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l11-code { position:absolute; background:#3a3a3a; color:#eee; border-radius:4px; padding:16px 20px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:18px; line-height:1.55; white-space:pre; }
+.l11-sub { position:absolute; font-size:22px; line-height:1.5; color:#444; }
+.l11-sub b { color:#333; }
+.l11-chip { display:inline-block; border:1.5px solid #333; padding:3px 12px; margin-right:6px; font-size:17px; background:#fff; }
+.l11-y { color:#1a9a1a; } .l11-n { color:#c00000; }
+</style></head><body>
+<h1>动机<span class="en">Motivation</span></h1>
+<div class="l11-sub" style="left:56px;top:112px;width:1170px">回顾大模型的训练阶段，以及「智能体数据」落在哪里。</div><div class="l11-box" style="left:40px;top:200px;width:200px;height:175px;font-size:21px;background:#f2f2f2;border-color:#e2e2e2;"><b>预训练</b><span style='font-size:13px;opacity:.8'>Pretraining</span><br><span style='font-size:15px'>运行在</span><b style='font-size:24px;color:#9b1c1c'>互联网文本</b><span style='font-size:13px;opacity:.8'>Internet text</span></div><div class="note" style="left:242px;top:268px;width:22px;font-size:34px;color:#999">›</div><div class="l11-box" style="left:265px;top:200px;width:200px;height:175px;font-size:21px;background:#f2f2f2;border-color:#e2e2e2;"><b>SFT 与 RLHF</b><span style='font-size:13px;opacity:.8'>SFT &amp; RLHF</span><br><span style='font-size:15px'>运行在</span><b style='font-size:24px;color:#9b1c1c'>对话</b><span style='font-size:13px;opacity:.8'>Conversations</span></div><div class="note" style="left:467px;top:268px;width:22px;font-size:34px;color:#999">›</div><div class="l11-box" style="left:490px;top:200px;width:200px;height:175px;font-size:21px;background:#9b1c1c;border-color:#9b1c1c;color:#fff;"><b>强化学习</b><span style='font-size:13px;opacity:.8'>RL</span><br><span style='font-size:15px'>运行在</span><b style='font-size:24px;color:#fff'>环境</b><span style='font-size:13px;opacity:.8'>Environments</span></div><div class="note" style="left:40px;top:395px;width:650px;font-size:20px;border:1.5px solid #333;padding:10px 14px;line-height:1.5">「智能体数据」通常指<b>对话</b>和<b>环境</b>。对话用作示范，环境是练习的地方。</div><div class="note" style="left:40px;top:490px;width:650px;font-size:15px;color:#333"><b>Karpathy（2025-08-27）大意：</b>预训练时代要的是大量、多样、高质量的互联网文本；监督微调时代要的是对话（雇人为问题写回答）。这两样不会消失，但到了强化学习时代，关键变成了环境：它让 LLM 真正去交互、采取行动、看到结果，有望超越对专家的统计模仿。环境能用于训练和评测，核心难题是要有大量多样、高质量的环境，当作 LLM 的练习题。</div><div class="fig" style="left:730px;top:200px;width:500px"><img src="img/p08_716_212_1236_649.png"></div>
+<div class="zh-mark">中文译制 · 原幻灯片 p8</div><div class="pageno">8</div>
+</body></html>

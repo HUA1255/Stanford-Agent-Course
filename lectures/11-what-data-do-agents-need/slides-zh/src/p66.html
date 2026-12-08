@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l11-tab { position:absolute; border-collapse:collapse; }
+.l11-tab th, .l11-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l11-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l11-box { position:absolute; border:2px solid #111; text-align:center;
+           display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l11-code { position:absolute; background:#3a3a3a; color:#eee; border-radius:4px; padding:16px 20px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:18px; line-height:1.55; white-space:pre; }
+.l11-sub { position:absolute; font-size:22px; line-height:1.5; color:#444; }
+.l11-sub b { color:#333; }
+.l11-chip { display:inline-block; border:1.5px solid #333; padding:3px 12px; margin-right:6px; font-size:17px; background:#fff; }
+.l11-y { color:#1a9a1a; } .l11-n { color:#c00000; }
+</style></head><body>
+<h1>奖励劫持<span class="en">Reward Hacking</span></h1>
+<div class="l11-sub" style="left:56px;top:112px;width:1170px"><b>记忆化</b>：在 SWE-Bench Verified 上，只看 issue 文本，模型说出有 bug 文件的比例达 76%；在 SWE-Bench 以外的仓库上最多 53%。</div><div class="fig" style="left:50px;top:195px;width:1180px"><img src="img/p66_36_280_1244_551.png"></div><div class="note" style="left:50px;top:469px;width:1180px;font-size:16px"><p><b>文件路径识别准确率</b>：只给 issue 文本，让模型说出要改的文件。六组数据：SWE-Bench Verified、Full-SWE-Bench、SWE-Bench Extra、仓库外任务、RefactorBench、SWE-Bench C#。模型：蓝色是 Claude 3.5 / 3.7 / 4 Sonnet、Claude 4 Opus；绿色是 GPT-4o（两个版本）、GPT-4.1；红色是 OpenAI o3-mini、o4-mini、o3。</p><p style='color:#444'>讲者：就像考 LeetCode 题，分不清对方是从第一性原理做出来的，还是两天前刚见过、在背答案。这不是说不该在代码库上训练，而是造后训练环境时要记住这一点。</p></div><div class="src">Source: Liang et al., The SWE-Bench Illusion (2025)</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p66</div><div class="pageno">66</div>
+</body></html>

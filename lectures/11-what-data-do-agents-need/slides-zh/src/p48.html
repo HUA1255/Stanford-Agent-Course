@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l11-tab { position:absolute; border-collapse:collapse; }
+.l11-tab th, .l11-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l11-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l11-box { position:absolute; border:2px solid #111; text-align:center;
+           display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l11-code { position:absolute; background:#3a3a3a; color:#eee; border-radius:4px; padding:16px 20px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:18px; line-height:1.55; white-space:pre; }
+.l11-sub { position:absolute; font-size:22px; line-height:1.5; color:#444; }
+.l11-sub b { color:#333; }
+.l11-chip { display:inline-block; border:1.5px solid #333; padding:3px 12px; margin-right:6px; font-size:17px; background:#fff; }
+.l11-y { color:#1a9a1a; } .l11-n { color:#c00000; }
+</style></head><body>
+<h1>合成任务和环境<span class="en">Synthesized tasks and environments</span></h1>
+<div class="l11-sub" style="left:56px;top:112px;width:1170px"><b>SWE-smith［代码］</b>：在 128 个 Python 仓库里注入会让现有测试失败的 bug，再让 LM 写 issue，用约 20 小时的人工得到 5 万个任务。</div><div class="fig" style="left:50px;top:195px;width:1179px"><img src="img/p48_21_277_1259_618.png"></div><div class="note" style="left:50px;top:529px;width:1180px;font-size:16px"><p><b>真实仓库</b>（源码 + 全部通过的单元测试）→ <b>环境创建</b>：SWE-agent 尝试安装仓库并运行测试，开发者根据 SWE-agent 的工作写 Dockerfile→ <b>任务生成策略</b>：程序化修改、LM 生成、合并多个 bug、PR 镜像 → <b>新任务实例</b>：环境镜像 + 合成任务（生成的 issue、带 bug 的补丁、验证测试）。</p><p style='color:#444'>讲者（本文作者之一）：SWE-bench 式地从 PR 挖任务，产出率约 10%（SWE-rebench 是从约 50 万个 PR 里得到约 2 万个任务）。SWE-smith 反过来：拿测试全绿的最新版仓库（如 NumPy），用 AST 随机改动、让 LM 制造 bug 等方法把它弄坏，看到测试失败就成了一个任务。</p></div><div class="src">Yang, John, et al. "SWE-smith: Scaling data for software engineering agents." (NeurIPS 2025)</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p48</div><div class="pageno">48</div>
+</body></html>
