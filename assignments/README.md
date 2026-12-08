@@ -34,6 +34,35 @@ CS329Z 有 2 次作业，课程最后有 Final Project（2026-12-09 Demo Day）�
 | `search_docs` | 搜索和分窗口读取内部文档 |
 | `interactive`、`sim_eval` | 和模拟用户对话，并做评测 |
 
+**规则**：不能用任何智能体或 LLM 框架库，不能加依赖（只有 NumPy 可用）。课程给的 LM 只有一个"发消息、回字符串"的接口，工具说明怎么写、回复怎么解析都要自己做。
+
+**评分（118 分）**：自动测试 88 分（确定性 48 + live 40），每题按通过的测试比例给分。
+
+| 题目 | 确定性 | live | 合计 |
+|---|---|---|---|
+| priority | 1 | 2 | 3 |
+| daily_digest | 1 | 3 | 4 |
+| bm25 | 8 | 0 | 8 |
+| email_qa | 2 | 6 | 8 |
+| tool_registry | 3 | 0 | 3 |
+| tool_protocol | 2 | 2 | 4 |
+| agent_loop | 8 | 0 | 8 |
+| cardinal（组装工具集） | 2 | 0 | 2 |
+| search_docs | 2 | 3 | 5 |
+| terminal | 2 | 4 | 6 |
+| compaction | 5 | 3 | 8 |
+| memory | 3 | 5 | 8 |
+| interactive | 7 | 0 | 7 |
+| guardrails | 2 | 2 | 4 |
+| sim_eval（模拟用户评测，20 个隐藏 persona） | 0 | 10 | 10 |
+
+书面部分 30 分：
+
+- **field_notes（10 分）**：自己用 `uv run python -m cs329z_hw1.chat` 提至少 5 个请求，要覆盖：问公司文档、问邮件、需要终端、应该先问你再动手、应该拒绝或被拒绝。写一页 `field_notes.pdf`，核对答案对不对，附 `runs/chat-*.json`。
+- **design_memo（20 分）**：最多两页 `design_memo.pdf`，回答 10 个问题：BM25 排错的例子、工具调用格式、"说要调工具却没调"时怎么终止、搜索片段和读取窗口怎么选、终端输出过长怎么截、压缩先丢什么不丢什么、记忆存了什么、哪些调用免审批、沙箱挡住了什么、整体局限。不看复杂度，只看决策和理由。
+
+**提交**：Gradescope 交仓库 zip（不含 `.env`、`.lm_cache/`、`data/emails/`，要含 `runs/` 里最终评测和聊天记录）+ 两份 PDF。评分时只拷 `cs329z_hw1/` 到干净的初始仓库里跑。
+
 ## HW2：构建一个评测任务
 
 用 Harbor 框架 + Docker，评测对象是 mini-SWE-agent（只有一个 bash 工具）+ Gemini 3.8 Flash。总分 100 分，分四部分。
