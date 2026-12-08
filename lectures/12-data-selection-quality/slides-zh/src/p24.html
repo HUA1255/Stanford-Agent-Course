@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l12-tab { position:absolute; border-collapse:collapse; }
+.l12-tab th, .l12-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l12-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l12-box { position:absolute; border:2px solid #888; background:#eee; text-align:left;
+           display:flex; flex-direction:column; justify-content:center; line-height:1.4; padding:12px 18px; }
+.l12-cbox { position:absolute; border:2px solid #888; background:#eee; text-align:center;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l12-code { position:absolute; background:#f0f0f0; color:#222; padding:18px 22px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:16px; line-height:1.55; white-space:pre; }
+.l12-sub { position:absolute; font-size:22px; line-height:1.5; color:#555; }
+.l12-dot { display:inline-block; width:34px; height:34px; border-radius:17px; margin-right:6px; text-align:center;
+           line-height:30px; font-size:14px; border:2px solid #333; vertical-align:middle; }
+.l12-dot.on { background:#9b1c1c; border-color:#9b1c1c; color:#fff; }
+.l12-dot.gr { background:#ccc; border-color:#ccc; color:#fff; }
+.l12-dot.ghost { border:2px dashed #ccc; }
+.l12-num { font-size:40px; font-weight:800; }
+</style></head><body>
+<h1>CodeMidas<span class="en"></span></h1>
+<div class="l12-sub" style="left:56px;top:108px;width:1170px">即使是过滤后的 3k 子集，在三项评测上也都胜过未过滤的 8k 样本。<br>完整的 5k 比 8k 高 0.59 / 4.59 / 4.49 分（SWE-bench Pro / DeepSWE / 内部评测）。</div><div class="fig" style="left:30px;top:215px;width:820px"><img src="img/p24_104_252_1176_650.png"></div><div class="note" style="left:880px;top:215px;width:370px;font-size:16px"><p>三幅图：(a) SWE-bench Pro、(b) DeepSWE、(c) CodeMidas 内部验证集；纵轴是分数（%）。</p><p>横轴是任务池大小：<b>高质量</b>（过滤后）取 1k / 3k / 5k，连线；<b>Vanilla</b>（未过滤）取 8k，单独的橙点。</p><p>例：SWE-bench Pro 上高质量 5k 为 54.40，未过滤 8k 为 53.81；DeepSWE 上 21.70 对 17.11。</p><p style='color:#555'>课堂提问：过滤后只剩很少，甚至更差怎么办？讲者：过滤和「任务越多越好」并不矛盾；在算力预算有限时，它让算力的产出最大。</p></div><div class="src">来源：Ye et al., CodeMidas (2026)</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p24</div><div class="pageno">24</div>
+</body></html>

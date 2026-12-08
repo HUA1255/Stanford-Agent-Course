@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l12-tab { position:absolute; border-collapse:collapse; }
+.l12-tab th, .l12-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l12-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l12-box { position:absolute; border:2px solid #888; background:#eee; text-align:left;
+           display:flex; flex-direction:column; justify-content:center; line-height:1.4; padding:12px 18px; }
+.l12-cbox { position:absolute; border:2px solid #888; background:#eee; text-align:center;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l12-code { position:absolute; background:#f0f0f0; color:#222; padding:18px 22px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:16px; line-height:1.55; white-space:pre; }
+.l12-sub { position:absolute; font-size:22px; line-height:1.5; color:#555; }
+.l12-dot { display:inline-block; width:34px; height:34px; border-radius:17px; margin-right:6px; text-align:center;
+           line-height:30px; font-size:14px; border:2px solid #333; vertical-align:middle; }
+.l12-dot.on { background:#9b1c1c; border-color:#9b1c1c; color:#fff; }
+.l12-dot.gr { background:#ccc; border-color:#ccc; color:#fff; }
+.l12-dot.ghost { border:2px dashed #ccc; }
+.l12-num { font-size:40px; font-weight:800; }
+</style></head><body>
+<h1>APIGen<span class="en"></span></h1>
+<div class="l12-sub" style="left:56px;top:108px;width:1170px">人工审核无法规模化，所以 APIGen 把它自动化：先做格式检查、再做执行检查，最后由 LLM 判断结果是否符合查询意图。</div><div class="fig" style="left:142px;top:195px;width:995px"><img src="img/p19_20_245_1260_650.png"></div><div class="note" style="left:50px;top:529px;width:1180px;font-size:15px"><p><b>左图（数据生成流程）</b>：API 库和种子 QA 数据集 → 采样 API 和示例 → 加上多样化的提示词模板 → LLM 生成「查询–答案」对（函数调用答案）→ <b>多级数据验证</b>：格式检查（S1）→ 用 API 执行引擎做执行检查（S2）→ LLM 做语义检查（S3）→ 通过的才进入「已验证 QA 数据」。</p><p><b>右图</b>：基于 LLM 的函数调用智能体的工作流程（用户问天气 → 调用 API → 汇总结果），下方是 API、函数调用、生成输出三种数据的 JSON 格式。</p></div><div class="src">来源：Liu et al., APIGen (2024)</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p19</div><div class="pageno">19</div>
+</body></html>

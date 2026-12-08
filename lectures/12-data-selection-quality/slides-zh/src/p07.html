@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l12-tab { position:absolute; border-collapse:collapse; }
+.l12-tab th, .l12-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l12-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l12-box { position:absolute; border:2px solid #888; background:#eee; text-align:left;
+           display:flex; flex-direction:column; justify-content:center; line-height:1.4; padding:12px 18px; }
+.l12-cbox { position:absolute; border:2px solid #888; background:#eee; text-align:center;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l12-code { position:absolute; background:#f0f0f0; color:#222; padding:18px 22px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:16px; line-height:1.55; white-space:pre; }
+.l12-sub { position:absolute; font-size:22px; line-height:1.5; color:#555; }
+.l12-dot { display:inline-block; width:34px; height:34px; border-radius:17px; margin-right:6px; text-align:center;
+           line-height:30px; font-size:14px; border:2px solid #333; vertical-align:middle; }
+.l12-dot.on { background:#9b1c1c; border-color:#9b1c1c; color:#fff; }
+.l12-dot.gr { background:#ccc; border-color:#ccc; color:#fff; }
+.l12-dot.ghost { border:2px dashed #ccc; }
+.l12-num { font-size:40px; font-weight:800; }
+</style></head><body>
+<h1>动机<span class="en">Motivation</span></h1>
+<div class="l12-sub" style="left:56px;top:108px;width:1170px">CWM 生成了 300 万条智能体轨迹，然后决定留下哪些。</div><div class="l12-cbox" style="left:56px;top:230px;width:380px;height:330px;font-size:20px;"><span style='font-size:64px;font-weight:800;color:#9b1c1c'>300 万</span><span style='font-size:20px;color:#555;margin-top:16px'>条智能体轨迹，<br>来自 3.15k 个仓库的<br>10.2k 个 Docker 镜像</span></div><div class="abs" style="left:450px;top:395px;width:72px;height:0px;border-top:2px solid #555"></div><div class="note" style="left:518px;top:384px;width:16px;font-size:12px;color:#555">▶</div><div class="l12-box" style="left:540px;top:230px;width:690px;height:150px;font-size:20px;"><b style='font-size:24px'>去掉近似重复的</b><span style='color:#555;margin-top:8px'>在每个仓库内，留下的轨迹两两之间的 Jaccard 相似度低于 0.5。</span></div><div class="l12-box" style="left:540px;top:410px;width:690px;height:150px;font-size:20px;border-color:#9b1c1c;"><b style='font-size:24px;color:#9b1c1c'>保留失败的尝试</b><span style='color:#555;margin-top:8px'>目标是学一个代码环境的世界模型，所以不按成功与否过滤。</span></div><div class="note" style="left:56px;top:585px;width:1180px;font-size:17px;color:#333">讲者：只挑「成功」的轨迹，会把分布偏向老师模型能解出的那部分，错过有价值的失败轨迹。</div><div class="src">来源：Meta FAIR CodeGen Team, CWM (2025)</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p7</div><div class="pageno">7</div>
+</body></html>

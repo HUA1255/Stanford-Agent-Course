@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l12-tab { position:absolute; border-collapse:collapse; }
+.l12-tab th, .l12-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l12-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l12-box { position:absolute; border:2px solid #888; background:#eee; text-align:left;
+           display:flex; flex-direction:column; justify-content:center; line-height:1.4; padding:12px 18px; }
+.l12-cbox { position:absolute; border:2px solid #888; background:#eee; text-align:center;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l12-code { position:absolute; background:#f0f0f0; color:#222; padding:18px 22px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:16px; line-height:1.55; white-space:pre; }
+.l12-sub { position:absolute; font-size:22px; line-height:1.5; color:#555; }
+.l12-dot { display:inline-block; width:34px; height:34px; border-radius:17px; margin-right:6px; text-align:center;
+           line-height:30px; font-size:14px; border:2px solid #333; vertical-align:middle; }
+.l12-dot.on { background:#9b1c1c; border-color:#9b1c1c; color:#fff; }
+.l12-dot.gr { background:#ccc; border-color:#ccc; color:#fff; }
+.l12-dot.ghost { border:2px dashed #ccc; }
+.l12-num { font-size:40px; font-weight:800; }
+</style></head><body>
+<h1>The Verification Horizon<span class="en"></span></h1>
+<div class="l12-sub" style="left:56px;top:108px;width:1170px">通过率可以保持很高，而干净的表现却在下降。</div><div class="fig" style="left:40px;top:195px;width:760px"><img src="img/p40_172_229_1108_650.png"></div><div class="note" style="left:830px;top:195px;width:410px;font-size:15px"><p>图 5：有无行为监控时的 RL 动态。Qwen-Turbo 在三个 SWE-Bench 变体（Verified、Multilingual、Pro）上的 RL 步数曲线。</p><p>图例：蓝 = 无监控；黄 = 有监控；浅灰 = 原始表现（未修正的验证器通过率）；深灰 = 把劫持当作错误后的表现。</p><p>未修正的通过率可以一直上升，因为越来越多「成功」的轨迹依赖被监控的捷径行为。把劫持算作错误后，无监控的运行在后期急剧下降；有行为监控的 RL 避免了这种崩溃，整个训练中保持干净的表现。</p><p style='color:#555'>讲者：去掉作弊后分数反而降了，说明评测集也要同样清理干净。</p></div><div class="src">来源：Qwen Team, The Verification Horizon (2026)</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p40</div><div class="pageno">40</div>
+</body></html>

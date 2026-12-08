@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l12-tab { position:absolute; border-collapse:collapse; }
+.l12-tab th, .l12-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l12-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l12-box { position:absolute; border:2px solid #888; background:#eee; text-align:left;
+           display:flex; flex-direction:column; justify-content:center; line-height:1.4; padding:12px 18px; }
+.l12-cbox { position:absolute; border:2px solid #888; background:#eee; text-align:center;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l12-code { position:absolute; background:#f0f0f0; color:#222; padding:18px 22px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:16px; line-height:1.55; white-space:pre; }
+.l12-sub { position:absolute; font-size:22px; line-height:1.5; color:#555; }
+.l12-dot { display:inline-block; width:34px; height:34px; border-radius:17px; margin-right:6px; text-align:center;
+           line-height:30px; font-size:14px; border:2px solid #333; vertical-align:middle; }
+.l12-dot.on { background:#9b1c1c; border-color:#9b1c1c; color:#fff; }
+.l12-dot.gr { background:#ccc; border-color:#ccc; color:#fff; }
+.l12-dot.ghost { border:2px dashed #ccc; }
+.l12-num { font-size:40px; font-weight:800; }
+</style></head><body>
+<h1>EEF<span class="en"></span></h1>
+<div class="l12-sub" style="left:56px;top:108px;width:1170px">拒绝采样微调（RFT）只用专家成功的运行训练。</div><div class="note" style="left:250px;top:190px;width:600px;font-size:15px;color:#555">实心 = 成功。示意。</div><div class="note" style="left:40px;top:225px;width:200px;font-size:22px;line-height:40px"><b>专家运行</b></div><div class="note" style="left:250px;top:225px;width:1000px;"><span class="l12-dot on"></span><span class="l12-dot on"></span><span class="l12-dot on"></span><span class="l12-dot on"></span><span class="l12-dot on"></span><span class="l12-dot on"></span><span class="l12-dot"></span><span class="l12-dot on"></span><span class="l12-dot on"></span><span class="l12-dot"></span><span class="l12-dot on"></span><span class="l12-dot"></span><span class="l12-dot"></span><span class="l12-dot on"></span><span class="l12-dot"></span><span class="l12-dot"></span><span class="l12-dot"></span><span class="l12-dot"></span><span class="l12-dot"></span><span class="l12-dot"></span></div><div class="note" style="left:40px;top:305px;width:200px;font-size:22px;line-height:40px"><b style='color:#9b1c1c'>RFT 留下</b></div><div class="note" style="left:250px;top:305px;width:1000px;"><span class="l12-dot on"></span><span class="l12-dot on"></span><span class="l12-dot on"></span><span class="l12-dot on"></span><span class="l12-dot on"></span><span class="l12-dot on"></span><span class="l12-dot ghost"></span><span class="l12-dot on"></span><span class="l12-dot on"></span><span class="l12-dot ghost"></span><span class="l12-dot on"></span><span class="l12-dot ghost"></span><span class="l12-dot ghost"></span><span class="l12-dot on"></span><span class="l12-dot ghost"></span><span class="l12-dot ghost"></span><span class="l12-dot ghost"></span><span class="l12-dot ghost"></span><span class="l12-dot ghost"></span><span class="l12-dot ghost"></span></div><div class="abs" style="left:250px;top:385px;width:790px;height:0px;border-top:2px solid #333"></div><div class="note" style="left:1030px;top:374px;width:20px;font-size:13px">▶</div><div class="note" style="left:250px;top:400px;width:300px;font-size:17px;color:#555">较简单的子任务</div><div class="note" style="left:800px;top:400px;width:250px;font-size:17px;color:#555;text-align:right">较难的子任务</div><div class="note" style="left:40px;top:460px;width:1200px;font-size:22px">专家大多在简单的子任务上成功，所以难的子任务根本进不了训练。</div><div class="note" style="left:40px;top:520px;width:1200px;font-size:17px;color:#333">讲者：RFT（拒绝采样微调）是如今更常见的做法：只用成功的样本训练。</div><div class="src">来源：Lan et al., EEF (2025)</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p48</div><div class="pageno">48</div>
+</body></html>

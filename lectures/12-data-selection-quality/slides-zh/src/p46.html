@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l12-tab { position:absolute; border-collapse:collapse; }
+.l12-tab th, .l12-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l12-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l12-box { position:absolute; border:2px solid #888; background:#eee; text-align:left;
+           display:flex; flex-direction:column; justify-content:center; line-height:1.4; padding:12px 18px; }
+.l12-cbox { position:absolute; border:2px solid #888; background:#eee; text-align:center;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l12-code { position:absolute; background:#f0f0f0; color:#222; padding:18px 22px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:16px; line-height:1.55; white-space:pre; }
+.l12-sub { position:absolute; font-size:22px; line-height:1.5; color:#555; }
+.l12-dot { display:inline-block; width:34px; height:34px; border-radius:17px; margin-right:6px; text-align:center;
+           line-height:30px; font-size:14px; border:2px solid #333; vertical-align:middle; }
+.l12-dot.on { background:#9b1c1c; border-color:#9b1c1c; color:#fff; }
+.l12-dot.gr { background:#ccc; border-color:#ccc; color:#fff; }
+.l12-dot.ghost { border:2px dashed #ccc; }
+.l12-num { font-size:40px; font-weight:800; }
+</style></head><body>
+<h1>NAT<span class="en"></span></h1>
+<div class="l12-sub" style="left:56px;top:108px;width:1170px">用前缀或后缀告诉模型，哪些轨迹成功了。</div><div class="fig" style="left:224px;top:195px;width:832px"><img src="img/p46_117_218_1163_639.png"></div><div class="note" style="left:50px;top:539px;width:1180px;font-size:16px"><p>上排（以前的方法）：只拿正向轨迹去微调，再推理。下排（负样本感知训练，NAT）：用工具和 LLM（如 ChatGPT）收集数据，同时得到正向和负向轨迹 → 数据清洗 → <b>负样本感知改写</b>（给负向轨迹加上「这是失败的」提示）→ 微调 → 推理。</p><p style='color:#555'>讲者：这和 CLIP 这类对比学习的做法相似：「这样做」「别这样做」成对出现。</p></div><div class="src">来源：Wang et al., NAT (NAACL 2025)</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p46</div><div class="pageno">46</div>
+</body></html>

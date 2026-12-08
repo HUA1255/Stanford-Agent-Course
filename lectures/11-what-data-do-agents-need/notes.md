@@ -5,7 +5,7 @@
 > 材料：[课程主页](https://cs329z.stanford.edu/) · 幻灯片 [slides.pdf](slides.pdf)（共 75 页，原址 https://web.stanford.edu/class/cs329z/slides/lecture11.pdf）· 中文幻灯片翻页浏览 [slides-zh/index.html](slides-zh/index.html)
 > 课程阅读：Shreya Shankar, [AI Engineering Flywheel](https://www.sh-reya.com/blog/ai-engineering-flywheel/)；[EMNLP 2024 main.54](https://aclanthology.org/2024.emnlp-main.54/)
 >
-> 同系列：[上一讲：Lecture 10 Terminal-Bench 与 Harbor](../10-guest-terminal-bench/notes.md) · 下一讲：Lecture 12 数据选择与质量（待整理）
+> 同系列：[上一讲：Lecture 10 Terminal-Bench 与 Harbor](../10-guest-terminal-bench/notes.md) · [下一讲：Lecture 12 数据选择与质量](../12-data-selection-quality/notes.md)
 >
 > 整理说明：依据英文原声的本地转录稿和幻灯片原文整理；B 站分 P 编号比课程讲次少 1（「p11 Lecture 10」就是课程第 11 讲）。
 

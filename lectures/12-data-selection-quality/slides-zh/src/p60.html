@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l12-tab { position:absolute; border-collapse:collapse; }
+.l12-tab th, .l12-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l12-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l12-box { position:absolute; border:2px solid #888; background:#eee; text-align:left;
+           display:flex; flex-direction:column; justify-content:center; line-height:1.4; padding:12px 18px; }
+.l12-cbox { position:absolute; border:2px solid #888; background:#eee; text-align:center;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l12-code { position:absolute; background:#f0f0f0; color:#222; padding:18px 22px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:16px; line-height:1.55; white-space:pre; }
+.l12-sub { position:absolute; font-size:22px; line-height:1.5; color:#555; }
+.l12-dot { display:inline-block; width:34px; height:34px; border-radius:17px; margin-right:6px; text-align:center;
+           line-height:30px; font-size:14px; border:2px solid #333; vertical-align:middle; }
+.l12-dot.on { background:#9b1c1c; border-color:#9b1c1c; color:#fff; }
+.l12-dot.gr { background:#ccc; border-color:#ccc; color:#fff; }
+.l12-dot.ghost { border:2px dashed #ccc; }
+.l12-num { font-size:40px; font-weight:800; }
+</style></head><body>
+<h1>Orchard<span class="en"></span></h1>
+<div class="l12-sub" style="left:56px;top:108px;width:1170px">规模占主导：更多数据胜过更好的选择策略。</div><div class="note" style="left:40px;top:175px;width:1200px;font-size:16px;color:#555">SWE-bench Verified 上只做 SFT 的解决率（%），Orchard 表 10</div><table class="l12-tab" style="left:40px;top:205px;width:1200px;"><tr><th style="font-size:20px;">轨迹数</th><th style="font-size:20px;text-align:center;">随机<br><span class='en' style='font-size:11px'>Random</span></th><th style="font-size:20px;text-align:center;">仓库多样<br><span class='en' style='font-size:11px'>Diverse repo</span></th><th style="font-size:20px;text-align:center;">仓库集中<br><span class='en' style='font-size:11px'>Concentrated repo</span></th><th style="font-size:20px;text-align:center;">多文件<br><span class='en' style='font-size:11px'>Multi-file</span></th><th style="font-size:20px;text-align:center;">大改动<br><span class='en' style='font-size:11px'>Large diff</span></th><th style="font-size:20px;text-align:center;">组合<br><span class='en' style='font-size:11px'>Composite</span></th></tr><tr><td style="font-size:20px;font-weight:700;">512</td><td style="font-size:20px;text-align:center;">45.8</td><td style="font-size:20px;text-align:center;background:#fbe9e9;"><b style='color:#9b1c1c'>44.0</b></td><td style="font-size:20px;text-align:center;">47.9</td><td style="font-size:20px;text-align:center;">47.5</td><td style="font-size:20px;text-align:center;">49.5</td><td style="font-size:20px;text-align:center;">48.1</td></tr><tr><td style="font-size:20px;font-weight:700;">1,024</td><td style="font-size:20px;text-align:center;">50.3</td><td style="font-size:20px;text-align:center;background:#fbe9e9;">49.0</td><td style="font-size:20px;text-align:center;">51.3</td><td style="font-size:20px;text-align:center;">51.6</td><td style="font-size:20px;text-align:center;">52.2</td><td style="font-size:20px;text-align:center;">52.1</td></tr><tr><td style="font-size:20px;font-weight:700;">2,048</td><td style="font-size:20px;text-align:center;">52.8</td><td style="font-size:20px;text-align:center;background:#fbe9e9;"><b style='color:#9b1c1c'>52.2</b></td><td style="font-size:20px;text-align:center;">53.4</td><td style="font-size:20px;text-align:center;">54.2</td><td style="font-size:20px;text-align:center;">52.9</td><td style="font-size:20px;text-align:center;">53.7</td></tr></table><div class="note" style="left:40px;top:470px;width:1200px;font-size:21px;line-height:1.6">最差的方法（仓库多样），512 → 2,048 条轨迹：+8.2 个百分点。<br>512 条时，六种策略之间的差距：5.5 个百分点。</div><div class="note" style="left:40px;top:560px;width:1200px;font-size:17px;color:#333">讲者：只要质量没有被严重污染，训练数据越多通常越好；想要很专门的模型（比如只擅长 PyTorch），按用途挑数据才更有意义。</div><div class="src">来源：Peng et al., Orchard (2026)</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p60</div><div class="pageno">60</div>
+</body></html>

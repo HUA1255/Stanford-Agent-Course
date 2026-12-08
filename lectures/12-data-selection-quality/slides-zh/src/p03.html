@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l12-tab { position:absolute; border-collapse:collapse; }
+.l12-tab th, .l12-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l12-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l12-box { position:absolute; border:2px solid #888; background:#eee; text-align:left;
+           display:flex; flex-direction:column; justify-content:center; line-height:1.4; padding:12px 18px; }
+.l12-cbox { position:absolute; border:2px solid #888; background:#eee; text-align:center;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l12-code { position:absolute; background:#f0f0f0; color:#222; padding:18px 22px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:16px; line-height:1.55; white-space:pre; }
+.l12-sub { position:absolute; font-size:22px; line-height:1.5; color:#555; }
+.l12-dot { display:inline-block; width:34px; height:34px; border-radius:17px; margin-right:6px; text-align:center;
+           line-height:30px; font-size:14px; border:2px solid #333; vertical-align:middle; }
+.l12-dot.on { background:#9b1c1c; border-color:#9b1c1c; color:#fff; }
+.l12-dot.gr { background:#ccc; border-color:#ccc; color:#fff; }
+.l12-dot.ghost { border:2px dashed #ccc; }
+.l12-num { font-size:40px; font-weight:800; }
+</style></head><body>
+<h1>回顾：上一讲<span class="en">Recap: Lecture 10</span></h1>
+<div class="note" style="left:40px;top:135px;width:1200px;font-size:26px;border-bottom:1px solid #f0d6d6;padding-bottom:12px"><span style='display:inline-block;width:44px;height:44px;border-radius:22px;background:#9b1c1c;color:#fff;text-align:center;line-height:44px;margin-right:24px'>1</span><b>智能体需要的不只是文本。</b>　<span style='color:#555'>任务、环境、轨迹。</span></div><div class="note" style="left:40px;top:217px;width:1200px;font-size:26px;border-bottom:1px solid #f0d6d6;padding-bottom:12px"><span style='display:inline-block;width:44px;height:44px;border-radius:22px;background:#9b1c1c;color:#fff;text-align:center;line-height:44px;margin-right:24px'>2</span><b>人很真实，但很贵。</b>　<span style='color:#555'>演示难以规模化。</span></div><div class="note" style="left:40px;top:299px;width:1200px;font-size:26px;border-bottom:1px solid #f0d6d6;padding-bottom:12px"><span style='display:inline-block;width:44px;height:44px;border-radius:22px;background:#9b1c1c;color:#fff;text-align:center;line-height:44px;margin-right:24px'>3</span><b>挖来的轨迹便宜。</b>　<span style='color:#555'>代码、教程和视频都能转换。</span></div><div class="note" style="left:40px;top:381px;width:1200px;font-size:26px;border-bottom:1px solid #f0d6d6;padding-bottom:12px"><span style='display:inline-block;width:44px;height:44px;border-radius:22px;background:#9b1c1c;color:#fff;text-align:center;line-height:44px;margin-right:24px'>4</span><b>合成能便宜地规模化。</b>　<span style='color:#555'>模型写步骤、建任务。</span></div><div class="note" style="left:40px;top:463px;width:1200px;font-size:26px;border-bottom:1px solid #f0d6d6;padding-bottom:12px"><span style='display:inline-block;width:44px;height:44px;border-radius:22px;background:#9b1c1c;color:#fff;text-align:center;line-height:44px;margin-right:24px'>5</span><b>模拟器提供无限的练习。</b>　<span style='color:#555'>它的错误也会被学去。</span></div><div class="note" style="left:40px;top:545px;width:1200px;font-size:26px;padding-bottom:12px"><span style='display:inline-block;width:44px;height:44px;border-radius:22px;background:#9b1c1c;color:#fff;text-align:center;line-height:44px;margin-right:24px'>6</span><b>数据会意外地教东西。</b>　<span style='color:#555'>奖励劫持、过拟合到运行框架。</span></div><div class="note" style="left:900px;top:640px;width:340px;font-size:13px;color:#999;text-align:right">原页标题写作「Lecture 10」，指上一讲</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p3</div><div class="pageno">3</div>
+</body></html>

@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l12-tab { position:absolute; border-collapse:collapse; }
+.l12-tab th, .l12-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l12-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l12-box { position:absolute; border:2px solid #888; background:#eee; text-align:left;
+           display:flex; flex-direction:column; justify-content:center; line-height:1.4; padding:12px 18px; }
+.l12-cbox { position:absolute; border:2px solid #888; background:#eee; text-align:center;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l12-code { position:absolute; background:#f0f0f0; color:#222; padding:18px 22px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:16px; line-height:1.55; white-space:pre; }
+.l12-sub { position:absolute; font-size:22px; line-height:1.5; color:#555; }
+.l12-dot { display:inline-block; width:34px; height:34px; border-radius:17px; margin-right:6px; text-align:center;
+           line-height:30px; font-size:14px; border:2px solid #333; vertical-align:middle; }
+.l12-dot.on { background:#9b1c1c; border-color:#9b1c1c; color:#fff; }
+.l12-dot.gr { background:#ccc; border-color:#ccc; color:#fff; }
+.l12-dot.ghost { border:2px dashed #ccc; }
+.l12-num { font-size:40px; font-weight:800; }
+</style></head><body>
+<h1>CodeMidas<span class="en"></span></h1>
+<div class="l12-sub" style="left:56px;top:108px;width:1170px">每个任务在六个全新的容器里运行。</div><div class="note" style="left:60px;top:225px;width:300px;font-size:22px"><b>起始代码 × 2</b></div><div class="note" style="left:390px;top:225px;width:600px;font-size:22px"><b>参考解法 × 4</b></div><div class="l12-cbox" style="left:60px;top:265px;width:140px;height:110px;font-size:22px;background:#eee;border-color:#666">必须失败</div><div class="l12-cbox" style="left:210px;top:265px;width:140px;height:110px;font-size:22px;background:#eee;border-color:#666">必须失败</div><div class="l12-cbox" style="left:390px;top:265px;width:190px;height:110px;font-size:22px;background:#eee;border-color:#666">必须通过</div><div class="l12-cbox" style="left:600px;top:265px;width:190px;height:110px;font-size:22px;background:#eee;border-color:#666">必须通过</div><div class="l12-cbox" style="left:810px;top:265px;width:190px;height:110px;font-size:22px;background:#eee;border-color:#666">必须通过</div><div class="l12-cbox" style="left:1020px;top:265px;width:190px;height:110px;font-size:22px;background:#eee;border-color:#666">必须通过</div><div class="note" style="left:60px;top:410px;width:1150px;font-size:22px">六次运行的结果<b>全部</b>符合预期，这个任务才保留。</div><div class="note" style="left:60px;top:470px;width:1150px;font-size:17px;color:#333">讲者：同一个参考解法多跑几次，有的测试会时过时不过（flaky），原因可能是竞态条件、输出捕获方式，或 PyTest 并行运行。只保留能稳定通过的测试；起始状态也必须通不过验证，任务才不至于太简单。</div><div class="src">来源：Ye et al., CodeMidas (2026)</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p22</div><div class="pageno">22</div>
+</body></html>

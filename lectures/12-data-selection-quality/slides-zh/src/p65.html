@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l12-tab { position:absolute; border-collapse:collapse; }
+.l12-tab th, .l12-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l12-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l12-box { position:absolute; border:2px solid #888; background:#eee; text-align:left;
+           display:flex; flex-direction:column; justify-content:center; line-height:1.4; padding:12px 18px; }
+.l12-cbox { position:absolute; border:2px solid #888; background:#eee; text-align:center;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l12-code { position:absolute; background:#f0f0f0; color:#222; padding:18px 22px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:16px; line-height:1.55; white-space:pre; }
+.l12-sub { position:absolute; font-size:22px; line-height:1.5; color:#555; }
+.l12-dot { display:inline-block; width:34px; height:34px; border-radius:17px; margin-right:6px; text-align:center;
+           line-height:30px; font-size:14px; border:2px solid #333; vertical-align:middle; }
+.l12-dot.on { background:#9b1c1c; border-color:#9b1c1c; color:#fff; }
+.l12-dot.gr { background:#ccc; border-color:#ccc; color:#fff; }
+.l12-dot.ghost { border:2px dashed #ccc; }
+.l12-num { font-size:40px; font-weight:800; }
+</style></head><body>
+<h1>SWE-smith<span class="en"></span></h1>
+<div class="l12-sub" style="left:56px;top:108px;width:1170px">回顾第 10 讲：每个仓库一个环境，往里面合成 bug。</div><div class="fig" style="left:246px;top:195px;width:788px"><img src="img/p65_116_218_1164_650.png"></div><div class="note" style="left:50px;top:529px;width:1180px;font-size:15px"><p>图 2：SWE-smith 在真实代码库里制造 bug 来生成软件工程智能体的训练数据。给定代码库，用多种策略制造让现有测试失败的任务实例。用 SWE-smith 从 128 个真实仓库造出 5 万多个可执行环境的任务实例。</p><p>流程：真实仓库（源代码 + 单元测试）→ 环境构建（SWE-agent 尝试安装仓库、跑测试；开发者据此写 Dockerfile）→ 任务生成策略（程序化修改、LM 生成、合并 bug、PR 镜像）→ 新任务实例（环境镜像、合成任务：生成的 issue、带 bug 的补丁、验证过的测试）。</p></div><div class="src">来源：Yang et al., SWE-smith (NeurIPS 2025)</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p65</div><div class="pageno">65</div>
+</body></html>

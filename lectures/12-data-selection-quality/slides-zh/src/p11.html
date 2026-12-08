@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l12-tab { position:absolute; border-collapse:collapse; }
+.l12-tab th, .l12-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l12-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l12-box { position:absolute; border:2px solid #888; background:#eee; text-align:left;
+           display:flex; flex-direction:column; justify-content:center; line-height:1.4; padding:12px 18px; }
+.l12-cbox { position:absolute; border:2px solid #888; background:#eee; text-align:center;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l12-code { position:absolute; background:#f0f0f0; color:#222; padding:18px 22px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:16px; line-height:1.55; white-space:pre; }
+.l12-sub { position:absolute; font-size:22px; line-height:1.5; color:#555; }
+.l12-dot { display:inline-block; width:34px; height:34px; border-radius:17px; margin-right:6px; text-align:center;
+           line-height:30px; font-size:14px; border:2px solid #333; vertical-align:middle; }
+.l12-dot.on { background:#9b1c1c; border-color:#9b1c1c; color:#fff; }
+.l12-dot.gr { background:#ccc; border-color:#ccc; color:#fff; }
+.l12-dot.ghost { border:2px dashed #ccc; }
+.l12-num { font-size:40px; font-weight:800; }
+</style></head><body>
+<h1>动机<span class="en">Motivation</span></h1>
+<div class="l12-sub" style="left:56px;top:108px;width:1170px">大量证据表明：同一个基座模型，后训练数据带来很大差别。</div><div class="fig" style="left:30px;top:200px;width:900px"><img src="img/p11_40_219_993_637.png"></div><div class="note" style="left:960px;top:200px;width:290px;font-size:17px;border:1.5px solid #333;padding:10px 12px;line-height:1.55">出自 OT-Agent 论文（Raoof 2026）：在同样的 SFT 轨迹预算（横轴）下，选出最有效的子集，能在多个基准上取得更好的表现。</div><div class="note" style="left:960px;top:410px;width:290px;font-size:14px;color:#333">三幅图：SWE-Bench Verified（100 题子集）、Terminal-Bench 2.0、全部基准平均；横轴是数据集大小（316 到 100K 条），纵轴是准确率。红 / 橙：OT-Agent；蓝：Nemotron-Terminal-Corpus；紫：SERA；虚线：基座 Qwen3-8B / 32B。上一讲 p10 也用过这张图。</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p11</div><div class="pageno">11</div>
+</body></html>

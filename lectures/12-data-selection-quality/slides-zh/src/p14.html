@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l12-tab { position:absolute; border-collapse:collapse; }
+.l12-tab th, .l12-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l12-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l12-box { position:absolute; border:2px solid #888; background:#eee; text-align:left;
+           display:flex; flex-direction:column; justify-content:center; line-height:1.4; padding:12px 18px; }
+.l12-cbox { position:absolute; border:2px solid #888; background:#eee; text-align:center;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l12-code { position:absolute; background:#f0f0f0; color:#222; padding:18px 22px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:16px; line-height:1.55; white-space:pre; }
+.l12-sub { position:absolute; font-size:22px; line-height:1.5; color:#555; }
+.l12-dot { display:inline-block; width:34px; height:34px; border-radius:17px; margin-right:6px; text-align:center;
+           line-height:30px; font-size:14px; border:2px solid #333; vertical-align:middle; }
+.l12-dot.on { background:#9b1c1c; border-color:#9b1c1c; color:#fff; }
+.l12-dot.gr { background:#ccc; border-color:#ccc; color:#fff; }
+.l12-dot.ghost { border:2px dashed #ccc; }
+.l12-num { font-size:40px; font-weight:800; }
+</style></head><body>
+<h1>哪些任务值得训练？<span class="en">Which tasks are worth training on?</span></h1>
+<div class="l12-sub" style="left:56px;top:108px;width:1170px">把挑选任务的过程想成一个循环！</div><div class="l12-box" style="left:40px;top:220px;width:265px;height:200px;font-size:22px;justify-content:flex-start;padding-top:18px"><b style='color:#9b1c1c;font-size:30px'>1</b><span style='margin-top:8px'>过滤掉坏掉的<br>或不可靠的任务</span></div><div class="note" style="left:46px;top:440px;width:260px;font-size:18px;color:#555">SWE-bench Verified</div><div class="abs" style="left:306px;top:320px;width:30px;height:0px;border-top:2px solid #555"></div><div class="note" style="left:332px;top:309px;width:16px;font-size:12px;color:#555">▶</div><div class="l12-box" style="left:345px;top:220px;width:265px;height:200px;font-size:22px;justify-content:flex-start;padding-top:18px"><b style='color:#9b1c1c;font-size:30px'>2</b><span style='margin-top:8px'>实际运行，<br>检查任务是否有效</span></div><div class="note" style="left:351px;top:440px;width:260px;font-size:18px;color:#555">APIGen、CodeMidas</div><div class="abs" style="left:611px;top:320px;width:30px;height:0px;border-top:2px solid #555"></div><div class="note" style="left:637px;top:309px;width:16px;font-size:12px;color:#555">▶</div><div class="l12-box" style="left:650px;top:220px;width:265px;height:200px;font-size:22px;justify-content:flex-start;padding-top:18px"><b style='color:#9b1c1c;font-size:30px'>3</b><span style='margin-top:8px'>留下 LM<br>有时能解出的任务</span></div><div class="note" style="left:656px;top:440px;width:260px;font-size:18px;color:#555">DAPO、LEGO-RL</div><div class="abs" style="left:916px;top:320px;width:30px;height:0px;border-top:2px solid #555"></div><div class="note" style="left:942px;top:309px;width:16px;font-size:12px;color:#555">▶</div><div class="l12-box" style="left:955px;top:220px;width:265px;height:200px;font-size:22px;justify-content:flex-start;padding-top:18px"><b style='color:#9b1c1c;font-size:30px'>4</b><span style='margin-top:8px'>模型变强后<br>重新挑选</span></div><div class="note" style="left:961px;top:440px;width:260px;font-size:18px;color:#555">WebRL</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p14</div><div class="pageno">14</div>
+</body></html>

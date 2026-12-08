@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l12-tab { position:absolute; border-collapse:collapse; }
+.l12-tab th, .l12-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l12-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l12-box { position:absolute; border:2px solid #888; background:#eee; text-align:left;
+           display:flex; flex-direction:column; justify-content:center; line-height:1.4; padding:12px 18px; }
+.l12-cbox { position:absolute; border:2px solid #888; background:#eee; text-align:center;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l12-code { position:absolute; background:#f0f0f0; color:#222; padding:18px 22px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:16px; line-height:1.55; white-space:pre; }
+.l12-sub { position:absolute; font-size:22px; line-height:1.5; color:#555; }
+.l12-dot { display:inline-block; width:34px; height:34px; border-radius:17px; margin-right:6px; text-align:center;
+           line-height:30px; font-size:14px; border:2px solid #333; vertical-align:middle; }
+.l12-dot.on { background:#9b1c1c; border-color:#9b1c1c; color:#fff; }
+.l12-dot.gr { background:#ccc; border-color:#ccc; color:#fff; }
+.l12-dot.ghost { border:2px dashed #ccc; }
+.l12-num { font-size:40px; font-weight:800; }
+</style></head><body>
+<h1>SWE-bench Verified<span class="en"></span></h1>
+<div class="l12-sub" style="left:56px;top:108px;width:1170px">93 名 Python 开发者标注了随机抽取的 1,699 个 SWE-bench 样本。每个样本由 3 人标注，取最严重的那个标签。</div><div class="note" style="left:30px;top:205px;width:600px;height:410px;background:#111;color:#eee;padding:16px 20px;font-size:18px;line-height:1.6"><b style='font-size:20px'>任务描述得清楚吗？</b><br><span style='color:#bbb'>被评测的模型要根据<i>问题描述</i>和代码库生成补丁。问题描述写得不好，生成解题补丁就难得多，有时根本不可能。问题描述有 4 种标签：</span><br>• 0：issue 说得很清楚，成功的解法需要什么一目了然。<br>• 1：issue 有些地方要自己补，但对成功的解法需要什么，有合理的理解。<br>• 2：issue 含糊，有歧义的空间，不清楚成功的解法该是什么样子。<br>• 3：没有更多信息，几乎不可能明白要你做什么。</div><div class="note" style="left:650px;top:205px;width:600px;height:410px;background:#111;color:#eee;padding:16px 20px;font-size:18px;line-height:1.6"><b style='font-size:20px'>评测标准有多可靠？</b><br><span style='color:#bbb'>评测时把模型的补丁打到代码库上，再跑 FAIL_TO_PASS 和 PASS_TO_PASS 单元测试；补丁能打上、测试全过，就算解决了 issue。我们检查：给出正确解法时，FAIL_TO_PASS 测试会不会仍然失败（假阴性）。测试有 4 种标签：</span><br>• 0：测试完美覆盖了所有可能的解法。<br>• 1：测试覆盖了大多数正确解法，但可能漏掉一些不寻常的解法。<br>• 2：测试能用，但可能漏掉一些完全合理的解法。<br>• 3：测试太窄或太宽，或者检查的东西和 issue 说的不一样。</div><div class="src">来源：OpenAI, Introducing SWE-bench Verified (2024)</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p16</div><div class="pageno">16</div>
+</body></html>

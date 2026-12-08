@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l12-tab { position:absolute; border-collapse:collapse; }
+.l12-tab th, .l12-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l12-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l12-box { position:absolute; border:2px solid #888; background:#eee; text-align:left;
+           display:flex; flex-direction:column; justify-content:center; line-height:1.4; padding:12px 18px; }
+.l12-cbox { position:absolute; border:2px solid #888; background:#eee; text-align:center;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l12-code { position:absolute; background:#f0f0f0; color:#222; padding:18px 22px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:16px; line-height:1.55; white-space:pre; }
+.l12-sub { position:absolute; font-size:22px; line-height:1.5; color:#555; }
+.l12-dot { display:inline-block; width:34px; height:34px; border-radius:17px; margin-right:6px; text-align:center;
+           line-height:30px; font-size:14px; border:2px solid #333; vertical-align:middle; }
+.l12-dot.on { background:#9b1c1c; border-color:#9b1c1c; color:#fff; }
+.l12-dot.gr { background:#ccc; border-color:#ccc; color:#fff; }
+.l12-dot.ghost { border:2px dashed #ccc; }
+.l12-num { font-size:40px; font-weight:800; }
+</style></head><body>
+<h1>DAPO<span class="en"></span></h1>
+<div class="l12-sub" style="left:56px;top:108px;width:1170px">如果一组 rollout 拿到的奖励全都一样，RL 什么也学不到。</div><div class="note" style="left:56px;top:190px;width:1000px;font-size:24px">优势 advantage = (奖励 − 组内均值) / 组内标准差</div><div class="note" style="left:56px;top:270px;width:220px;font-size:22px;line-height:40px"><b>奖励有高有低</b></div><div class="note" style="left:300px;top:270px;width:600px;"><span class="l12-dot on">1</span><span class="l12-dot">0</span><span class="l12-dot on">1</span><span class="l12-dot on">1</span><span class="l12-dot">0</span><span class="l12-dot">0</span><span class="l12-dot on">1</span><span class="l12-dot">0</span></div><div class="note" style="left:830px;top:270px;width:300px;font-size:21px;line-height:40px">→ 能学到东西</div><div class="note" style="left:56px;top:360px;width:220px;font-size:22px;line-height:40px"><b>全部正确</b></div><div class="note" style="left:300px;top:360px;width:600px;"><span class="l12-dot on">1</span><span class="l12-dot on">1</span><span class="l12-dot on">1</span><span class="l12-dot on">1</span><span class="l12-dot on">1</span><span class="l12-dot on">1</span><span class="l12-dot on">1</span><span class="l12-dot on">1</span></div><div class="note" style="left:830px;top:360px;width:300px;font-size:21px;line-height:40px"><b style='color:#9b1c1c'>→ 没有梯度</b></div><div class="note" style="left:300px;top:420px;width:700px;font-size:17px;color:#555">一个提示词，8 次 rollout。实心 = 奖励 1。</div><div class="note" style="left:56px;top:480px;width:1180px;font-size:18px;color:#333">讲者：8 次 rollout 里模型至少成功 1 次、最多成功 7 次，任务才有学习信号——这和 GRPO 的数学有关。有成有败，才能把模型推向成功的那几次、推离失败的那几次。</div><div class="src">来源：Yu et al., DAPO (2025)</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p25</div><div class="pageno">25</div>
+</body></html>

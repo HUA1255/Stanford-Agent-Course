@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l12-tab { position:absolute; border-collapse:collapse; }
+.l12-tab th, .l12-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l12-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l12-box { position:absolute; border:2px solid #888; background:#eee; text-align:left;
+           display:flex; flex-direction:column; justify-content:center; line-height:1.4; padding:12px 18px; }
+.l12-cbox { position:absolute; border:2px solid #888; background:#eee; text-align:center;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l12-code { position:absolute; background:#f0f0f0; color:#222; padding:18px 22px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:16px; line-height:1.55; white-space:pre; }
+.l12-sub { position:absolute; font-size:22px; line-height:1.5; color:#555; }
+.l12-dot { display:inline-block; width:34px; height:34px; border-radius:17px; margin-right:6px; text-align:center;
+           line-height:30px; font-size:14px; border:2px solid #333; vertical-align:middle; }
+.l12-dot.on { background:#9b1c1c; border-color:#9b1c1c; color:#fff; }
+.l12-dot.gr { background:#ccc; border-color:#ccc; color:#fff; }
+.l12-dot.ghost { border:2px dashed #ccc; }
+.l12-num { font-size:40px; font-weight:800; }
+</style></head><body>
+<h1>CodeMidas<span class="en"></span></h1>
+<div class="l12-sub" style="left:56px;top:108px;width:1170px"></div><div class="note" style="left:40px;top:120px;width:430px;font-size:22px;line-height:1.6"><p>CodeMidas 只用<b>源代码</b>就能造出编程 RL 环境：不需要 issue、PR、commit，也不需要现成的测试。</p><p>来自 MiMo 模型团队（小米）。</p></div><div class="note" style="left:40px;top:330px;width:430px;font-size:15px;color:#333"><p><b>图 1 四个模块</b>（漏斗里的数字是每步之后留下的任务数）：</p><p>① <b>任务设计</b>：从可用代码里删掉一段，再修整，得到要补全的函数。22,575 → 16,027</p><p>② <b>构造测试</b>：用参考实现跑输入得到输出，断言解法的输出与之相同。→ 12,746</p><p>③ <b>执行一致性</b>：空实现必须失败 ×2、参考实现必须通过 ×4。→ 11,930</p><p>④ <b>rollout 后过滤</b>：泄漏检查（编译产物、缓存源码）、审核智能体查假阴性 / 假阳性、按 n 次尝试的结果过滤。→ 8,173 → 5,545 个高质量 RL 环境</p></div><div class="fig" style="left:500px;top:20px;width:770px"><img src="img/p20_451_0_1280_647.png"></div><div class="src">来源：Ye et al., CodeMidas (2026)</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p20</div><div class="pageno">20</div>
+</body></html>

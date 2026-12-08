@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l12-tab { position:absolute; border-collapse:collapse; }
+.l12-tab th, .l12-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l12-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l12-box { position:absolute; border:2px solid #888; background:#eee; text-align:left;
+           display:flex; flex-direction:column; justify-content:center; line-height:1.4; padding:12px 18px; }
+.l12-cbox { position:absolute; border:2px solid #888; background:#eee; text-align:center;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l12-code { position:absolute; background:#f0f0f0; color:#222; padding:18px 22px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:16px; line-height:1.55; white-space:pre; }
+.l12-sub { position:absolute; font-size:22px; line-height:1.5; color:#555; }
+.l12-dot { display:inline-block; width:34px; height:34px; border-radius:17px; margin-right:6px; text-align:center;
+           line-height:30px; font-size:14px; border:2px solid #333; vertical-align:middle; }
+.l12-dot.on { background:#9b1c1c; border-color:#9b1c1c; color:#fff; }
+.l12-dot.gr { background:#ccc; border-color:#ccc; color:#fff; }
+.l12-dot.ghost { border:2px dashed #ccc; }
+.l12-num { font-size:40px; font-weight:800; }
+</style></head><body>
+<h1>SWE-bench Verified<span class="en"></span></h1>
+<div class="l12-sub" style="left:56px;top:108px;width:1170px">在 sklearn-14520 里，测试要求一条一字不差的弃用提示；这条提示只在 PR 讨论里定下来，智能体根本看不到。</div><div class="fig" style="left:40px;top:200px;width:1200px"><img src="img/p15_20_250_1260_600.png"></div><div class="note" style="left:40px;top:545px;width:590px;font-size:15px;color:#333"><b>左：issue 原文</b>（标题「TfidfVectorizer 的 copy 参数被忽略」）大意：我在试向量化器时发现，这个参数在方法后面没有用到，这里用的是 <code>copy=False</code>……我是不是漏了什么？</div><div class="note" style="left:660px;top:545px;width:580px;font-size:15px;color:#333"><b>右：测试代码</b>要求 <code>tv.transform(train_data, copy=True)</code> 发出 <code>DeprecationWarning</code>，并且提示文字必须完全匹配「'copy' param is unused and has been deprecated since version 0.22…」。</div><div class="src">来源：OpenAI, Introducing SWE-bench Verified (2024)</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p15</div><div class="pageno">15</div>
+</body></html>

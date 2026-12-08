@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l12-tab { position:absolute; border-collapse:collapse; }
+.l12-tab th, .l12-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l12-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l12-box { position:absolute; border:2px solid #888; background:#eee; text-align:left;
+           display:flex; flex-direction:column; justify-content:center; line-height:1.4; padding:12px 18px; }
+.l12-cbox { position:absolute; border:2px solid #888; background:#eee; text-align:center;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l12-code { position:absolute; background:#f0f0f0; color:#222; padding:18px 22px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:16px; line-height:1.55; white-space:pre; }
+.l12-sub { position:absolute; font-size:22px; line-height:1.5; color:#555; }
+.l12-dot { display:inline-block; width:34px; height:34px; border-radius:17px; margin-right:6px; text-align:center;
+           line-height:30px; font-size:14px; border:2px solid #333; vertical-align:middle; }
+.l12-dot.on { background:#9b1c1c; border-color:#9b1c1c; color:#fff; }
+.l12-dot.gr { background:#ccc; border-color:#ccc; color:#fff; }
+.l12-dot.ghost { border:2px dashed #ccc; }
+.l12-num { font-size:40px; font-weight:800; }
+</style></head><body>
+<h1>EEF<span class="en"></span></h1>
+<div class="l12-sub" style="left:56px;top:108px;width:1170px">失败可能只来自最后几步的错误。</div><div class="fig" style="left:40px;top:195px;width:700px"><img src="img/p49_40_218_788_639.png"></div><div class="note" style="left:780px;top:200px;width:460px;font-size:21px;line-height:1.5">以前的方法把失败运行里的每个动作都当作负例。</div><div class="note" style="left:780px;top:300px;width:460px;font-size:15px;color:#333">图 1 大意：τₑ = [s₀, s₁, …] 是专家（GPT-4）在一个有挑战的子任务 s₀ 上的失败轨迹，R(τₑ) = 0。整体失败，但 τₑ 里有能用来训练智能体 π_θ 的部分见解。为了找出有益的动作，EEF 每隔 l 步从专家的状态出发做模拟，得到 τ_s₀、τ_sₗ……发现某些专家动作能让智能体从失败的状态 s₀、s₂ₗ 走到表现好的状态 sₗ、s₃ₗ。<br>图例：⇒ 专家轨迹；～ 智能体模拟；R=1 绿、R=0 红。</div><div class="src">来源：Lan et al., EEF (2025)</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p49</div><div class="pageno">49</div>
+</body></html>

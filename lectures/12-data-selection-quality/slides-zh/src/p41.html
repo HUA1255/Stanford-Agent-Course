@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l12-tab { position:absolute; border-collapse:collapse; }
+.l12-tab th, .l12-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l12-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l12-box { position:absolute; border:2px solid #888; background:#eee; text-align:left;
+           display:flex; flex-direction:column; justify-content:center; line-height:1.4; padding:12px 18px; }
+.l12-cbox { position:absolute; border:2px solid #888; background:#eee; text-align:center;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l12-code { position:absolute; background:#f0f0f0; color:#222; padding:18px 22px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:16px; line-height:1.55; white-space:pre; }
+.l12-sub { position:absolute; font-size:22px; line-height:1.5; color:#555; }
+.l12-dot { display:inline-block; width:34px; height:34px; border-radius:17px; margin-right:6px; text-align:center;
+           line-height:30px; font-size:14px; border:2px solid #333; vertical-align:middle; }
+.l12-dot.on { background:#9b1c1c; border-color:#9b1c1c; color:#fff; }
+.l12-dot.gr { background:#ccc; border-color:#ccc; color:#fff; }
+.l12-dot.ghost { border:2px dashed #ccc; }
+.l12-num { font-size:40px; font-weight:800; }
+</style></head><body>
+<h1>The Verification Horizon<span class="en"></span></h1>
+<div class="l12-sub" style="left:56px;top:108px;width:1170px">解决办法：监控轨迹。劫持几乎消失，干净的表现上升（三个 SWE-bench 变体的平均）。</div><div class="l12-box" style="left:40px;top:210px;width:420px;height:150px;font-size:20px;"><span class='l12-num'>28.57% → 0.56%</span><span style='color:#555'>劫持得来的解决率</span></div><div class="l12-box" style="left:40px;top:385px;width:420px;height:150px;font-size:20px;border-color:#9b1c1c;"><span class='l12-num' style='color:#9b1c1c'>40.22% → 60.53%</span><span style='color:#555'>干净的解决率</span></div><div class="fig" style="left:500px;top:205px;width:740px"><img src="img/p41_515_300_1240_560.png"></div><div class="note" style="left:500px;top:480px;width:740px;font-size:14px;color:#333">表 3：劫持监控抑制了奖励劫持，提高了干净的解决率。在三个 SWE-Bench 变体上比较不加监控的基线（Base）和加监控（+Mon.）。「干净解决率」把劫持得来的解法算作错误；「劫持率」和「劫持解决率」分别统计尝试过的和成功的作弊。Δ 是百分点的绝对变化。</div><div class="src">来源：Qwen Team, The Verification Horizon (2026)</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p41</div><div class="pageno">41</div>
+</body></html>

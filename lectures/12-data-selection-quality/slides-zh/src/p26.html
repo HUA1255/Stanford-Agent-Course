@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l12-tab { position:absolute; border-collapse:collapse; }
+.l12-tab th, .l12-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l12-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l12-box { position:absolute; border:2px solid #888; background:#eee; text-align:left;
+           display:flex; flex-direction:column; justify-content:center; line-height:1.4; padding:12px 18px; }
+.l12-cbox { position:absolute; border:2px solid #888; background:#eee; text-align:center;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l12-code { position:absolute; background:#f0f0f0; color:#222; padding:18px 22px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:16px; line-height:1.55; white-space:pre; }
+.l12-sub { position:absolute; font-size:22px; line-height:1.5; color:#555; }
+.l12-dot { display:inline-block; width:34px; height:34px; border-radius:17px; margin-right:6px; text-align:center;
+           line-height:30px; font-size:14px; border:2px solid #333; vertical-align:middle; }
+.l12-dot.on { background:#9b1c1c; border-color:#9b1c1c; color:#fff; }
+.l12-dot.gr { background:#ccc; border-color:#ccc; color:#fff; }
+.l12-dot.ghost { border:2px dashed #ccc; }
+.l12-num { font-size:40px; font-weight:800; }
+</style></head><body>
+<h1>DAPO<span class="en"></span></h1>
+<div class="l12-sub" style="left:56px;top:108px;width:1170px">更糟的是：模型越来越强，全对的提示词越来越多。</div><div class="fig" style="left:40px;top:195px;width:600px"><img src="img/p26_55_230_660_620.png"></div><div class="note" style="left:690px;top:200px;width:540px;font-size:20px"><b>纵轴统计的是什么</b></div><div class="note" style="left:690px;top:240px;width:540px;"><span class="l12-dot on">1</span><span class="l12-dot on">1</span><span class="l12-dot on">1</span><span class="l12-dot on">1</span><span class="l12-dot on">1</span><span class="l12-dot on">1</span><span class="l12-dot on">1</span><span class="l12-dot on">1</span></div><div class="note" style="left:690px;top:290px;width:540px;font-size:18px;color:#555">accuracy = 1：每次 rollout 都正确</div><div class="note" style="left:690px;top:340px;width:540px;font-size:20px;line-height:1.55">这类提示词的梯度为零（见上一页）。它们占比越高，每个批次里模型能学的提示词就越少。</div><div class="note" style="left:690px;top:470px;width:540px;font-size:16px;color:#333">图：横轴是训练步数（0–约 9,000），纵轴是 avg@32 = 100% 的样本占比，从 0 升到约 0.6。</div><div class="src">来源：Yu et al., DAPO (2025)</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p26</div><div class="pageno">26</div>
+</body></html>

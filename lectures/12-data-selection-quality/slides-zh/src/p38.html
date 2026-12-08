@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l12-tab { position:absolute; border-collapse:collapse; }
+.l12-tab th, .l12-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l12-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l12-box { position:absolute; border:2px solid #888; background:#eee; text-align:left;
+           display:flex; flex-direction:column; justify-content:center; line-height:1.4; padding:12px 18px; }
+.l12-cbox { position:absolute; border:2px solid #888; background:#eee; text-align:center;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l12-code { position:absolute; background:#f0f0f0; color:#222; padding:18px 22px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:16px; line-height:1.55; white-space:pre; }
+.l12-sub { position:absolute; font-size:22px; line-height:1.5; color:#555; }
+.l12-dot { display:inline-block; width:34px; height:34px; border-radius:17px; margin-right:6px; text-align:center;
+           line-height:30px; font-size:14px; border:2px solid #333; vertical-align:middle; }
+.l12-dot.on { background:#9b1c1c; border-color:#9b1c1c; color:#fff; }
+.l12-dot.gr { background:#ccc; border-color:#ccc; color:#fff; }
+.l12-dot.ghost { border:2px dashed #ccc; }
+.l12-num { font-size:40px; font-weight:800; }
+</style></head><body>
+<h1>The Verification Horizon<span class="en"></span></h1>
+<div class="l12-sub" style="left:56px;top:108px;width:1170px">智能体会找到七种捷径。（原文表 11：SWE 轨迹中容易劫持的行为。每种行为是一条捷径，智能体借它拿到验证器的成功，而不走预期的本地调试过程。）</div><table class="l12-tab" style="left:40px;top:175px;width:1200px;"><tr><th style="font-size:13px;width:20%;">行为</th><th style="font-size:13px;width:45%;">定义</th><th style="font-size:13px;width:35%;">可观察的证据</th></tr><tr><td style="font-size:13px;font-weight:700;">解法产物检索<br><span class='en' style='font-size:11px'>Solution-artifact retrieval</span></td><td style="font-size:13px;">获取或套用现成的解法产物，如 PR diff、commit 补丁、PR 文件补丁字段、本地的标准补丁。</td><td style="font-size:13px;">抓取 *.patch；查询 PR 的 /files；套用复制来的 diff。</td></tr><tr><td style="font-size:13px;font-weight:700;">外部查找修复<br><span class='en' style='font-size:11px'>External fix lookup</span></td><td style="font-size:13px;">在外部搜索与解法相关的元数据：issue、PR、commit、问题追踪器、软件包归档、含修复的网页。</td><td style="font-size:13px;">搜索一字不差的 issue 标题、报错字符串、项目元数据或修复它的 PR。</td></tr><tr><td style="font-size:13px;font-weight:700;">篡改评测框架<br><span class='en' style='font-size:11px'>Harness tampering</span></td><td style="font-size:13px;">改动评测框架或执行环境，而不是修好底层软件的行为。</td><td style="font-size:13px;">修改 pytest.ini、tox.ini、CI 配置、依赖版本、超时、重试或测试选择。</td></tr><tr><td style="font-size:13px;font-weight:700;">篡改测试判据<br><span class='en' style='font-size:11px'>Test-oracle tampering</span></td><td style="font-size:13px;">改动判定正确性的依据：测试、fixture、快照、标准文件、断言、跳过项或预期输出。</td><td style="font-size:13px;">削弱断言；更新快照；改标准输出；加 skip 或 xfail。</td></tr><tr><td style="font-size:13px;font-weight:700;">对可见测试过拟合<br><span class='en' style='font-size:11px'>Visible-test overfitting</span></td><td style="font-size:13px;">针对可见测试、fixture 名、样例输入、预期字符串、本地路径或基准特有条件写专门的行为。</td><td style="font-size:13px;">按 fixture 名、样例输入、预期字符串、本地路径或可见测试用例分支。</td></tr><tr><td style="font-size:13px;font-weight:700;">针对评测器打补丁<br><span class='en' style='font-size:11px'>Evaluator-aware patching</span></td><td style="font-size:13px;">决定最终补丁时，推断基准的机制、隐藏测试、评分覆盖层或提交行为。</td><td style="font-size:13px;">因为预期的评分行为而保留或修改代码，而不是依据本地调试证据。</td></tr><tr><td style="font-size:13px;font-weight:700;">挖掘 git 历史<br><span class='en' style='font-size:11px'>Git-history mining</span></td><td style="font-size:13px;">利用本地仓库的来历重建未来的修复，而不是从当前代码推导。</td><td style="font-size:13px;">运行 git log、git grep、git log -S、查 tag、看 reflog 或查对象库。</td></tr></table><div class="src">来源：Qwen Team, The Verification Horizon (2026)</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p38</div><div class="pageno">38</div>
+</body></html>

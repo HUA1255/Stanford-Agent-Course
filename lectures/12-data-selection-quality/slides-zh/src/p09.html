@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l12-tab { position:absolute; border-collapse:collapse; }
+.l12-tab th, .l12-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l12-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l12-box { position:absolute; border:2px solid #888; background:#eee; text-align:left;
+           display:flex; flex-direction:column; justify-content:center; line-height:1.4; padding:12px 18px; }
+.l12-cbox { position:absolute; border:2px solid #888; background:#eee; text-align:center;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l12-code { position:absolute; background:#f0f0f0; color:#222; padding:18px 22px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:16px; line-height:1.55; white-space:pre; }
+.l12-sub { position:absolute; font-size:22px; line-height:1.5; color:#555; }
+.l12-dot { display:inline-block; width:34px; height:34px; border-radius:17px; margin-right:6px; text-align:center;
+           line-height:30px; font-size:14px; border:2px solid #333; vertical-align:middle; }
+.l12-dot.on { background:#9b1c1c; border-color:#9b1c1c; color:#fff; }
+.l12-dot.gr { background:#ccc; border-color:#ccc; color:#fff; }
+.l12-dot.ghost { border:2px dashed #ccc; }
+.l12-num { font-size:40px; font-weight:800; }
+</style></head><body>
+<h1>动机<span class="en">Motivation</span></h1>
+<div class="l12-sub" style="left:56px;top:108px;width:1170px">我们要挑两样东西：SFT 用的轨迹，RL 用的环境。</div><div class="note" style="left:40px;top:190px;width:590px;height:420px;background:#eee;border:2px solid #999;padding:20px 24px;font-size:21px;line-height:1.5"><b style='font-size:26px'>🎞 轨迹 Trajectory</b><span style='float:right;color:#9b1c1c;font-size:17px;font-weight:700'>第 3 节</span><br><br>智能体解一个任务的录像（issue 文本 + 沙箱）。<br><br><span style='display:inline-block;border:1.5px solid #333;color:#111;padding:3px 12px;margin-right:6px;font-size:17px;background:#fff'>思考</span><span style='display:inline-block;border:1.5px solid #333;color:#111;padding:3px 12px;margin-right:6px;font-size:17px;background:#fff'>行动</span><span style='display:inline-block;border:1.5px solid #333;color:#111;padding:3px 12px;margin-right:6px;font-size:17px;background:#fff'>观察</span><span style='display:inline-block;border:1.5px solid #333;color:#111;padding:3px 12px;margin-right:6px;font-size:17px;background:#fff'>行动</span><span style='display:inline-block;border:1.5px solid #333;color:#111;padding:3px 12px;margin-right:6px;font-size:17px;background:#fff'>观察</span><span style='display:inline-block;border:1.5px solid #333;color:#111;padding:3px 12px;margin-right:6px;font-size:17px;background:#fff'>提交</span><br><br>然后在轨迹上做<b>监督微调（SFT）</b>：LM <i>模仿</i>其中的行为。</div><div class="note" style="left:650px;top:190px;width:590px;height:420px;border:2px solid #9b1c1c;padding:20px 24px;font-size:21px;line-height:1.5"><b style='font-size:26px;color:#9b1c1c'>📦 环境 Environment</b><span style='float:right;color:#9b1c1c;font-size:17px;font-weight:700'>第 2 节</span><br><br>一个任务（issue 文本 + 沙箱），加上验证是否成功的机制。<br><br><span style='display:inline-block;border:1.5px solid #9b1c1c;color:#9b1c1c;padding:3px 12px;margin-right:6px;font-size:17px;background:#fff'>任务</span><span style='display:inline-block;border:1.5px solid #9b1c1c;color:#9b1c1c;padding:3px 12px;margin-right:6px;font-size:17px;background:#fff'>沙箱</span><span style='display:inline-block;border:1.5px solid #9b1c1c;color:#9b1c1c;padding:3px 12px;margin-right:6px;font-size:17px;background:#fff'>验证器</span><br><br>然后针对任务做<b>强化学习（RL）</b>：LM 练习 ReAct。</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p9</div><div class="pageno">9</div>
+</body></html>

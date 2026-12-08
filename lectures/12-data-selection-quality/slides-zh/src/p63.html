@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l12-tab { position:absolute; border-collapse:collapse; }
+.l12-tab th, .l12-tab td { border-bottom:1px solid #ccc; padding:6px 10px; font-size:18px; line-height:1.35; text-align:left; vertical-align:top; }
+.l12-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l12-box { position:absolute; border:2px solid #888; background:#eee; text-align:left;
+           display:flex; flex-direction:column; justify-content:center; line-height:1.4; padding:12px 18px; }
+.l12-cbox { position:absolute; border:2px solid #888; background:#eee; text-align:center;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l12-code { position:absolute; background:#f0f0f0; color:#222; padding:18px 22px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:16px; line-height:1.55; white-space:pre; }
+.l12-sub { position:absolute; font-size:22px; line-height:1.5; color:#555; }
+.l12-dot { display:inline-block; width:34px; height:34px; border-radius:17px; margin-right:6px; text-align:center;
+           line-height:30px; font-size:14px; border:2px solid #333; vertical-align:middle; }
+.l12-dot.on { background:#9b1c1c; border-color:#9b1c1c; color:#fff; }
+.l12-dot.gr { background:#ccc; border-color:#ccc; color:#fff; }
+.l12-dot.ghost { border:2px dashed #ccc; }
+.l12-num { font-size:40px; font-weight:800; }
+</style></head><body>
+<h1>AgentRefine<span class="en"></span></h1>
+<div class="l12-sub" style="left:56px;top:108px;width:1170px">合成多样的环境，再训练模型修正自己的错误。</div><div class="fig" style="left:291px;top:195px;width:697px"><img src="img/p63_174_218_1106_639.png"></div><div class="note" style="left:50px;top:519px;width:1180px;font-size:15px"><p><b>数据构造</b>：从人设库出发生成脚本（环境设定、可用动作、目标）→ LLM 生成轨迹 → 规则检查动作和质量 → 不合格就重新生成脚本或轨迹；保留「先出错、再改正」的轮次（错误–修正轮次太少的不要）。</p><p><b>改进微调</b>：把玩家的思考和动作转成助手回复；<b>错误损失掩码</b>：出错的那一步不计入损失，改正后的步骤计入损失。</p></div><div class="src">来源：Fu et al., AgentRefine (ICLR 2025)</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p63</div><div class="pageno">63</div>
+</body></html>
