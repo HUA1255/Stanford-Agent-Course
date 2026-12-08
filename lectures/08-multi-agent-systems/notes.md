@@ -166,6 +166,9 @@ Kim et al. 的对比表：去中心化在他们的评测里用多数投票聚合
 
 **用哪种架构取决于任务**：Finance Agent（读金融报告、回答统计问题）上四种 MAS 都比单智能体好（+57% 到 +81%），可能是因为能跨文档综合；PlanCraft（规划并执行代码）上四种 MAS 都更差（−39% 到 −70%），单智能体能保持更连贯的上下文。
 
+![p23 图解：怎么读箱线图和顶部百分比、16 个相对变化放在一张图里、为什么 Finance Agent 和 PlanCraft 结果相反](diagrams/architecture-by-task.png)
+[交互版图解（HTML）](diagrams/architecture-by-task.html)
+
 ![幻灯片 p24（中文）](slides-zh/p24.jpg)
 [英文原图 p24](slides/p24.jpg)
 
