@@ -9,6 +9,8 @@ CS329Z 有 2 次作业，课程最后有 Final Project（2026-12-09 Demo Day）�
 
 ## HW1：构建智能体框架
 
+图解：[diagrams/hw1.html](diagrams/hw1.html)（两部分怎么接起来 · 一次 send 的循环 · 118 分构成）
+
 背景是虚构的能源公司 Cardinal Energy，素材是它的邮件存档和内部文档。代码都写在 `cs329z_hw1/` 里，测试只通过 `cs329z_hw1/adapters.py` 调用。测试分两种：确定性测试（不调模型）和 live 测试（调真实模型，花钱）。
 
 **第 1 部分：LLM 流水线**

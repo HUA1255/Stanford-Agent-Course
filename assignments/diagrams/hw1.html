@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>HW1 图解：从流水线到智能体</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: #1f2328;
+    font: 14px/1.5 -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
+  .figure { width: 1080px; margin: 0 auto; padding: 22px 20px 20px; }
+  h1 { font-size: 22px; margin: 0 0 14px; }
+  h2 { font-size: 15px; margin: 22px 0 8px; color: #57606a; font-weight: 600; }
+  svg { display: block; }
+  .legend { display: flex; gap: 18px; font-size: 13px; margin: 0 0 4px; }
+  .legend i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 5px; border: 1px solid #8c959f; }
+  .src { margin-top: 14px; font-size: 11.5px; color: #8c959f; }
+  .src a { color: #8c959f; }
+</style>
+</head>
+<body>
+<div class="figure">
+  <h1>HW1 图解：先搭流水线，再把它们变成智能体的工具</h1>
+
+  <!-- ================= ① 两部分怎么接起来 ================= -->
+  <h2>① 两部分怎么接起来（圈号 = 题号）</h2>
+  <svg width="1040" height="320" viewBox="0 0 1040 320" font-family="-apple-system, PingFang SC, sans-serif" font-size="13">
+    <defs>
+      <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#57606a"/></marker>
+      <marker id="a1b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#3f74c9"/></marker>
+    </defs>
+
+    <!-- 数据：邮件 -->
+    <path d="M20,48 v64 a80,14 0 0 0 160,0 v-64" fill="#fff8e6" stroke="#bf8700" stroke-width="1.5"/>
+    <ellipse cx="100" cy="48" rx="80" ry="14" fill="#fff1c7" stroke="#bf8700" stroke-width="1.5"/>
+    <text x="100" y="88" text-anchor="middle" font-weight="700">邮件存档</text>
+    <text x="100" y="108" text-anchor="middle" fill="#57606a" font-size="12">26,278 封 · 真实</text>
+    <text x="100" y="24" text-anchor="middle" fill="#8c959f" font-size="11.5">Enron 2001 + 埋入的 needles</text>
+
+    <!-- 数据：文档 -->
+    <path d="M20,188 v64 a80,14 0 0 0 160,0 v-64" fill="#fff8e6" stroke="#bf8700" stroke-width="1.5"/>
+    <ellipse cx="100" cy="188" rx="80" ry="14" fill="#fff1c7" stroke="#bf8700" stroke-width="1.5"/>
+    <text x="100" y="228" text-anchor="middle" font-weight="700">公司文档</text>
+    <text x="100" y="248" text-anchor="middle" fill="#57606a" font-size="12">24 份 · 虚构</text>
+    <text x="100" y="164" text-anchor="middle" fill="#8c959f" font-size="11.5">Cardinal Energy · 有政策被新公告取代</text>
+
+    <line x1="182" y1="90" x2="246" y2="90" stroke="#57606a" stroke-width="1.6" marker-end="url(#a1)"/>
+
+    <!-- 第 1 部分 -->
+    <rect x="250" y="14" width="280" height="270" rx="12" fill="#eef4fc" stroke="#8fb2e6" stroke-width="1.5"/>
+    <text x="268" y="40" font-size="15" font-weight="700">第 1 部分 · 流水线</text>
+    <text x="512" y="40" text-anchor="end" fill="#57606a" font-size="12">代码定路线</text>
+    <g font-size="13.5">
+      <rect x="270" y="58" width="240" height="44" rx="8" fill="#fff" stroke="#8fb2e6"/>
+      <text x="286" y="85" font-weight="700">① 分优先级</text><text x="494" y="85" text-anchor="end" fill="#57606a" font-size="12">1 次调用</text>
+      <rect x="270" y="112" width="240" height="44" rx="8" fill="#fff" stroke="#8fb2e6"/>
+      <text x="286" y="139" font-weight="700">② 每日摘要</text><text x="494" y="139" text-anchor="end" fill="#57606a" font-size="12">多次调用 · ≤300 词</text>
+      <rect x="270" y="166" width="240" height="44" rx="8" fill="#fff" stroke="#8fb2e6"/>
+      <text x="286" y="193" font-weight="700">③ BM25</text><text x="494" y="193" text-anchor="end" fill="#57606a" font-size="12">0 次调用 · 手写倒排</text>
+      <rect x="270" y="220" width="240" height="44" rx="8" fill="#fff" stroke="#8fb2e6"/>
+      <text x="286" y="247" font-weight="700">④ 多跳问答</text><text x="494" y="247" text-anchor="end" fill="#57606a" font-size="12">检索 ≤3 跳</text>
+    </g>
+    <!-- ③ 供 ④ 用 -->
+    <path d="M512,188 q14,0 14,15 v20 q0,15 -14,15" fill="none" stroke="#3f74c9" stroke-width="1.4" marker-end="url(#a1b)"/>
+
+    <!-- 包装成工具 -->
+    <line x1="532" y1="150" x2="618" y2="150" stroke="#3f74c9" stroke-width="2.4" marker-end="url(#a1b)"/>
+    <text x="575" y="140" text-anchor="middle" fill="#3f74c9" font-weight="700" font-size="12.5">包装成工具</text>
+
+    <!-- 第 2 部分 -->
+    <rect x="622" y="14" width="414" height="270" rx="12" fill="#f2fbf4" stroke="#4ac26b" stroke-width="1.5"/>
+    <text x="640" y="40" font-size="15" font-weight="700">第 2 部分 · Cardinal 智能体</text>
+    <text x="1018" y="40" text-anchor="end" fill="#57606a" font-size="12">模型定路线</text>
+
+    <!-- 用户 -->
+    <circle cx="690" cy="76" r="9" fill="#57606a"/>
+    <path d="M672,104 q18,-24 36,0" fill="#57606a"/>
+    <text x="690" y="124" text-anchor="middle" font-size="12" fill="#57606a">员工 / 模拟用户 ⑮</text>
+    <line x1="690" y1="130" x2="690" y2="160" stroke="#57606a" stroke-width="1.6" marker-end="url(#a1)"/>
+
+    <!-- 循环 -->
+    <rect x="638" y="164" width="104" height="58" rx="29" fill="#1a7f37"/>
+    <text x="690" y="190" text-anchor="middle" fill="#fff" font-weight="700">循环 ⑦</text>
+    <text x="690" y="208" text-anchor="middle" fill="#d2f4dc" font-size="11.5">注册表⑤ 协议⑥</text>
+    <path d="M742,193 h18" stroke="#1a7f37" stroke-width="2"/>
+    <path d="M760,73 v184" stroke="#1a7f37" stroke-width="2" fill="none"/>
+    <text x="690" y="250" text-anchor="middle" fill="#57606a" font-size="11.5">10 个工具 ⑧</text>
+
+    <!-- 工具 -->
+    <g id="tools" font-size="12.5"></g>
+
+    <!-- 文档 → 文档检索 -->
+    <path d="M100,268 V306 H837 V280" fill="none" stroke="#57606a" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#a1)"/>
+    <text x="400" y="300" text-anchor="middle" fill="#57606a" font-size="12">第 2 部分新建索引 ⑨</text>
+  </svg>
+
+  <!-- ================= ② 一次 send ================= -->
+  <h2>② 用户发一条消息后，循环里发生什么</h2>
+  <svg width="1040" height="350" viewBox="0 0 1040 350" font-family="-apple-system, PingFang SC, sans-serif" font-size="13.5">
+    <defs>
+      <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#57606a"/></marker>
+      <marker id="a2g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1a7f37"/></marker>
+      <marker id="a2r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#cf222e"/></marker>
+    </defs>
+
+    <!-- 上排 -->
+    <g id="toprow"></g>
+    <!-- 判断 -->
+    <path d="M795,30 L855,65 L795,100 L735,65 z" fill="#fff8e6" stroke="#bf8700" stroke-width="1.5"/>
+    <text x="795" y="70" text-anchor="middle" font-weight="700">有调用？</text>
+    <line x1="855" y1="65" x2="896" y2="65" stroke="#1a7f37" stroke-width="1.8" marker-end="url(#a2g)"/>
+    <text x="874" y="56" text-anchor="middle" fill="#1a7f37" font-size="12">否</text>
+    <rect x="900" y="40" width="130" height="50" rx="8" fill="#1a7f37"/>
+    <text x="965" y="70" text-anchor="middle" fill="#fff" font-weight="700">最终回答</text>
+
+    <line x1="795" y1="100" x2="795" y2="186" stroke="#57606a" stroke-width="1.8" marker-end="url(#a2)"/>
+    <text x="808" y="146" fill="#57606a" font-size="12">是</text>
+
+    <!-- 下排 -->
+    <g id="botrow"></g>
+
+    <!-- 回到上排 -->
+    <line x1="215" y1="188" x2="215" y2="96" stroke="#57606a" stroke-width="1.8" marker-end="url(#a2)"/>
+    <text x="226" y="148" fill="#57606a" font-size="12">下一轮</text>
+
+    <!-- 拒绝 / 出错总线 -->
+    <path d="M795,240 V276 M650,240 V276 M505,240 V276" stroke="#cf222e" stroke-width="1.5" stroke-dasharray="5 4"/>
+    <path d="M795,276 H215 V244" fill="none" stroke="#cf222e" stroke-width="1.5" stroke-dasharray="5 4" marker-end="url(#a2r)"/>
+    <text x="505" y="294" text-anchor="middle" fill="#cf222e" font-size="12.5">不执行，把原因回传给模型</text>
+
+    <!-- 结束状态 -->
+    <text x="10" y="334" fill="#57606a" font-size="12.5">4 种结束 ⑦：</text>
+    <g font-size="12.5">
+      <rect x="96" y="316" width="76" height="26" rx="13" fill="#1a7f37"/><text x="134" y="334" text-anchor="middle" fill="#fff">done</text>
+      <rect x="182" y="316" width="104" height="26" rx="13" fill="#eaeef2" stroke="#8c959f"/><text x="234" y="334" text-anchor="middle">max_turns</text>
+      <rect x="296" y="316" width="118" height="26" rx="13" fill="#eaeef2" stroke="#8c959f"/><text x="355" y="334" text-anchor="middle">token_budget</text>
+      <rect x="424" y="316" width="132" height="26" rx="13" fill="#ffebe9" stroke="#cf222e"/><text x="490" y="334" text-anchor="middle">malformed ×3</text>
+    </g>
+    <text x="1030" y="334" text-anchor="end" fill="#57606a" font-size="12.5">记录（transcript）只追加，从不删</text>
+  </svg>
+
+  <!-- ================= ③ 分数 ================= -->
+  <h2>③ 118 分从哪来</h2>
+  <div class="legend">
+    <span><i style="background:#3f74c9"></i>确定性测试 48 · 不花钱</span>
+    <span><i style="background:#8fb2e6"></i>live 测试 40 · 调真实模型</span>
+    <span><i style="background:#e3a33b"></i>书面 30</span>
+  </div>
+  <svg id="score" width="1040" height="290" viewBox="0 0 1040 290" font-family="-apple-system, PingFang SC, sans-serif" font-size="12.5"></svg>
+
+  <div class="src">来源：<a href="../assignment1-harness/cs329z_assignment1_harness.pdf">cs329z_assignment1_harness.pdf</a>；中文全文见 <a href="../hw1-handout-zh.md">hw1-handout-zh.md</a></div>
+</div>
+
+<script>
+const NS = "http://www.w3.org/2000/svg";
+function el(parent, tag, attrs, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  parent.appendChild(e);
+  return e;
+}
+
+/* ① 工具 */
+(function () {
+  const g = document.getElementById("tools");
+  const tools = [
+    ["search_emails", "blue"], ["read_doc ⑨", ""],
+    ["read_email", "blue"], ["run_terminal ⑩", "red"],
+    ["email_qa", "blue"], ["remember ⑫", ""],
+    ["daily_digest", "blue"], ["recall ⑫", ""],
+    ["search_docs ⑨", ""], ["ask_user ⑬", ""],
+  ];
+  tools.forEach(([name, kind], i) => {
+    const col = i % 2, row = Math.floor(i / 2);
+    const x = 776 + col * 130, y = 56 + row * 46;
+    el(g, "path", { d: `M760,${y + 17} h16`, stroke: "#1a7f37", "stroke-width": 1.6 });
+    el(g, "rect", { x, y, width: 122, height: 34, rx: 6,
+      fill: kind === "blue" ? "#eef4fc" : "#fff",
+      stroke: kind === "blue" ? "#3f74c9" : kind === "red" ? "#cf222e" : "#4ac26b",
+      "stroke-width": kind === "red" ? 2 : 1.3 });
+    el(g, "text", { x: x + 61, y: y + 22, "text-anchor": "middle",
+      "font-family": "ui-monospace, Menlo, monospace", "font-size": 11.5 }, name);
+  });
+  el(g, "text", { x: 1030, y: 296, "text-anchor": "end", fill: "#cf222e", "font-size": 11.5 }, "红框 = 唯一会改东西的工具");
+})();
+
+/* ② 上下两排 */
+(function () {
+  const top = document.getElementById("toprow");
+  const T = [
+    ["用户消息", "", "#fff", "#57606a", "#1f2328"],
+    ["插话检查", "⑬ 引导", "#fff", "#57606a", "#1f2328"],
+    ["压到预算内", "⑪ 压缩", "#fff", "#57606a", "#1f2328"],
+    ["LM", "消息进 · 字符串出", "#24292f", "#24292f", "#fff"],
+    ["解析调用", "⑥ 自定格式", "#fff", "#57606a", "#1f2328"],
+  ];
+  T.forEach(([t, s, fill, stroke, color], i) => {
+    const x = 10 + i * 145;
+    el(top, "rect", { x, y: 40, width: 120, height: 50, rx: 8, fill, stroke, "stroke-width": 1.4 });
+    el(top, "text", { x: x + 60, y: s ? 61 : 70, "text-anchor": "middle", "font-weight": 700, fill: color }, t);
+    if (s) el(top, "text", { x: x + 60, y: 80, "text-anchor": "middle", "font-size": 11.5, fill: color === "#fff" ? "#d0d7de" : "#57606a" }, s);
+    const nx = i < 4 ? x + 145 : 735;
+    el(top, "line", { x1: x + 120, y1: 65, x2: nx - 3, y2: 65, stroke: "#57606a", "stroke-width": 1.8, "marker-end": "url(#a2)" });
+  });
+
+  const bot = document.getElementById("botrow");
+  const B = [
+    [735, "校验参数", "⑤ 注册表", "#fff", "#57606a"],
+    [590, "拒绝规则", "⑭ 正则匹配", "#fff", "#cf222e"],
+    [445, "用户批准", "⑬ 仅 confirm + 写操作", "#fff", "#bf8700"],
+    [300, "执行工具", "⑩ 命令进沙箱", "#fff", "#57606a"],
+    [155, "结果原样回传", "⑦ 下次调用必须可见", "#fff", "#57606a"],
+  ];
+  B.forEach(([x, t, s, fill, stroke], i) => {
+    el(bot, "rect", { x, y: 190, width: 120, height: 50, rx: 8, fill, stroke, "stroke-width": 1.5 });
+    el(bot, "text", { x: x + 60, y: 211, "text-anchor": "middle", "font-weight": 700 }, t);
+    el(bot, "text", { x: x + 60, y: 230, "text-anchor": "middle", "font-size": 11, fill: "#57606a" }, s);
+    if (i < B.length - 1) el(bot, "line", { x1: x, y1: 215, x2: B[i + 1][0] + 123, y2: 215, stroke: "#57606a", "stroke-width": 1.8, "marker-end": "url(#a2)" });
+  });
+  // 注入提示
+  el(bot, "text", { x: 650, y: 174, "text-anchor": "middle", fill: "#cf222e", "font-size": 11.5 }, "工具结果里的指令不能改模式和规则");
+})();
+
+/* ③ 分数柱 */
+(function () {
+  const svg = document.getElementById("score");
+  const D = [
+    ["①", "优先级", 1, 2, 0], ["②", "摘要", 1, 3, 0], ["③", "BM25", 8, 0, 0], ["④", "问答", 2, 6, 0],
+    ["⑤", "注册表", 3, 0, 0], ["⑥", "协议", 2, 2, 0], ["⑦", "循环", 8, 0, 0], ["⑧", "工具集", 2, 0, 0],
+    ["⑨", "文档检索", 2, 3, 0], ["⑩", "终端", 2, 4, 0], ["⑪", "压缩", 5, 3, 0], ["⑫", "记忆", 3, 5, 0],
+    ["⑬", "交互", 7, 0, 0], ["⑭", "护栏", 2, 2, 0], ["⑮", "模拟评测", 0, 10, 0],
+    ["⑯", "实测记录", 0, 0, 10], ["⑰", "设计备忘录", 0, 0, 20],
+  ];
+  const base = 230, unit = 9, w = 40, step = 59, x0 = 22;
+  const bands = [[0, 4, "第 1 部分", "#eef4fc"], [4, 15, "第 2 部分", "#f2fbf4"], [15, 17, "书面", "#fff4e0"]];
+  bands.forEach(([a, b, t, c]) => {
+    el(svg, "rect", { x: x0 + a * step - 9, y: 8, width: (b - a) * step - 2, height: 274, rx: 8, fill: c });
+    el(svg, "text", { x: x0 + a * step + 1, y: 26, fill: "#57606a", "font-weight": 600 }, t);
+  });
+  el(svg, "line", { x1: 10, y1: base, x2: 1030, y2: base, stroke: "#8c959f" });
+  D.forEach(([n, name, det, live, wr], i) => {
+    const x = x0 + i * step;
+    let y = base;
+    [[det, "#3f74c9"], [live, "#8fb2e6"], [wr, "#e3a33b"]].forEach(([v, c]) => {
+      if (!v) return;
+      y -= v * unit;
+      el(svg, "rect", { x, y, width: w, height: v * unit, fill: c });
+    });
+    el(svg, "text", { x: x + w / 2, y: y - 6, "text-anchor": "middle", "font-weight": 700, "font-size": 13 }, det + live + wr);
+    el(svg, "text", { x: x + w / 2, y: base + 18, "text-anchor": "middle", "font-size": 14 }, n);
+    el(svg, "text", { x: x + w / 2, y: base + 36, "text-anchor": "middle", fill: "#57606a", "font-size": name.length > 4 ? 10.5 : 12 }, name);
+  });
+  el(svg, "text", { x: x0 + 14 * step + w / 2, y: 92, "text-anchor": "middle", fill: "#57606a", "font-size": 11 }, "20 段对话");
+  el(svg, "text", { x: x0 + 14 * step + w / 2, y: 106, "text-anchor": "middle", fill: "#57606a", "font-size": 11 }, "≥16 满分");
+})();
+</script>
+</body>
+</html>
