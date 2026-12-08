@@ -2,178 +2,181 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<title>用哪种架构取决于任务：p23 箱线图图解</title>
+<title>用哪种架构取决于任务：p23 图解</title>
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; background: #fff; color: #1f2328;
-    font: 14px/1.6 -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
+    font: 14px/1.5 -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
   .figure { width: 1080px; margin: 0 auto; padding: 22px 20px 20px; }
-  h1 { font-size: 21px; margin: 0 0 2px; }
-  .sub { color: #59636e; margin: 0; }
-  h2 { font-size: 16px; margin: 24px 0 8px; }
-  h2 span { font-weight: 400; color: #59636e; font-size: 13px; margin-left: 6px; }
+  h1 { font-size: 22px; margin: 0 0 14px; }
+  h2 { font-size: 15px; margin: 22px 0 6px; color: #57606a; font-weight: 600; }
   svg { display: block; }
-  .legend { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 13px; margin: 4px 0 6px; }
-  .legend i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 6px; border: 1px solid #8c959f; }
-  .two { display: grid; grid-template-columns: 440px 1fr; gap: 24px; align-items: start; }
-  .card { border: 1px solid #d0d7de; border-radius: 8px; padding: 10px 14px; background: #f6f8fa; font-size: 13.5px; }
-  .card b { color: #0550ae; }
-  .formula { font: 15px ui-monospace, Menlo, monospace; background: #fff; border: 1px solid #d0d7de; border-radius: 6px; padding: 6px 10px; margin: 6px 0; display: inline-block; }
-  table { border-collapse: collapse; width: 100%; font-size: 13.5px; }
-  th, td { border: 1px solid #d0d7de; padding: 6px 10px; text-align: left; vertical-align: top; }
-  th { background: #f6f8fa; }
-  td.good { background: #dafbe1; }
-  td.bad { background: #ffebe9; }
-  td.mid { background: #fff8c5; }
-  .tag { display: inline-block; font-size: 12px; border-radius: 10px; padding: 0 8px; font-weight: 600; }
-  .tag.g { background: #dafbe1; color: #116329; border: 1px solid #4ac26b; }
-  .tag.r { background: #ffebe9; color: #a40e26; border: 1px solid #ff8182; }
-  .tag.y { background: #fff8c5; color: #7d4e00; border: 1px solid #d4a72c; }
-  .note { font-size: 12.5px; color: #59636e; margin: 6px 0 0; }
-  .take { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
-  .take .card { background: #fff; }
-  .take .card h3 { margin: 0 0 4px; font-size: 14.5px; }
-  .src { margin-top: 18px; font-size: 12px; color: #8c959f; }
+  .legend { display: flex; gap: 18px; font-size: 13px; margin: 0 0 4px; }
+  .legend i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: -2px; margin-right: 5px; border: 1px solid #8c959f; }
+  .src { margin-top: 14px; font-size: 11.5px; color: #8c959f; }
 </style>
 </head>
 <body>
 <div class="figure">
-  <h1>p23：多智能体不是“越多越好”，要看任务</h1>
-  <p class="sub">CS329Z 第 8 讲 p23 · 数据来自 Kim et al.（arXiv 2512.08296）· 同样的四种多智能体架构（MAS），在一个任务上全面变好，在另一个任务上全面变差</p>
+  <h1>p23：同一套多智能体，换个任务，结果相反</h1>
 
-  <h2>1. 先学会读原图<span>一个箱子 = 一种架构在一个基准上的多次实验得分</span></h2>
-  <div class="two">
-    <svg width="440" height="300" viewBox="0 0 440 300" font-family="-apple-system, PingFang SC, sans-serif" font-size="12.5">
-      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#57606a"/></marker></defs>
-      <!-- y axis -->
-      <line x1="60" y1="20" x2="60" y2="280" stroke="#8c959f"/>
-      <text x="52" y="34" text-anchor="end" fill="#57606a">高</text>
-      <text x="52" y="276" text-anchor="end" fill="#57606a">低</text>
-      <text x="20" y="150" fill="#57606a" transform="rotate(-90 20 150)" text-anchor="middle">得分（准确率 / 成功率 %）</text>
-      <!-- whisker -->
-      <line x1="140" y1="40" x2="140" y2="90" stroke="#57606a" stroke-width="1.5"/>
-      <line x1="120" y1="40" x2="160" y2="40" stroke="#57606a" stroke-width="1.5"/>
-      <line x1="140" y1="200" x2="140" y2="255" stroke="#57606a" stroke-width="1.5"/>
-      <line x1="120" y1="255" x2="160" y2="255" stroke="#57606a" stroke-width="1.5"/>
-      <!-- box -->
-      <rect x="105" y="90" width="70" height="110" fill="#a98fd6" stroke="#57606a" stroke-width="1.5"/>
-      <line x1="105" y1="135" x2="175" y2="135" stroke="#24292f" stroke-width="2"/>
-      <!-- mean diamond -->
-      <path d="M140,150 l8,8 l-8,8 l-8,-8 z" fill="#fff" stroke="#24292f" stroke-width="1.5"/>
-      <!-- outlier -->
-      <circle cx="140" cy="22" r="2.5" fill="#57606a"/>
-      <!-- labels -->
-      <line x1="190" y1="40" x2="250" y2="40" stroke="#57606a" stroke-dasharray="3 3"/>
-      <text x="256" y="44">上须：最好的正常结果</text>
-      <line x1="190" y1="90" x2="250" y2="90" stroke="#57606a" stroke-dasharray="3 3"/>
-      <text x="256" y="86">箱子上沿：前 25% 的分界</text>
-      <line x1="190" y1="135" x2="250" y2="122" stroke="#57606a" stroke-dasharray="3 3"/>
-      <text x="256" y="126">箱中横线：中位数</text>
-      <line x1="155" y1="158" x2="250" y2="160" stroke="#24292f" stroke-width="1.4" marker-end="url(#ar)"/>
-      <text x="256" y="158" font-weight="700">◇ 均值 ← 顶部百分比用它算</text>
-      <line x1="190" y1="200" x2="250" y2="200" stroke="#57606a" stroke-dasharray="3 3"/>
-      <text x="256" y="204">箱子下沿：后 25% 的分界</text>
-      <line x1="190" y1="255" x2="250" y2="255" stroke="#57606a" stroke-dasharray="3 3"/>
-      <text x="256" y="259">下须：最差的正常结果</text>
-      <line x1="150" y1="22" x2="250" y2="20" stroke="#57606a" stroke-dasharray="3 3"/>
-      <text x="256" y="24">小圆点：离群值</text>
-      <text x="140" y="293" text-anchor="middle" fill="#57606a">箱子越高 = 结果越不稳定</text>
-    </svg>
-    <div>
-      <div class="legend">
-        <span><i style="background:#bdbdbd"></i>SAS 单智能体（基线）</span>
-        <span><i style="background:#ddd0ec"></i>MAS 独立</span>
-        <span><i style="background:#a98fd6"></i>MAS 去中心化</span>
-        <span><i style="background:#8fb2e6"></i>MAS 集中式</span>
-        <span><i style="background:#3f74c9"></i>MAS 混合</span>
-      </div>
-      <div class="card">
-        <p style="margin:0 0 4px">每个小图的<b>第一个灰箱子</b>是单智能体，它是对照组。后面四个彩色箱子是四种多智能体架构。</p>
-        <p style="margin:0 0 4px"><b>顶部的百分比</b> = 这个架构的均值（◇）比单智能体的均值高或低多少，是<b>相对变化</b>，不是百分点：</p>
-        <div class="formula">(MAS 均值 − SAS 均值) ÷ SAS 均值</div>
-        <p style="margin:4px 0 0">例：Finance Agent 上，SAS 均值约 35%，MAS 独立约 55%：(55 − 35) ÷ 35 ≈ <b>+57%</b>。<br>PlanCraft 上，SAS 约 57%，MAS 独立约 17%：(17 − 57) ÷ 57 ≈ <b>−70%</b>。</p>
-      </div>
-      <p class="note">注：均值是从原图读出的近似值，只用来演示算法。百分比以幻灯片上的数字为准。绿字 = 比单智能体好，红字 = 比单智能体差。</p>
-    </div>
+  <h2>① 顶部百分比怎么来</h2>
+  <svg width="1040" height="190" viewBox="0 0 1040 190" font-family="-apple-system, PingFang SC, sans-serif" font-size="13">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1a7f37"/></marker></defs>
+    <!-- 箱子示意 -->
+    <line x1="80" y1="20" x2="80" y2="50" stroke="#57606a" stroke-width="1.5"/>
+    <line x1="64" y1="20" x2="96" y2="20" stroke="#57606a" stroke-width="1.5"/>
+    <rect x="52" y="50" width="56" height="80" fill="#a98fd6" stroke="#57606a" stroke-width="1.5"/>
+    <line x1="52" y1="80" x2="108" y2="80" stroke="#24292f" stroke-width="2"/>
+    <path d="M80,92 l8,8 l-8,8 l-8,-8 z" fill="#fff" stroke="#24292f" stroke-width="1.6"/>
+    <line x1="80" y1="130" x2="80" y2="165" stroke="#57606a" stroke-width="1.5"/>
+    <line x1="64" y1="165" x2="96" y2="165" stroke="#57606a" stroke-width="1.5"/>
+    <text x="120" y="84" fill="#57606a">— 中位数</text>
+    <text x="120" y="104" font-weight="700">◇ 均值</text>
+    <text x="120" y="150" fill="#57606a">箱高 = 波动</text>
+
+    <!-- 两根柱子 -->
+    <line x1="300" y1="170" x2="560" y2="170" stroke="#8c959f"/>
+    <rect x="330" y="100" width="70" height="70" fill="#bdbdbd" stroke="#57606a"/>
+    <text x="365" y="92" text-anchor="middle" font-weight="700">35</text>
+    <text x="365" y="186" text-anchor="middle" fill="#57606a">SAS ◇</text>
+    <rect x="460" y="60" width="70" height="110" fill="#ddd0ec" stroke="#57606a"/>
+    <text x="495" y="52" text-anchor="middle" font-weight="700">55</text>
+    <text x="495" y="186" text-anchor="middle" fill="#57606a">MAS 独立 ◇</text>
+    <path d="M405,95 Q430,55 455,62" fill="none" stroke="#1a7f37" stroke-width="2" marker-end="url(#ar)"/>
+    <text x="300" y="24" fill="#57606a" font-size="12">Finance Agent 例（均值为图上读数，约值）</text>
+
+    <!-- 公式 -->
+    <text x="600" y="90" font-size="22" font-family="ui-monospace, Menlo, monospace">(55 − 35) ÷ 35 =</text>
+    <text x="830" y="92" font-size="34" font-weight="800" fill="#1a7f37">+57%</text>
+    <text x="600" y="128" fill="#57606a">相对单智能体的变化（不是百分点）</text>
+  </svg>
+
+  <h2>② 16 个百分比放一起</h2>
+  <div class="legend">
+    <span><i style="background:#ddd0ec"></i>独立</span>
+    <span><i style="background:#a98fd6"></i>去中心化</span>
+    <span><i style="background:#8fb2e6"></i>集中式</span>
+    <span><i style="background:#3f74c9"></i>混合</span>
   </div>
+  <svg id="bars" width="1040" height="410" viewBox="0 0 1040 410" font-family="-apple-system, PingFang SC, sans-serif" font-size="12.5"></svg>
 
-  <h2>2. 把 16 个百分比放到一张图里<span>以单智能体为 0，往右变好，往左变差</span></h2>
-  <svg id="bars" width="1040" height="414" viewBox="0 0 1040 414" font-family="-apple-system, PingFang SC, sans-serif" font-size="12.5"></svg>
+  <h2>③ 为什么相反：任务的形状</h2>
+  <svg width="1040" height="250" viewBox="0 0 1040 250" font-family="-apple-system, PingFang SC, sans-serif" font-size="13">
+    <defs>
+      <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#57606a"/></marker>
+      <marker id="ad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#cf222e"/></marker>
+    </defs>
 
-  <h2>3. 为什么结果正好相反：看任务的“形状”</h2>
-  <table>
-    <tr><th style="width:150px">基准</th><th>任务在做什么</th><th style="width:150px">MAS 结果</th><th>可能的原因</th></tr>
-    <tr><td><b>Finance Agent</b></td><td>读金融报告，回答统计类问题。要从多份文档里找数字，再汇总。</td><td class="good"><span class="tag g">全部更好</span><br>+57% ~ +81%</td><td>任务<b>能拆开并行</b>：不同智能体各读一部分文档，最后合并。讲者说：跨文档综合结果，正好受益于多智能体。</td></tr>
-    <tr><td><b>PlanCraft</b></td><td>一步一步做规划和执行。后一步依赖前一步的结果。</td><td class="bad"><span class="tag r">全部更差</span><br>−39% ~ −70%</td><td>任务是<b>强顺序</b>的：要一条连贯的上下文。拆给多个智能体后，每个只看到一部分状态，交接时信息丢失。讲者说：单智能体能保持更连贯的上下文。</td></tr>
-    <tr><td><b>BrowseComp-Plus</b></td><td>在网页语料里多轮搜索，回答难找的问题。</td><td class="mid"><span class="tag y">看架构</span><br>−35% ~ +9%</td><td>能并行搜，但要汇总、互相纠错。<b>独立</b>架构（互不交流、只做聚合）掉 35%；有交流的架构持平或略好。</td></tr>
-    <tr><td><b>Workbench</b></td><td>调用工具完成办公类任务。</td><td class="mid"><span class="tag y">基本持平</span><br>−11% ~ +6%</td><td>单个任务不大，单智能体已经够用。多加智能体几乎没收益，只多花钱（成本见 p24）。</td></tr>
-  </table>
-  <p class="note">注 1：讲者口头说 Finance Agent 上“去中心化”效果很好；但按图上数字，最高的是集中式（+81%），去中心化是 +75%。四种都远好于单智能体，这一点不变。<br>
-  注 2：“独立”架构在 4 个基准里有 3 个最差（−35%、−70%、−11%）。它的智能体互不交流，错了也没人纠正，只靠最后聚合。</p>
+    <!-- 左：Finance 可并行 -->
+    <rect x="0" y="0" width="505" height="250" rx="10" fill="#f2fbf4" stroke="#4ac26b"/>
+    <text x="18" y="28" font-size="15" font-weight="700">Finance Agent</text>
+    <text x="487" y="30" font-size="22" font-weight="800" fill="#1a7f37" text-anchor="end">MAS ✓</text>
+    <rect x="22" y="105" width="80" height="44" rx="8" fill="#24292f"/>
+    <text x="62" y="132" fill="#fff" text-anchor="middle" font-weight="700">问题</text>
+    <g id="fan"></g>
+    <rect x="400" y="105" width="80" height="44" rx="8" fill="#1a7f37"/>
+    <text x="440" y="132" fill="#fff" text-anchor="middle" font-weight="700">合并</text>
+    <text x="252" y="242" text-anchor="middle" fill="#116329">各读一份报告，互不依赖 → 并行</text>
 
-  <h2>4. 这页要带走的三句话</h2>
-  <div class="take">
-    <div class="card"><h3>① 没有万能架构</h3>同一套 MAS，在 Finance Agent 上 +81%，在 PlanCraft 上 −70%。先看任务，再选架构。</div>
-    <div class="card"><h3>② 能拆才值得拆</h3>子任务能并行、彼此独立（多文档、多方向探索）→ 考虑 MAS。<br>步骤强依赖、要连贯状态（规划、写代码）→ 先用单智能体。</div>
-    <div class="card"><h3>③ 别忘了成本</h3>大致：单智能体 &lt; 编排式 &lt; 群体（p24）。性能只持平时，多智能体就是纯开销。</div>
-  </div>
+    <!-- 右：PlanCraft 链 -->
+    <rect x="535" y="0" width="505" height="250" rx="10" fill="#fff5f4" stroke="#ff8182"/>
+    <text x="553" y="28" font-size="15" font-weight="700">PlanCraft</text>
+    <text x="1022" y="30" font-size="22" font-weight="800" fill="#cf222e" text-anchor="end">MAS ✗</text>
+    <text x="553" y="74" fill="#57606a" font-size="12">SAS</text>
+    <g id="chainA"></g>
+    <text x="553" y="170" fill="#57606a" font-size="12">MAS</text>
+    <g id="chainB"></g>
+    <text x="787" y="242" text-anchor="middle" fill="#a40e26">下一步依赖上一步 → 拆开就断</text>
+  </svg>
 
-  <p class="src">图片来源：Kim et al., arXiv:2512.08296（课件 p23 引用）。本图只重排幻灯片上的百分比，不新增数据。</p>
+  <svg width="1040" height="64" viewBox="0 0 1040 64" font-family="-apple-system, PingFang SC, sans-serif" style="margin-top:14px">
+    <rect x="0" y="0" width="1040" height="64" rx="10" fill="#24292f"/>
+    <text x="520" y="40" fill="#fff" font-size="19" font-weight="700" text-anchor="middle">能并行拆 → 多智能体　　步步相依 → 单智能体　　持平 → 单智能体（更便宜，见 p24）</text>
+  </svg>
+
+  <p class="src">数据：Kim et al., arXiv:2512.08296（课件 p23）。只重排幻灯片上的百分比。</p>
 </div>
 
 <script>
+const NS = 'http://www.w3.org/2000/svg';
+function mk(parent, tag, attrs, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  parent.appendChild(e); return e;
+}
+/* ② 条形图 */
 (function () {
   const svg = document.getElementById('bars');
-  const NS = 'http://www.w3.org/2000/svg';
-  const archs = [
-    { name: 'MAS 独立', color: '#ddd0ec' },
-    { name: 'MAS 去中心化', color: '#a98fd6' },
-    { name: 'MAS 集中式', color: '#8fb2e6' },
-    { name: 'MAS 混合', color: '#3f74c9' },
-  ];
+  const colors = ['#ddd0ec', '#a98fd6', '#8fb2e6', '#3f74c9'];
   const tasks = [
     { name: 'Finance Agent', v: [57, 75, 81, 73] },
     { name: 'BrowseComp-Plus', v: [-35, 9, 0, 6] },
     { name: 'Workbench', v: [-11, 6, -1, -1] },
     { name: 'PlanCraft', v: [-70, -41, -50, -39] },
   ];
-  const x0 = 600, scale = 4.0;            // 0 点位置，每 1% 的像素
-  const top = 30, barH = 16, gap = 3, groupGap = 22;
-  function el(tag, attrs, text) {
-    const e = document.createElementNS(NS, tag);
-    for (const k in attrs) e.setAttribute(k, attrs[k]);
-    if (text != null) e.textContent = text;
-    svg.appendChild(e); return e;
-  }
-  // grid
-  for (let p = -80; p <= 90; p += 20) {
+  const x0 = 560, scale = 4.6, top = 26, barH = 16, gap = 3, gg = 20;
+  for (let p = -80; p <= 80; p += 20) {
     const x = x0 + p * scale;
-    el('line', { x1: x, y1: top - 8, x2: x, y2: 398, stroke: p === 0 ? '#24292f' : '#eaeef2', 'stroke-width': p === 0 ? 1.6 : 1 });
-    el('text', { x: x, y: top - 14, 'text-anchor': 'middle', fill: '#57606a', 'font-size': 11.5 }, (p > 0 ? '+' : '') + p + '%');
+    mk(svg, 'line', { x1: x, y1: top - 6, x2: x, y2: 372, stroke: p === 0 ? '#24292f' : '#eaeef2', 'stroke-width': p === 0 ? 1.8 : 1 });
+    mk(svg, 'text', { x: x, y: top - 12, 'text-anchor': 'middle', fill: '#8c959f', 'font-size': 11 }, (p > 0 ? '+' : '') + p + '%');
   }
-  el('text', { x: x0 + 6, y: 410, fill: '#24292f', 'font-size': 11.5 }, '0 = 单智能体');
+  mk(svg, 'text', { x: x0, y: 404, 'text-anchor': 'middle', fill: '#24292f', 'font-size': 12, 'font-weight': 700 }, '0 = 单智能体');
+  mk(svg, 'text', { x: x0 - 52, y: 404, 'text-anchor': 'end', fill: '#cf222e', 'font-size': 12 }, '← 更差');
+  mk(svg, 'text', { x: x0 + 52, y: 404, fill: '#1a7f37', 'font-size': 12 }, '更好 →');
   let y = top;
   tasks.forEach(t => {
-    const gh = archs.length * (barH + gap) - gap;
-    const sign = t.v.every(v => v > 0) ? 'g' : t.v.every(v => v < 0) ? 'r' : 'y';
-    const bg = { g: '#f2fbf4', r: '#fff5f4', y: '#fffbea' }[sign];
-    el('rect', { x: 0, y: y - 4, width: 1040, height: gh + 8, fill: bg, rx: 6 });
-    el('text', { x: 10, y: y + gh / 2 + 5, 'font-weight': 700, 'font-size': 14 }, t.name);
-    const verdict = { g: '全部更好', r: '全部更差', y: '看架构 / 持平' }[sign];
-    const vc = { g: '#116329', r: '#a40e26', y: '#7d4e00' }[sign];
-    el('text', { x: 10, y: y + gh / 2 + 23, fill: vc, 'font-size': 12 }, verdict);
+    const gh = 4 * (barH + gap) - gap;
+    const s = t.v.every(v => v > 0) ? 'g' : t.v.every(v => v < 0) ? 'r' : 'y';
+    mk(svg, 'rect', { x: 0, y: y - 4, width: 1040, height: gh + 8, rx: 6, fill: { g: '#f2fbf4', r: '#fff5f4', y: '#fffbea' }[s] });
+    mk(svg, 'text', { x: 12, y: y + gh / 2 + 5, 'font-weight': 700, 'font-size': 14 }, t.name);
     t.v.forEach((v, i) => {
-      const yy = y + i * (barH + gap);
-      const w = Math.max(Math.abs(v) * scale, 2);
-      const x = v >= 0 ? x0 : x0 - w;
-      el('rect', { x: x, y: yy, width: w, height: barH, fill: archs[i].color, stroke: '#57606a', 'stroke-width': 0.6, rx: 2 });
-      el('text', { x: 168, y: yy + 12.5, fill: '#57606a', 'font-size': 11.5 }, archs[i].name);
-      const lx = v >= 0 ? x0 + w + 5 : x0 - w - 5;
-      el('text', { x: lx, y: yy + 12.5, 'text-anchor': v >= 0 ? 'start' : 'end', 'font-weight': 700,
-                   fill: v > 0 ? '#1a7f37' : v < 0 ? '#cf222e' : '#57606a' }, (v > 0 ? '+' : '') + v + '%');
+      const yy = y + i * (barH + gap), w = Math.max(Math.abs(v) * scale, 2);
+      mk(svg, 'rect', { x: v >= 0 ? x0 : x0 - w, y: yy, width: w, height: barH, rx: 2, fill: colors[i], stroke: '#57606a', 'stroke-width': 0.6 });
+      mk(svg, 'text', { x: v >= 0 ? x0 + w + 5 : x0 - w - 5, y: yy + 12.5, 'text-anchor': v >= 0 ? 'start' : 'end', 'font-weight': 700,
+        fill: v > 0 ? '#1a7f37' : v < 0 ? '#cf222e' : '#57606a' }, (v > 0 ? '+' : '') + v + '%');
     });
-    y += gh + groupGap;
+    y += gh + gg;
   });
+})();
+/* ③ 左：扇出并行 */
+(function () {
+  const g = document.getElementById('fan');
+  for (let i = 0; i < 4; i++) {
+    const cy = 60 + i * 46;
+    mk(g, 'line', { x1: 102, y1: 127, x2: 168, y2: cy, stroke: '#57606a', 'stroke-width': 1.3, 'marker-end': 'url(#ag)' });
+    mk(g, 'path', { d: `M172,${cy - 16} h22 l8,8 v24 h-30 z`, fill: '#fff', stroke: '#57606a' });
+    mk(g, 'line', { x1: 177, y1: cy - 2, x2: 196, y2: cy - 2, stroke: '#bdbdbd' });
+    mk(g, 'line', { x1: 177, y1: cy + 4, x2: 196, y2: cy + 4, stroke: '#bdbdbd' });
+    mk(g, 'circle', { cx: 260, cy: cy, r: 17, fill: '#8fb2e6', stroke: '#57606a' });
+    mk(g, 'text', { x: 260, y: cy + 5, 'text-anchor': 'middle', 'font-size': 14 }, '🤖');
+    mk(g, 'line', { x1: 204, y1: cy, x2: 240, y2: cy, stroke: '#57606a', 'stroke-width': 1.3, 'marker-end': 'url(#ag)' });
+    mk(g, 'line', { x1: 279, y1: cy, x2: 398, y2: 127, stroke: '#1a7f37', 'stroke-width': 1.6, 'marker-end': 'url(#ag)' });
+  }
+})();
+/* ③ 右：链条 */
+(function () {
+  const A = document.getElementById('chainA'), B = document.getElementById('chainB');
+  const xs = [610, 700, 790, 880, 970];
+  xs.forEach((x, i) => {
+    mk(A, 'rect', { x: x - 26, y: 52, width: 52, height: 34, rx: 6, fill: '#bdbdbd', stroke: '#57606a' });
+    mk(A, 'text', { x: x, y: 74, 'text-anchor': 'middle', 'font-weight': 700 }, '步' + (i + 1));
+    if (i < 4) mk(A, 'line', { x1: x + 26, y1: 69, x2: x + 62, y2: 69, stroke: '#57606a', 'stroke-width': 1.6, 'marker-end': 'url(#ag)' });
+  });
+  mk(A, 'path', { d: 'M584,98 H996', stroke: '#57606a', 'stroke-width': 3, 'stroke-linecap': 'round', fill: 'none', opacity: .35 });
+  mk(A, 'text', { x: 790, y: 116, 'text-anchor': 'middle', fill: '#57606a', 'font-size': 12 }, '一个智能体，一条连贯的上下文');
+  const cs = ['#ddd0ec', '#a98fd6', '#8fb2e6', '#3f74c9', '#ddd0ec'];
+  xs.forEach((x, i) => {
+    mk(B, 'rect', { x: x - 26, y: 148, width: 52, height: 34, rx: 6, fill: cs[i], stroke: '#57606a' });
+    mk(B, 'text', { x: x, y: 170, 'text-anchor': 'middle', 'font-weight': 700, fill: i === 3 ? '#fff' : '#1f2328' }, '步' + (i + 1));
+    if (i < 4) {
+      mk(B, 'line', { x1: x + 26, y1: 165, x2: x + 62, y2: 165, stroke: '#cf222e', 'stroke-width': 1.6, 'stroke-dasharray': '4 3', 'marker-end': 'url(#ad)' });
+      mk(B, 'text', { x: x + 45, y: 156, 'text-anchor': 'middle', fill: '#cf222e', 'font-size': 14, 'font-weight': 800 }, '✂');
+    }
+    mk(B, 'path', { d: `M${x - 24},194 H${x + 24}`, stroke: '#cf222e', 'stroke-width': 3, 'stroke-linecap': 'round', opacity: .35 });
+  });
+  mk(B, 'text', { x: 790, y: 214, 'text-anchor': 'middle', fill: '#a40e26', 'font-size': 12 }, '多个智能体，每个只看到一段，交接丢信息');
 })();
 </script>
 </body>
