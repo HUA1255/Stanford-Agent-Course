@@ -2,10 +2,10 @@
 
 CS329Z 有 2 次作业，课程最后有 Final Project（2026-12-09 Demo Day）。两次作业都是课程官方仓库，在这里作为 git submodule 收录。题目以各自的英文讲义为准，这里只是中文整理。
 
-| 作业 | 主题 | 发布 | 截止 | 目录 | 讲义 |
-|---|---|---|---|---|---|
-| HW1 | 构建智能体框架（Agent Harness） | 2026-10-05 | 2026-10-30 | [assignment1-harness](assignment1-harness) | [PDF](assignment1-harness/cs329z_assignment1_harness.pdf) |
-| HW2 | 构建一个评测任务（Evaluation Task） | 2026-11-01 | 任务 2026-11-23；互评 2026-12-02 | [assignment2-harness](assignment2-harness) | [PDF](assignment2-harness/cs329z_assignment2_evaluation.pdf) |
+| 作业 | 主题 | 发布 | 截止 | 目录 | 讲义 | 中文全文 |
+|---|---|---|---|---|---|---|
+| HW1 | 构建智能体框架（Agent Harness） | 2026-10-05 | 2026-10-30 | [assignment1-harness](assignment1-harness) | [PDF](assignment1-harness/cs329z_assignment1_harness.pdf) | [hw1-handout-zh.md](hw1-handout-zh.md) |
+| HW2 | 构建一个评测任务（Evaluation Task） | 2026-11-01 | 任务 2026-11-23；互评 2026-12-02 | [assignment2-harness](assignment2-harness) | [PDF](assignment2-harness/cs329z_assignment2_evaluation.pdf) | [hw2-handout-zh.md](hw2-handout-zh.md) |
 
 ## HW1：构建智能体框架
 

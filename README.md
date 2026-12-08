@@ -73,6 +73,8 @@ lectures/NN-<主题>/
     pNN.jpg       #   单页 HTML 的 1280×720 渲染图，笔记里的插图用它
 assignments/
   README.md              # 作业总览：两次作业的中文题目整理
+  hw1-handout-zh.md      # HW1 讲义中文全文翻译
+  hw2-handout-zh.md      # HW2 讲义中文全文翻译
   assignment1-harness/   # HW1，git submodule → github.com/cs329z/assignment1-harness
   assignment2-harness/   # HW2，git submodule → github.com/cs329z/assignment2-harness
 docs/                    # README 用的演示图
