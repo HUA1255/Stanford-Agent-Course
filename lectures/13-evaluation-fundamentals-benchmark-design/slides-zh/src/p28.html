@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l13-tab { position:absolute; border-collapse:collapse; }
+.l13-tab th, .l13-tab td { border-bottom:1px solid #ccc; padding:8px 12px; font-size:19px; line-height:1.35; text-align:left; vertical-align:top; }
+.l13-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l13-box { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:left; border-radius:8px;
+           display:flex; flex-direction:column; justify-content:center; line-height:1.4; padding:12px 16px; }
+.l13-cbox { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:center; border-radius:8px;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l13-code { position:absolute; background:#1e1e1e; color:#e6e6e6; padding:16px 20px; border-radius:8px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:15px; line-height:1.6; white-space:pre; }
+.l13-sub { position:absolute; font-size:22px; line-height:1.5; color:#555; }
+.l13-chip { display:inline-block; border:1.5px solid #9db7e0; background:#eef4fd; color:#234; border-radius:12px;
+            padding:2px 10px; margin:3px 0; font-size:15px; }
+.l13-ck { display:inline-block; width:22px; height:22px; border:2px solid #333; margin-right:14px; vertical-align:-3px; }
+</style></head><body>
+<h1>基准的阴暗面<span class="en">The Dark Side of Benchmarks</span></h1>
+<div class="note" style="left:56px;top:118px;width:1170px;font-size:23px;line-height:1.5"><b>古德哈特定律</b><span class="en" style="font-size:16px"> Goodhart’s Law</span>：「任何被观察到的统计规律，一旦被施加控制压力，就会趋于失效。」</div><div class="note" style="left:56px;top:185px;width:1170px;font-size:24px;border:2px solid #111;padding:8px 16px"><i>一个指标一旦变成目标，就不再是好指标。</i><span class="en" style="font-size:16px"> When a measure becomes a target, it ceases to be a good measure.</span></div><div class="fig" style="left:50px;top:270px;width:320px"><img src="img/p28_44_363_370_609.png"></div><div class="fig" style="left:400px;top:265px;width:470px"><img src="img/p28_365_345_850_668.png"></div><div class="abs" style="left:400px;top:559px;width:34px;height:20px;background:#fff"></div><div class="note" style="left:50px;top:520px;width:320px;font-size:15px;color:#333">左：游戏里的智能体为了刷分不去完成比赛（原页无说明）。</div><div class="note" style="left:400px;top:585px;width:480px;font-size:14px;color:#333">右：奖励模型过度优化。横轴：最优 n 选 1 策略与初始策略的 KL 距离；纵轴：RM 分数。虚线是代理 RM 的分数，实线是金标准 RM 的分数：优化越深，二者差得越远。</div><div class="note" style="left:920px;top:300px;width:320px;font-size:24px;line-height:1.55">「按长度给作文打分，你会得到很长的作文，但不一定是好作文。」</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p28</div><div class="pageno">28</div>
+</body></html>

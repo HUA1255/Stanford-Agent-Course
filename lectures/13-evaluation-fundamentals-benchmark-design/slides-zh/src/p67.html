@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l13-tab { position:absolute; border-collapse:collapse; }
+.l13-tab th, .l13-tab td { border-bottom:1px solid #ccc; padding:8px 12px; font-size:19px; line-height:1.35; text-align:left; vertical-align:top; }
+.l13-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l13-box { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:left; border-radius:8px;
+           display:flex; flex-direction:column; justify-content:center; line-height:1.4; padding:12px 16px; }
+.l13-cbox { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:center; border-radius:8px;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l13-code { position:absolute; background:#1e1e1e; color:#e6e6e6; padding:16px 20px; border-radius:8px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:15px; line-height:1.6; white-space:pre; }
+.l13-sub { position:absolute; font-size:22px; line-height:1.5; color:#555; }
+.l13-chip { display:inline-block; border:1.5px solid #9db7e0; background:#eef4fd; color:#234; border-radius:12px;
+            padding:2px 10px; margin:3px 0; font-size:15px; }
+.l13-ck { display:inline-block; width:22px; height:22px; border:2px solid #333; margin-right:14px; vertical-align:-3px; }
+</style></head><body>
+<h1>透明<span class="en">Transparent</span></h1>
+<div class="l13-sub" style="left:56px;top:108px;width:1170px">报告的不只是数字：运行次数、误差范围、成本、设置。</div><table class="l13-tab" style="left:60px;top:190px;width:1160px;"><tr><th style="font-size:21px;background:#eaf5ea;color:#2e7d32">模型</th><th style="font-size:21px;text-align:center;background:#eaf5ea;color:#2e7d32">pass@1</th><th style="font-size:21px;text-align:center;background:#eaf5ea;color:#2e7d32">± 置信区间</th><th style="font-size:21px;text-align:center;background:#eaf5ea;color:#2e7d32">成本 / 任务</th><th style="font-size:21px;text-align:center;background:#eaf5ea;color:#2e7d32">输出 token</th><th style="font-size:21px;text-align:center;background:#eaf5ea;color:#2e7d32">步数</th></tr><tr><td style="font-size:21px;">claude-fable-5 [max]</td><td style="font-size:21px;text-align:center;"><b>70%</b></td><td style="font-size:21px;text-align:center;">±4%</td><td style="font-size:21px;text-align:center;">$21.63</td><td style="font-size:21px;text-align:center;">119k</td><td style="font-size:21px;text-align:center;">88</td></tr><tr><td style="font-size:21px;">gpt-5.5 [xhigh]</td><td style="font-size:21px;text-align:center;"><b>67%</b></td><td style="font-size:21px;text-align:center;">±6%</td><td style="font-size:21px;text-align:center;">$7.23</td><td style="font-size:21px;text-align:center;">46k</td><td style="font-size:21px;text-align:center;">82</td></tr></table><div class="note" style="left:60px;top:365px;width:1160px;font-size:15px;color:#666;font-style:italic">DeepSWE 排行榜（Datacurve），2026 年 7 月：每个任务跑 4 次的 pass@1，mini-SWE-agent 运行框架</div><div class="note" style="left:60px;top:430px;width:1160px;font-size:24px;line-height:1.6"><b>解读</b>：表面上 70% &gt; 67%。但有了更多信息就知道：3 个百分点的差距落在误差范围以内，而且分数高的那个每个任务的成本是 3 倍。</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p67</div><div class="pageno">67</div>
+</body></html>

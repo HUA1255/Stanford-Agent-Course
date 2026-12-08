@@ -5,7 +5,7 @@
 > 材料：[课程主页](https://cs329z.stanford.edu/) · 幻灯片 [slides.pdf](slides.pdf)（共 70 页，原址 https://web.stanford.edu/class/cs329z/slides/lecture12.pdf）· 中文幻灯片翻页浏览 [slides-zh/index.html](slides-zh/index.html)
 > 课程阅读：https://arxiv.org/abs/2504.21798 · https://arxiv.org/abs/2404.12272 · https://arxiv.org/abs/2305.11206（LIMA）
 >
-> 同系列：[上一讲：Lecture 11 智能体需要什么数据？](../11-what-data-do-agents-need/notes.md) · 下一讲：Lecture 13 评测基础与基准设计
+> 同系列：[上一讲：Lecture 11 智能体需要什么数据？](../11-what-data-do-agents-need/notes.md) · [下一讲：Lecture 13 评测基础与基准设计](../13-evaluation-fundamentals-benchmark-design/notes.md)
 >
 > 整理说明：依据英文原声的本地转录稿和幻灯片原文整理；B 站分 P 编号比课程讲次少 1（「p12 Lecture 11」就是课程第 12 讲）。讲者因时间不够，快速带过了 Orchard、AgentRefine 等几页（p58–64），这部分笔记主要依据幻灯片。
 

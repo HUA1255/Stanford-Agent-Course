@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l13-tab { position:absolute; border-collapse:collapse; }
+.l13-tab th, .l13-tab td { border-bottom:1px solid #ccc; padding:8px 12px; font-size:19px; line-height:1.35; text-align:left; vertical-align:top; }
+.l13-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l13-box { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:left; border-radius:8px;
+           display:flex; flex-direction:column; justify-content:center; line-height:1.4; padding:12px 16px; }
+.l13-cbox { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:center; border-radius:8px;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l13-code { position:absolute; background:#1e1e1e; color:#e6e6e6; padding:16px 20px; border-radius:8px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:15px; line-height:1.6; white-space:pre; }
+.l13-sub { position:absolute; font-size:22px; line-height:1.5; color:#555; }
+.l13-chip { display:inline-block; border:1.5px solid #9db7e0; background:#eef4fd; color:#234; border-radius:12px;
+            padding:2px 10px; margin:3px 0; font-size:15px; }
+.l13-ck { display:inline-block; width:22px; height:22px; border:2px solid #333; margin-right:14px; vertical-align:-3px; }
+</style></head><body>
+<h1>什么是基准？<span class="en">What is a benchmark?</span></h1>
+<div class="l13-sub" style="left:56px;top:108px;width:1170px">对这类任务，评测一般可以写成 <code style='color:#2e7d32'>response = LM(prompt)</code>。</div><div class="note" style="left:200px;top:190px;width:880px;background:#fafafa;border:1.5px solid #ddd;border-radius:10px;padding:16px 20px"><b style='font-size:20px'>SQuAD</b> <span style='color:#777;font-size:15px'>抽取式问答 · 答案是原文中的一段</span><div style='font-size:14px;color:#666;margin-top:10px'>上下文（维基百科段落）</div><div style='border:1px solid #ddd;background:#fff;padding:8px 12px;font-size:16px;line-height:1.5;display:flex;justify-content:space-between'><span>金门大桥是一座悬索桥，横跨连接旧金山湾和太平洋的海峡。它主要由工程师 Joseph Strauss 设计，Charles Ellis 和 Leon Moisseiff 也有重要贡献，于 <u>1937</u> 年通车。当时它 4,200 英尺的主跨是世界上最长的悬索桥跨度。</span></div><div style='font-size:14px;color:#666;margin-top:10px'>问题</div><div style='border:1px solid #ddd;background:#fff;padding:8px 12px;font-size:16px;line-height:1.5;display:flex;justify-content:space-between'><span>金门大桥是哪一年通车的？</span></div><div style='font-size:14px;color:#666;margin-top:10px'>标准答案</div><div style='border:1px solid #ddd;background:#fff;padding:8px 12px;font-size:16px;line-height:1.5;display:flex;justify-content:space-between'><span><span><u>1937</u> <code style='font-size:13px'>answer_start: 249</code></span></span></div><div style='font-size:14px;color:#555;margin-top:10px'>评分：与标准答案片段做精确匹配（exact match）和 token 级 F1。</div></div>
+<div class="zh-mark">中文译制 · 原幻灯片 p7</div><div class="pageno">7</div>
+</body></html>

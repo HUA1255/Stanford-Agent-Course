@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l13-tab { position:absolute; border-collapse:collapse; }
+.l13-tab th, .l13-tab td { border-bottom:1px solid #ccc; padding:8px 12px; font-size:19px; line-height:1.35; text-align:left; vertical-align:top; }
+.l13-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l13-box { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:left; border-radius:8px;
+           display:flex; flex-direction:column; justify-content:center; line-height:1.4; padding:12px 16px; }
+.l13-cbox { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:center; border-radius:8px;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l13-code { position:absolute; background:#1e1e1e; color:#e6e6e6; padding:16px 20px; border-radius:8px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:15px; line-height:1.6; white-space:pre; }
+.l13-sub { position:absolute; font-size:22px; line-height:1.5; color:#555; }
+.l13-chip { display:inline-block; border:1.5px solid #9db7e0; background:#eef4fd; color:#234; border-radius:12px;
+            padding:2px 10px; margin:3px 0; font-size:15px; }
+.l13-ck { display:inline-block; width:22px; height:22px; border:2px solid #333; margin-right:14px; vertical-align:-3px; }
+</style></head><body>
+<h1>Tau-bench<span class="en"></span></h1>
+<div class="l13-sub" style="left:56px;top:108px;width:1170px">[Yao 2024] 客服智能体一边和 LLM 模拟的用户对话，一边遵守领域政策；按最终数据库状态打分。</div><div class="fig" style="left:152px;top:185px;width:975px"><img src="img/p44_44_263_1236_697.png"></div><div class="abs" style="left:152px;top:500px;width:291px;height:41px;background:#fff"></div><div class="note" style="left:50px;top:549px;width:1180px;font-size:16px"><b>左（图 1）：</b>智能体用数据库 API 工具和 LLM 模拟的用户交互。领域政策写在系统提示里（如「基础经济舱不能改签」），用户指令也写在模拟用户的提示里。示例：用户想改签基础经济舱，智能体按政策拒绝，转而提出取消再重订。<b>右：</b>τ-retail 的订单数据库条目、API 工具、政策片段，以及保证只有一种正确结果的用户指令。</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p44</div><div class="pageno">44</div>
+</body></html>

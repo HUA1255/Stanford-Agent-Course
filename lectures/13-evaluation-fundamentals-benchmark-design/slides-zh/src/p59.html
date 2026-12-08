@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l13-tab { position:absolute; border-collapse:collapse; }
+.l13-tab th, .l13-tab td { border-bottom:1px solid #ccc; padding:8px 12px; font-size:19px; line-height:1.35; text-align:left; vertical-align:top; }
+.l13-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l13-box { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:left; border-radius:8px;
+           display:flex; flex-direction:column; justify-content:center; line-height:1.4; padding:12px 16px; }
+.l13-cbox { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:center; border-radius:8px;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l13-code { position:absolute; background:#1e1e1e; color:#e6e6e6; padding:16px 20px; border-radius:8px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:15px; line-height:1.6; white-space:pre; }
+.l13-sub { position:absolute; font-size:22px; line-height:1.5; color:#555; }
+.l13-chip { display:inline-block; border:1.5px solid #9db7e0; background:#eef4fd; color:#234; border-radius:12px;
+            padding:2px 10px; margin:3px 0; font-size:15px; }
+.l13-ck { display:inline-block; width:22px; height:22px; border:2px solid #333; margin-right:14px; vertical-align:-3px; }
+</style></head><body>
+<h1>可解释<span class="en">Interpretable</span></h1>
+<div class="l13-sub" style="left:56px;top:108px;width:1170px">容易看懂模型是怎样做这个任务的，轨迹可以拿来分析。</div><div class="fig" style="left:40px;top:185px;width:620px"><img src="img/p59_56_231_663_588.png"></div><div class="abs" style="left:670px;top:400px;width:42px;height:0px;border-top:2px solid #555"></div><div class="note" style="left:708px;top:389px;width:16px;font-size:12px;color:#555">▶</div><div class="l13-box" style="left:735px;top:190px;width:500px;height:60px;font-size:21px;background:#fff"><span><span style='color:#888;font-weight:400'>第 1 步　</span>读 issue</span></div><div class="l13-box" style="left:735px;top:268px;width:500px;height:60px;font-size:21px;background:#fff"><span><span style='color:#888;font-weight:400'>第 2 步　</span>找到相关文件</span></div><div class="l13-box" style="left:735px;top:346px;width:500px;height:60px;font-size:21px;border-color:#9b1c1c;background:#fdecec;color:#9b1c1c;font-weight:700"><span><span style='color:#888;font-weight:400'>第 3 步　</span>改错了函数</span></div><div class="l13-box" style="left:735px;top:424px;width:500px;height:60px;font-size:21px;background:#fff"><span><span style='color:#888;font-weight:400'>第 4 步　</span>跑测试：1 个失败</span></div><div class="l13-box" style="left:735px;top:502px;width:500px;height:60px;font-size:21px;border-color:#9b1c1c;background:#fdecec;color:#9b1c1c;font-weight:700"><span><span style='color:#888;font-weight:400'>第 5 步　</span>照样提交</span></div><div class="note" style="left:40px;top:560px;width:620px;font-size:14px;color:#333">左：轨迹查看器（Claude Opus 5，xhigh；mini-SWE-agent 2.4.2；289 / 1,000 轮；耗时 1 小时 29 分；成本 $50.85；行为测试通过 99.5%），右侧是每一步的 bash 命令和输出。</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p59</div><div class="pageno">59</div>
+</body></html>
