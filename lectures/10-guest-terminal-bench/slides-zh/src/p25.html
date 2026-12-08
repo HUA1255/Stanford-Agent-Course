@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l10-tab { position:absolute; border-collapse:collapse; }
+.l10-tab th, .l10-tab td { border-bottom:1px solid #bbb; padding:7px 12px; font-size:18px; line-height:1.4; text-align:left; vertical-align:top; }
+.l10-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l10-box { position:absolute; border:2px solid #111; text-align:center;
+           display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.3; }
+.l10-code { position:absolute; background:#111; color:#eee; border-radius:6px; padding:18px 24px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:19px; line-height:1.55; white-space:pre; }
+.l10-code .c { color:#8fbf7f; font-family:"PingFang SC", sans-serif; }
+.l10-code .del { background:#5a1d1d; display:inline-block; width:100%; }
+.l10-code .add { background:#1d4a2a; display:inline-block; width:100%; }
+.l10-big { position:absolute; text-align:center; line-height:1.4; }
+</style></head><body>
+<h1>2026 年的写法：调用大模型<span class="en">Outputs as the source of truth（原页无标题）</span></h1>
+<div class="note" style="left:40px;top:120px;width:800px;"><div class='l10-code' style='position:static;font-size:17px'>def extract_phone_number(text):
+<span class='del'>    match = re.search(r"\d{3}-\d{3}-\d{4}", text)
+    return match.group()</span>
+<span class='add'>    response = OpenAI().responses.create(
+        model="gpt-5.5",
+        input=f"Extract the phone number:\n\n{text}",
+    )</span>
+
+    return response.output_text
+
+def main():
+    text = "My number is 555-123-4567"
+    print(extract_phone_number(text))</div></div><div class="note" style="left:880px;top:130px;width:360px;font-size:19px"><p class="h">输出才是事实来源</p><p><span style='background:#f6c6c6'>红色</span>：删掉的正则；<span style='background:#b7e1a1'>绿色</span>：换成调用 <code>gpt-5.5</code>。</p><p>新版能认出更多格式的号码，更不脆弱、更通用。</p><p>但同一输入跑 100 万次，不能百分之百确定每次输出都一样；任务越难，越不可预测。</p></div>
+<div class="zh-mark">中文译制 · 原幻灯片 p25</div><div class="pageno">25</div>
+</body></html>

@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l10-tab { position:absolute; border-collapse:collapse; }
+.l10-tab th, .l10-tab td { border-bottom:1px solid #bbb; padding:7px 12px; font-size:18px; line-height:1.4; text-align:left; vertical-align:top; }
+.l10-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l10-box { position:absolute; border:2px solid #111; text-align:center;
+           display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.3; }
+.l10-code { position:absolute; background:#111; color:#eee; border-radius:6px; padding:18px 24px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:19px; line-height:1.55; white-space:pre; }
+.l10-code .c { color:#8fbf7f; font-family:"PingFang SC", sans-serif; }
+.l10-code .del { background:#5a1d1d; display:inline-block; width:100%; }
+.l10-code .add { background:#1d4a2a; display:inline-block; width:100%; }
+.l10-big { position:absolute; text-align:center; line-height:1.4; }
+</style></head><body>
+<h1>三类评分器<span class="en">Code-based / Model-based / Human graders（原页无标题）</span></h1>
+<table class="l10-tab" style="left:40px;top:110px;width:1200px;"><tr><th style="font-size:17px;width:12%;"></th><th style="font-size:17px;width:38%;">方法 <span class="en" style="font-size:13px">Methods</span></th><th style="font-size:17px;width:25%;">优点 <span class="en" style="font-size:13px">Strengths</span></th><th style="font-size:17px;width:25%;">缺点 <span class="en" style="font-size:13px">Weaknesses</span></th></tr><tr><td style="font-size:17px;font-weight:700;">基于代码<br><span class="en" style="font-size:13px">Code-based</span></td><td style="font-size:17px;">字符串匹配（精确、正则、模糊等）；二值测试（fail-to-pass、pass-to-pass）；静态分析（lint、类型、安全）；结果校验；工具调用校验（用了哪些工具、参数）；轨迹分析（轮数、token 用量）</td><td style="font-size:17px;">快；便宜；客观；可复现；好调试；能校验特定条件</td><td style="font-size:17px;">对不完全符合预期模式的合理变体太脆弱；缺少细腻度；难评较主观的任务</td></tr><tr><td style="font-size:17px;font-weight:700;">基于模型<br><span class="en" style="font-size:13px">Model-based</span></td><td style="font-size:17px;">按评分细则打分；自然语言断言；两两比较；对照参考答案评估；多裁判共识</td><td style="font-size:17px;">灵活；可扩展；能把握细微差别；能处理开放式任务；能处理自由格式输出</td><td style="font-size:17px;">不确定；比代码贵；需要和人工评分校准才准确</td></tr><tr><td style="font-size:17px;font-weight:700;">人工<br><span class="en" style="font-size:13px">Human</span></td><td style="font-size:17px;">领域专家审阅；众包判断；抽查；A/B 测试；标注者间一致性</td><td style="font-size:17px;">金标准质量；和专家用户的判断一致；可用来校准基于模型的评分器</td><td style="font-size:17px;">贵；慢；规模化时常常需要找到人类专家</td></tr></table><div class="src">https://www.anthropic.com/research/demystifying-evals-for-ai-agents</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p50</div><div class="pageno">50</div>
+</body></html>

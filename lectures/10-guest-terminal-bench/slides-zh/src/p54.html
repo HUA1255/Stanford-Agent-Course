@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l10-tab { position:absolute; border-collapse:collapse; }
+.l10-tab th, .l10-tab td { border-bottom:1px solid #bbb; padding:7px 12px; font-size:18px; line-height:1.4; text-align:left; vertical-align:top; }
+.l10-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l10-box { position:absolute; border:2px solid #111; text-align:center;
+           display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.3; }
+.l10-code { position:absolute; background:#111; color:#eee; border-radius:6px; padding:18px 24px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:19px; line-height:1.55; white-space:pre; }
+.l10-code .c { color:#8fbf7f; font-family:"PingFang SC", sans-serif; }
+.l10-code .del { background:#5a1d1d; display:inline-block; width:100%; }
+.l10-code .add { background:#1d4a2a; display:inline-block; width:100%; }
+.l10-big { position:absolute; text-align:center; line-height:1.4; }
+</style></head><body>
+<h1>参考解的例子：音乐和声任务<span class="en">Solution example: music harmony task（原页无标题）</span></h1>
+<div class="fig" style="left:30px;top:120px;width:640px"><img src="img/p54_42_46_738_367.png"></div><div class="note" style="left:700px;top:125px;width:550px;font-size:16px"><p class="h">任务指令译文</p><p>给你一段乐谱 /app/Harmony.pdf。按巴赫众赞歌风格为四个声部（SATB）完成和声，用合适的罗马数字标注和声；补出上方声部，保持四声部织体（不接受非和弦音、延留音和半音化）。答案写成 /app/harmony.mxl。</p><p>罗马数字标注要用 <code>&lt;function&gt;</code> 子元素，作为 <code>&lt;harmony&gt;</code> 元素嵌在 MusicXML 里。例如原位的属七和弦（左图 XML）。</p><p class="h">参考解是什么</p><p>不是一串写死的音符，而是一个<b>回溯求解器</b>：从乐曲开头试各种组合，违反规则就退回重写——正是智能体可能会写的那种程序。</p></div>
+<div class="zh-mark">中文译制 · 原幻灯片 p54</div><div class="pageno">54</div>
+</body></html>

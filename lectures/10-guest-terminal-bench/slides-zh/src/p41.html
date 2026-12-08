@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l10-tab { position:absolute; border-collapse:collapse; }
+.l10-tab th, .l10-tab td { border-bottom:1px solid #bbb; padding:7px 12px; font-size:18px; line-height:1.4; text-align:left; vertical-align:top; }
+.l10-tab th { border-top:2px solid #111; border-bottom:2px solid #111; }
+.l10-box { position:absolute; border:2px solid #111; text-align:center;
+           display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.3; }
+.l10-code { position:absolute; background:#111; color:#eee; border-radius:6px; padding:18px 24px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:19px; line-height:1.55; white-space:pre; }
+.l10-code .c { color:#8fbf7f; font-family:"PingFang SC", sans-serif; }
+.l10-code .del { background:#5a1d1d; display:inline-block; width:100%; }
+.l10-code .add { background:#1d4a2a; display:inline-block; width:100%; }
+.l10-big { position:absolute; text-align:center; line-height:1.4; }
+</style></head><body>
+<h1>对比：单轮评测 vs 智能体评测<span class="en">Comparison: Single-Turn vs Agent Evaluations</span></h1>
+<div class="fig" style="left:30px;top:120px;width:760px"><img src="img/p41_183_100_1102_607.png"></div><div class="note" style="left:820px;top:125px;width:430px;font-size:16px"><p class="h">单轮 Single-turn</p><p>提示词（「{ANIMAL} 有几个脚趾？」）+ 数据（ANIMAL = Cat）→ LLM → 回答 → 判分逻辑：<code>response == 18</code>。</p><p class="h">智能体 Agent</p><p>工具（网页搜索、文件编辑、数据库 MCP）+ 环境（装好 Python、开发环境、能联网、在沙箱里）+ 任务（「写一个 MCP 服务器连上我的应用」）→ 智能体多轮读文件、搜索、改文件、跑 pytest，每一步都更新环境，最后说「我做完了！」。</p><p>判分逻辑：跑一堆测试，确认 MCP 服务器真的能用。</p></div><div class="src">https://www.anthropic.com/research/demystifying-evals-for-ai-agents</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p41</div><div class="pageno">41</div>
+</body></html>
