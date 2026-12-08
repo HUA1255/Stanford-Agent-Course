@@ -1,3 +1,6 @@
 [submodule "assignments/assignment1-harness"]
 	path = assignments/assignment1-harness
 	url = https://github.com/cs329z/assignment1-harness
+[submodule "assignments/assignment2-harness"]
+	path = assignments/assignment2-harness
+	url = https://github.com/cs329z/assignment2-harness

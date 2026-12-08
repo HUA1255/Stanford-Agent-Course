@@ -72,7 +72,9 @@ lectures/NN-<主题>/
     src/build.py  #   生成单页 HTML 的脚本：每页放什么（需要 pymupdf，渲染要 Chrome）
     pNN.jpg       #   单页 HTML 的 1280×720 渲染图，笔记里的插图用它
 assignments/
+  README.md              # 作业总览：两次作业的中文题目整理
   assignment1-harness/   # HW1，git submodule → github.com/cs329z/assignment1-harness
+  assignment2-harness/   # HW2，git submodule → github.com/cs329z/assignment2-harness
 docs/                    # README 用的演示图
 scripts/
   lectures.json          # 课次元数据
@@ -121,7 +123,9 @@ python3 scripts/fetch_slides.py   # 导出笔记插图需要 pymupdf：pip insta
 | 作业 | 发布 | 截止 | 位置 |
 |---|---|---|---|
 | HW1 | 2026-10-05 | 2026-10-30 | [assignments/assignment1-harness](assignments/assignment1-harness) |
-| HW2 | 2026-11-01 | 2026-11-23（任务提交） | 待拉取：github.com/cs329z/assignment2-harness |
+| HW2 | 2026-11-01 | 2026-11-23（任务提交）；2026-12-02（互评） | [assignments/assignment2-harness](assignments/assignment2-harness) |
+
+各题的中文整理见 [assignments/README.md](assignments/README.md)。
 
 ## 使用许可
 
