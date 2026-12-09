@@ -17,7 +17,7 @@
 
 ## 推荐重点看什么
 
-目前第 01–13 讲的笔记和中文幻灯片都已做完，第 14 讲起还在整理中（见下面的课程进度表）。
+目前第 01–14 讲的笔记都已做完（第 14 讲是对谈，没有幻灯片），第 15 讲起还在整理中（见下面的课程进度表）。
 
 | 想了解 | 看哪一讲 |
 |---|---|
@@ -33,6 +33,7 @@
 | 智能体的训练数据从哪里来：轨迹、环境、奖励劫持 | 11 智能体需要什么数据？ |
 | 该用哪些任务和轨迹训练，少而精还是多而全 | 12 数据选择与质量 |
 | 怎样设计好基准、怎样的分数才可信 | 13 评测基础与基准设计 |
+| 一线做智能体的经验：评测驱动、可验证与判断类任务、还要不要审代码 | 14 吴恩达炉边谈话（对谈，无幻灯片） |
 
 ## 怎么使用
 
@@ -112,7 +113,7 @@ python3 scripts/fetch_slides.py   # 导出笔记插图需要 pymupdf：pip insta
 | 11 | 2026-10-28 | [What Data Do Agents Need?](lectures/11-what-data-do-agents-need/notes.md) | ✅ |  |
 | 12 | 2026-11-02 | [Data Selection & Quality](lectures/12-data-selection-quality/notes.md) | ✅ |  |
 | 13 | 2026-11-04 | [Evaluation Fundamentals & Benchmark Design](lectures/13-evaluation-fundamentals-benchmark-design/notes.md) | ✅ |  |
-| 14 | 2026-11-09 | [Fireside Chat with Andrew Ng](lectures/14-fireside-chat-andrew-ng/notes.md) | — |  |
+| 14 | 2026-11-09 | [Fireside Chat with Andrew Ng](lectures/14-fireside-chat-andrew-ng/notes.md) | — | [▶](https://youtu.be/aDHf1r6ZZRA) |
 | 15 | 2026-11-11 | [LLM-as-Judge & Evaluation Infrastructure](lectures/15-llm-as-judge-eval-infrastructure/notes.md) | ✅ |  |
 | 16 | 2026-11-16 | [Guest Lecture: SWE-bench (Carlos Jimenez, Alexander Wettig)](lectures/16-guest-swe-bench/notes.md) | — |  |
 | 17 | 2026-11-18 | [Agent Safety & Guardrails](lectures/17-agent-safety-guardrails/notes.md) | ✅ |  |

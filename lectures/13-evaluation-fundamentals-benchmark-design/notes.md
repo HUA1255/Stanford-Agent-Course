@@ -5,7 +5,7 @@
 > 材料：[课程主页](https://cs329z.stanford.edu/) · 幻灯片 [slides.pdf](slides.pdf)（共 71 页，原址 https://web.stanford.edu/class/cs329z/slides/lecture13.pdf）· 中文幻灯片翻页浏览 [slides-zh/index.html](slides-zh/index.html)
 > 课程阅读：https://arxiv.org/abs/2507.02825（Establishing Best Practices for Building Rigorous Agentic Benchmarks）· https://ofir.io/How-to-Build-Good-Language-Modeling-Benchmarks/（Ofir Press 的博客）· https://arxiv.org/abs/2402.14992（tinyBenchmarks）
 >
-> 同系列：[上一讲：Lecture 12 数据选择与质量](../12-data-selection-quality/notes.md) · 下一讲：Lecture 14 吴恩达炉边谈话
+> 同系列：[上一讲：Lecture 12 数据选择与质量](../12-data-selection-quality/notes.md) · [下一讲：Lecture 14 吴恩达炉边谈话](../14-fireside-chat-andrew-ng/notes.md)
 >
 > 整理说明：依据英文原声的本地转录稿和幻灯片原文整理；B 站分 P 编号比课程讲次少 1（「p13 Lecture 12」就是课程第 13 讲）。讲者超时，第五部分「怎样的分数才可信？」（p63–69）和总结（p70–71）没有讲，这两部分笔记只依据幻灯片。
 

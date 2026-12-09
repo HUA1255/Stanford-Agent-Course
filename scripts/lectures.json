@@ -25,7 +25,7 @@
    "readings": ["https://arxiv.org/abs/2504.21798", "https://arxiv.org/abs/2404.12272", "https://arxiv.org/abs/2305.11206"]},
   {"no": 13, "slug": "evaluation-fundamentals-benchmark-design", "date": "2026-11-04", "unit": "Evaluation for Agentic Systems", "title": "Evaluation Fundamentals & Benchmark Design", "slides": "lecture13.pdf",
    "readings": ["https://arxiv.org/abs/2507.02825", "https://ofir.io/How-to-Build-Good-Language-Modeling-Benchmarks/", "https://arxiv.org/abs/2402.14992"]},
-  {"no": 14, "slug": "fireside-chat-andrew-ng", "date": "2026-11-09", "unit": "Guest Lecture", "title": "Fireside Chat with Andrew Ng",
+  {"no": 14, "slug": "fireside-chat-andrew-ng", "date": "2026-11-09", "unit": "Guest Lecture", "title": "Fireside Chat with Andrew Ng", "video": "https://youtu.be/aDHf1r6ZZRA",
    "readings": []},
   {"no": 15, "slug": "llm-as-judge-eval-infrastructure", "date": "2026-11-11", "unit": "Evaluation for Agentic Systems", "title": "LLM-as-Judge & Evaluation Infrastructure", "slides": "lecture15.pdf",
    "readings": ["https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents", "https://arxiv.org/abs/2306.05685", "https://arxiv.org/abs/2512.17267", "https://openreview.net/forum?id=4BjGVZ7Bxn"]},
