@@ -5,7 +5,7 @@
 > 材料：[课程主页](https://cs329z.stanford.edu/) · 幻灯片 [slides.pdf](slides.pdf)（共 88 页，原址 https://web.stanford.edu/class/cs329z/slides/lecture15.pdf）· 中文幻灯片翻页浏览 [slides-zh/index.html](slides-zh/index.html)
 > 课程阅读：https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents（Anthropic《Demystifying evals for AI agents》）· https://arxiv.org/abs/2306.05685（Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena）· https://arxiv.org/abs/2512.17267 · https://openreview.net/forum?id=4BjGVZ7Bxn
 >
-> 同系列：[上一讲：Lecture 14 吴恩达炉边谈话](../14-fireside-chat-andrew-ng/notes.md) · 下一讲：Lecture 16 嘉宾讲座：SWE-bench
+> 同系列：[上一讲：Lecture 14 吴恩达炉边谈话](../14-fireside-chat-andrew-ng/notes.md) · [下一讲：Lecture 16 嘉宾讲座：SWE-bench 是怎样建成的](../16-guest-swe-bench/notes.md)
 >
 > 整理说明：依据英文原声的本地转录稿和幻灯片原文整理；B 站分 P 标题写的是「Lecture 13」，实际是课程第 15 讲。讲者时间不够，阶段 3（p56–68）和「偏差与验证评判」（p69–82）讲得很快，「处理非确定性」只用了约 4 分钟。这些部分的细节以幻灯片为准。
 
