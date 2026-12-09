@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l15-tab { position:absolute; border-collapse:collapse; }
+.l15-tab th, .l15-tab td { border:1px solid #bbb; padding:8px 12px; font-size:19px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l15-tab th { background:#f3f3f3; }
+.l15-box { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:left; border-radius:6px;
+           display:flex; flex-direction:column; justify-content:flex-start; line-height:1.45; padding:12px 16px; }
+.l15-cbox { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:center; border-radius:6px;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l15-code { position:absolute; background:#1e1e1e; color:#e6e6e6; padding:16px 20px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:16px; line-height:1.6; white-space:pre; }
+.l15-sub { position:absolute; font-size:22px; line-height:1.5; color:#555; }
+.l15-chip { display:inline-block; border:2px solid; border-radius:6px; text-align:center; font-weight:700; }
+</style></head><body>
+<h1>LLM 不是公平的评估者<span class="en">LLMs Are Not Fair Evaluators</span></h1>
+<div class="l15-sub" style="left:56px;top:108px;width:1170px"><u>发现</u>：校准后评估准确率明显提高。<span style='font-size:15px;color:#999'>（原页副标题误贴了 Agent-as-a-Judge 的发现；这里按图里的内容写。）</span></div><div class="fig" style="left:169px;top:185px;width:942px"><img src="img/p74_40_250_1215_680.png"></div><div class="abs" style="left:169px;top:504px;width:289px;height:27px;background:#fff"></div><div class="note" style="left:50px;top:541px;width:1180px;font-size:16px"><b>左（表）：</b>各评估方法和人工标注的准确率、κ、成本。三个人平均 71.7%；GPT-4 原始（VANILLA）52.7%，加 MEC（k=3）+ BPC（k=3）后 62.5%，再加 HITLC（β = 20%）到 73.8%（成本 $23.1）；ChatGPT 原始 44.4%，全部加上后 71.3%。<b>右（图 5）：</b>用 ChatGPT 当评估者时，交给人工的比例（Top-β，0–50%）越高，准确率越高；按 BPDE 挑样本（红）比随机挑（灰）提升更多。</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p74</div><div class="pageno">74</div>
+</body></html>

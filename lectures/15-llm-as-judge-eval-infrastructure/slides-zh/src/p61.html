@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l15-tab { position:absolute; border-collapse:collapse; }
+.l15-tab th, .l15-tab td { border:1px solid #bbb; padding:8px 12px; font-size:19px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l15-tab th { background:#f3f3f3; }
+.l15-box { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:left; border-radius:6px;
+           display:flex; flex-direction:column; justify-content:flex-start; line-height:1.45; padding:12px 16px; }
+.l15-cbox { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:center; border-radius:6px;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l15-code { position:absolute; background:#1e1e1e; color:#e6e6e6; padding:16px 20px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:16px; line-height:1.6; white-space:pre; }
+.l15-sub { position:absolute; font-size:22px; line-height:1.5; color:#555; }
+.l15-chip { display:inline-block; border:2px solid; border-radius:6px; text-align:center; font-weight:700; }
+</style></head><body>
+<h1>数字智能体的自主评测<span class="en">Autonomous Evaluation of Digital Agents</span></h1>
+<div class="l15-sub" style="left:56px;top:108px;width:1170px"><u>方法</u>：视觉-语言评估器读取指令和智能体轨迹的截图，输出成功或失败。</div><div class="fig" style="left:50px;top:185px;width:1180px"><img src="img/p61_50_265_1230_592.png"></div><div class="note" style="left:50px;top:524px;width:1180px;font-size:16px"><b>左（图 6）：</b>任务「在 a11yproject 项目里，给语义化 HTML 的合并请求留言 lgtm」。智能体其实发了两次，评估器的思考指出了这一点，并<b>正确地</b>判定任务成功，尽管任务以异常结束。<b>右（图 8）：</b>任务「查一下从 5600 Fifth Avenue 能否在一小时内开车到匹兹堡的沃尔玛」。描述器把公共交通时间误读成驾车时间，导致<b>错误</b>判定；直接用 GPT-4V 时纠正了这个错误。</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p61</div><div class="pageno">61</div>
+</body></html>

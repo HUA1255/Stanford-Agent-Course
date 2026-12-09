@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l15-tab { position:absolute; border-collapse:collapse; }
+.l15-tab th, .l15-tab td { border:1px solid #bbb; padding:8px 12px; font-size:19px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l15-tab th { background:#f3f3f3; }
+.l15-box { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:left; border-radius:6px;
+           display:flex; flex-direction:column; justify-content:flex-start; line-height:1.45; padding:12px 16px; }
+.l15-cbox { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:center; border-radius:6px;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l15-code { position:absolute; background:#1e1e1e; color:#e6e6e6; padding:16px 20px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:16px; line-height:1.6; white-space:pre; }
+.l15-sub { position:absolute; font-size:22px; line-height:1.5; color:#555; }
+.l15-chip { display:inline-block; border:2px solid; border-radius:6px; text-align:center; font-weight:700; }
+</style></head><body>
+<h1>数字智能体的自主评测<span class="en">Autonomous Evaluation of Digital Agents</span></h1>
+<div class="l15-sub" style="left:56px;top:108px;width:1170px"><u>动机</u>：网页和设备智能体只能靠人写的基准检查来打分。模型能评判一条轨迹，并用它来改进智能体吗？</div><div class="fig" style="left:179px;top:185px;width:922px"><img src="img/p60_105_250_1175_650.png"></div><div class="abs" style="left:179px;top:528px;width:254px;height:3px;background:#fff"></div><div class="note" style="left:50px;top:541px;width:1180px;font-size:16px"><b>左（图 1）：方法概览。</b>基于模型的评估器给数字智能体的轨迹打分（策略评测）；它可以在推理时当作 Reflexion 的奖励，也可以用来筛选行为克隆的数据，提升模型表现（自主改进）。评估器有两种：模块化评估器（先描述再推理）和端到端评估器。<b>右（高亮）：</b>我们提出用通用领域的神经模型，自动评估用户指令和任意智能体轨迹。</div><div class="src">来源：Pan et al., “Autonomous Evaluation and Refinement of Digital Agents,” COLM 2024</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p60</div><div class="pageno">60</div>
+</body></html>

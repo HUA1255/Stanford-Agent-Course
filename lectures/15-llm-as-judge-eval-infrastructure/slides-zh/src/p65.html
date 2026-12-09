@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l15-tab { position:absolute; border-collapse:collapse; }
+.l15-tab th, .l15-tab td { border:1px solid #bbb; padding:8px 12px; font-size:19px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l15-tab th { background:#f3f3f3; }
+.l15-box { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:left; border-radius:6px;
+           display:flex; flex-direction:column; justify-content:flex-start; line-height:1.45; padding:12px 16px; }
+.l15-cbox { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:center; border-radius:6px;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l15-code { position:absolute; background:#1e1e1e; color:#e6e6e6; padding:16px 20px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:16px; line-height:1.6; white-space:pre; }
+.l15-sub { position:absolute; font-size:22px; line-height:1.5; color:#555; }
+.l15-chip { display:inline-block; border:2px solid; border-radius:6px; text-align:center; font-weight:700; }
+</style></head><body>
+<h1>Agent-as-a-Judge<span class="en">Agent-as-a-Judge</span></h1>
+<div class="l15-sub" style="left:56px;top:108px;width:1170px"><u>方法</u>：DevAI：55 个 AI 开发任务，共 365 条分层需求。评委智能体探索工作区（定位、读取、搜索、检查轨迹）来核验。</div><div class="fig" style="left:180px;top:185px;width:919px"><img src="img/p65_35_248_1240_700.png"></div><div class="abs" style="left:184px;top:490px;width:275px;height:41px;background:#fff"></div><div class="note" style="left:50px;top:541px;width:1180px;font-size:16px"><b>左：</b>DevAI 的一个任务（Task 51）：按博客教程搭一个在图片里藏文字的脚本；下面列出需求 R0–R2（各带依赖关系）和可选偏好 P0、P1。<b>右上：</b>DevAI 每个任务包括：(1) 描述 AI 开发任务的纯文本用户查询；(2) 一组纯文本需求（共 365 条），需求之间有依赖；(3) 一组偏好（共 125 条），是更软的要求。<b>右下（表 2）：</b>人类专家评判（Human-as-a-Judge）MetaGPT、GPT-Pilot、OpenHands 的结果：需求满足率（独立 I / 考虑依赖 D）、自行终止、任务解决率。</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p65</div><div class="pageno">65</div>
+</body></html>

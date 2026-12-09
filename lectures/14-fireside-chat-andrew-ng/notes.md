@@ -4,7 +4,7 @@
 > 讲者：Andrew Ng（吴恩达；DeepLearning.AI 创始人、Coursera 联合创始人、Google Brain 创始负责人、斯坦福计算机系兼职教授）；主持：Diyi Yang
 > 材料：[课程主页](https://cs329z.stanford.edu/) · 英文原视频 https://youtu.be/aDHf1r6ZZRA · 本讲**没有幻灯片**，课程也没有列阅读材料
 >
-> 同系列：[上一讲：Lecture 13 评测基础与基准设计](../13-evaluation-fundamentals-benchmark-design/notes.md) · 下一讲：Lecture 15 LLM 当评委与评测基础设施
+> 同系列：[上一讲：Lecture 13 评测基础与基准设计](../13-evaluation-fundamentals-benchmark-design/notes.md) · [下一讲：Lecture 15 大模型当评委与评测基础设施](../15-llm-as-judge-eval-infrastructure/notes.md)
 >
 > 整理说明：依据英文原声的本地转录稿整理。本讲是对谈，没有幻灯片，所以笔记按对话顺序分节，每节标出视频时间。B 站这一 P 的编号（p14）和课程讲次一致。
 

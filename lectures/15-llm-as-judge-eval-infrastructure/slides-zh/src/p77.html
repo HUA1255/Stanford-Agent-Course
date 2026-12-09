@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l15-tab { position:absolute; border-collapse:collapse; }
+.l15-tab th, .l15-tab td { border:1px solid #bbb; padding:8px 12px; font-size:19px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l15-tab th { background:#f3f3f3; }
+.l15-box { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:left; border-radius:6px;
+           display:flex; flex-direction:column; justify-content:flex-start; line-height:1.45; padding:12px 16px; }
+.l15-cbox { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:center; border-radius:6px;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l15-code { position:absolute; background:#1e1e1e; color:#e6e6e6; padding:16px 20px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:16px; line-height:1.6; white-space:pre; }
+.l15-sub { position:absolute; font-size:22px; line-height:1.5; color:#555; }
+.l15-chip { display:inline-block; border:2px solid; border-radius:6px; text-align:center; font-weight:700; }
+</style></head><body>
+<h1>长度控制的 AlpacaEval<span class="en">Length-Controlled AlpacaEval</span></h1>
+<div class="l15-sub" style="left:56px;top:108px;width:1170px"><u>发现</u>：用冗长来刷分难多了；和 Chatbot Arena 的 Spearman 相关从 0.94 升到 0.98。</div><div class="fig" style="left:30px;top:185px;width:780px"><img src="img/p77_195_250_1085_645.png"></div><div class="note" style="left:840px;top:185px;width:410px;font-size:17px"><b>图 3：</b>让被测模型故意写得简短（concise）、标准（standard）、冗长（verbose），比较两种胜率。<br><br><b>原 AlpacaEval：</b>gpt4_1106_preview 从 22.9 变到 64.3，随提示大幅波动。<br><br><b>长度控制版：</b>同一模型只在 41.9–51.6 之间变化。<br><br>结论：长度控制降低了对「写短点 / 写长点」这类提示的敏感度。</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p77</div><div class="pageno">77</div>
+</body></html>

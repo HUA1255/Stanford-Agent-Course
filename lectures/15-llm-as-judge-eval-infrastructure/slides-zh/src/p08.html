@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l15-tab { position:absolute; border-collapse:collapse; }
+.l15-tab th, .l15-tab td { border:1px solid #bbb; padding:8px 12px; font-size:19px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l15-tab th { background:#f3f3f3; }
+.l15-box { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:left; border-radius:6px;
+           display:flex; flex-direction:column; justify-content:flex-start; line-height:1.45; padding:12px 16px; }
+.l15-cbox { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:center; border-radius:6px;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l15-code { position:absolute; background:#1e1e1e; color:#e6e6e6; padding:16px 20px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:16px; line-height:1.6; white-space:pre; }
+.l15-sub { position:absolute; font-size:22px; line-height:1.5; color:#555; }
+.l15-chip { display:inline-block; border:2px solid; border-radius:6px; text-align:center; font-weight:700; }
+</style></head><body>
+<h1>动机<span class="en">Motivation</span></h1>
+<div class="l15-sub" style="left:56px;top:108px;width:1170px">评分器没校准好，也可能人为地压低或抬高基准分数。</div><div class="note" style="left:560px;top:185px;width:640px;font-size:22px;text-align:center">评分器的判定</div><div class="note" style="left:560px;top:220px;width:320px;font-size:22px;font-weight:700;text-align:center">正确</div><div class="note" style="left:880px;top:220px;width:320px;font-size:22px;font-weight:700;text-align:center">错误</div><div class="note" style="left:240px;top:330px;width:300px;font-size:22px;text-align:center">实际上，<br>解法是</div><div class="note" style="left:420px;top:280px;width:120px;font-size:22px;font-weight:700;text-align:right">正确</div><div class="note" style="left:420px;top:420px;width:120px;font-size:22px;font-weight:700;text-align:right">错误</div><div class="l15-cbox" style="left:560px;top:260px;width:300px;height:120px;font-size:24px;background:#e8f5e9;border-color:#9fd3a6;color:#2e7d32"><b>真阳性</b><span class="en" style="font-size:14px">True Positive</span></div><div class="l15-box" style="left:880px;top:260px;width:320px;height:120px;font-size:16px;background:#fbe3e3;border-color:#9b1c1c;color:#9b1c1c"><b>假阴性：</b>在 τ²-bench 上，Claude Opus 4.5 找到了一个更好的解法，评分器没有考虑到。[Anthropic 博客]</div><div class="l15-box" style="left:560px;top:395px;width:300px;height:130px;font-size:16px;background:#fbe3e3;border-color:#9b1c1c;color:#9b1c1c"><b>假阳性：</b>在 SWE-bench 上，有些补丁通过了 F2P 测试，却没通过没登记的 P2P 测试 [Wang 2025]</div><div class="l15-cbox" style="left:880px;top:395px;width:320px;height:130px;font-size:24px;background:#e8f5e9;border-color:#9fd3a6;color:#2e7d32"><b>真阴性</b><span class="en" style="font-size:14px">True Negative</span></div><div class="note" style="left:60px;top:560px;width:1160px;font-size:16px;color:#666">注：F2P = fail-to-pass，修复前失败、修复后应通过的测试；P2P = pass-to-pass，修复前后都应通过的测试。</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p8</div><div class="pageno">8</div>
+</body></html>

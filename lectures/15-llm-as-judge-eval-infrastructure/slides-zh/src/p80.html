@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l15-tab { position:absolute; border-collapse:collapse; }
+.l15-tab th, .l15-tab td { border:1px solid #bbb; padding:8px 12px; font-size:19px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l15-tab th { background:#f3f3f3; }
+.l15-box { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:left; border-radius:6px;
+           display:flex; flex-direction:column; justify-content:flex-start; line-height:1.45; padding:12px 16px; }
+.l15-cbox { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:center; border-radius:6px;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l15-code { position:absolute; background:#1e1e1e; color:#e6e6e6; padding:16px 20px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:16px; line-height:1.6; white-space:pre; }
+.l15-sub { position:absolute; font-size:22px; line-height:1.5; color:#555; }
+.l15-chip { display:inline-block; border:2px solid; border-radius:6px; text-align:center; font-weight:700; }
+</style></head><body>
+<h1>AutoMetrics<span class="en">AutoMetrics</span></h1>
+<div class="l15-sub" style="left:56px;top:108px;width:1170px"><u>方法</u>：候选指标来自 48 个现有指标（MetricBank）加上自动生成的 LLM 评委标准。对人工标签拟合回归，挑出指标并给它们定权重。</div><div class="fig" style="left:138px;top:185px;width:1003px"><img src="img/p80_70_250_1210_642.png"></div><div class="note" style="left:50px;top:541px;width:1180px;font-size:16px"><b>四步：</b>① 生成指标：根据人工数据自动生成评分细则类指标（如实际考虑、本地文化融入、住宿选项、安全与健康、具体程度），并和 Metric Bank 里的现有指标（INFORMRewardModel、LDLRewardModel、SummaQA、Toxicity……）放在一起，每个指标都附有说明文档便于检索；② 检索前 K 个指标；③ 在人工数据训练集上做 PLS 回归，保留前 N 个并给出权重（如本地文化融入 24.8%）；④ 输出报告（图中是「旅行规划指标」）。</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p80</div><div class="pageno">80</div>
+</body></html>

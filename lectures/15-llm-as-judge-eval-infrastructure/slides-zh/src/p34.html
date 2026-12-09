@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l15-tab { position:absolute; border-collapse:collapse; }
+.l15-tab th, .l15-tab td { border:1px solid #bbb; padding:8px 12px; font-size:19px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l15-tab th { background:#f3f3f3; }
+.l15-box { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:left; border-radius:6px;
+           display:flex; flex-direction:column; justify-content:flex-start; line-height:1.45; padding:12px 16px; }
+.l15-cbox { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:center; border-radius:6px;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l15-code { position:absolute; background:#1e1e1e; color:#e6e6e6; padding:16px 20px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:16px; line-height:1.6; white-space:pre; }
+.l15-sub { position:absolute; font-size:22px; line-height:1.5; color:#555; }
+.l15-chip { display:inline-block; border:2px solid; border-radius:6px; text-align:center; font-weight:700; }
+</style></head><body>
+<h1>LLM 能代替人工评测吗？<span class="en">Can LLMs Replace Human Evaluation?</span></h1>
+<div class="l15-sub" style="left:56px;top:108px;width:1170px"><u>方法</u>：把给专家评分员（英语教师）的同一套说明、样本和问题交给 LLM，任务是故事生成和对抗攻击。</div><div class="fig" style="left:30px;top:185px;width:760px"><img src="img/p34_220_268_1070_692.png"></div><div class="abs" style="left:30px;top:525px;width:161px;height:40px;background:#fff"></div><div class="note" style="left:820px;top:185px;width:430px;font-size:16px"><b>左：</b>开放式故事生成：按一个简短提示写一个短故事。用 WritingPrompts 数据集（短提示 + Reddit 上人写的故事）；实验里用 LLM 评测和人工评测，给人写的故事和故事生成模型写的故事打分。<br><br><b>右：四个属性和对应问题</b><br>1. 语法正确性：故事片段的文字语法正确程度如何？<br>2. 衔接性：故事片段里的句子衔接得好吗？<br>3. 喜爱度：你有多喜欢这段故事？<br>4. 相关性：读一下写这段故事用的提示，故事片段和提示有多相关？</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p34</div><div class="pageno">34</div>
+</body></html>

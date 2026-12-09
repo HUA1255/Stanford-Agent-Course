@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l15-tab { position:absolute; border-collapse:collapse; }
+.l15-tab th, .l15-tab td { border:1px solid #bbb; padding:8px 12px; font-size:19px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l15-tab th { background:#f3f3f3; }
+.l15-box { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:left; border-radius:6px;
+           display:flex; flex-direction:column; justify-content:flex-start; line-height:1.45; padding:12px 16px; }
+.l15-cbox { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:center; border-radius:6px;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l15-code { position:absolute; background:#1e1e1e; color:#e6e6e6; padding:16px 20px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:16px; line-height:1.6; white-space:pre; }
+.l15-sub { position:absolute; font-size:22px; line-height:1.5; color:#555; }
+.l15-chip { display:inline-block; border:2px solid; border-radius:6px; text-align:center; font-weight:700; }
+</style></head><body>
+<h1>LLM 能代替人工评测吗？<span class="en">Can LLMs Replace Human Evaluation?</span></h1>
+<div class="l15-sub" style="left:56px;top:108px;width:1170px"><u>发现</u>：LLM 给文本排序的方式和专家一致，换指令措辞、换采样都很稳定。但对不自然的文本，它比专家宽松。</div><div class="fig" style="left:30px;top:185px;width:740px"><img src="img/p35_285_258_995_650.png"></div><div class="abs" style="left:30px;top:591px;width:120px;height:3px;background:#fff"></div><div class="note" style="left:800px;top:185px;width:450px;font-size:16px"><b>表 1：</b>LLM 评测和人工评测对人写故事、GPT-2 生成故事的结果。每个属性给出 Likert 平均分（下标是标准差）和三位标注者之间的一致性 IAA（Krippendorff α，下标 % 是三人完全一致的比例）。<br><br>评测者：Human（人）、T0、curie、davinci、ChatGPT。<br><br>例：语法正确性上，人给人写故事 3.76、给 GPT-2 故事 3.56；davinci 分别是 4.22 和 4.07，都比人打得高。</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p35</div><div class="pageno">35</div>
+</body></html>

@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l15-tab { position:absolute; border-collapse:collapse; }
+.l15-tab th, .l15-tab td { border:1px solid #bbb; padding:8px 12px; font-size:19px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l15-tab th { background:#f3f3f3; }
+.l15-box { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:left; border-radius:6px;
+           display:flex; flex-direction:column; justify-content:flex-start; line-height:1.45; padding:12px 16px; }
+.l15-cbox { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:center; border-radius:6px;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l15-code { position:absolute; background:#1e1e1e; color:#e6e6e6; padding:16px 20px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:16px; line-height:1.6; white-space:pre; }
+.l15-sub { position:absolute; font-size:22px; line-height:1.5; color:#555; }
+.l15-chip { display:inline-block; border:2px solid; border-radius:6px; text-align:center; font-weight:700; }
+</style></head><body>
+<h1>动机<span class="en">Motivation</span></h1>
+<div class="note" style="left:56px;top:108px;width:1160px;font-size:24px">假设一个任务跑了 5 次，结果是：❌ ✅ ❌ ❌ ✅</div><div class="note" style="left:56px;top:160px;width:1160px;font-size:24px">这个结果怎么报告？</div><ul class="bul" style="left:60px;top:215px;width:1180px"><li style="font-size:23px;"><b>平均（40%）</b>：表达每次尝试的期望成功率。<br>⇒ <i>掩盖了</i>：每次尝试是在抛硬币？还是各个任务要么总通过、要么总失败？</li><li style="font-size:23px;"><b>至少成功一次（是）</b>：说明智能体<i>到底</i>有没有能力解出这个任务。<br>⇒ <i>掩盖了</i>：运气，以及重试的成本。如果重试次数 <b style='color:#2e7d32'>k</b> 可以随便加呢？</li><li style="font-size:23px;"><b>每次都成功（否）</b>：说明能不能放心依赖这个智能体。<br>⇒ <i>掩盖了</i>：差一点就成功的情况，以及可能的基础设施故障。<b style='color:#2e7d32'>k</b> 越大越趋近 0%。</li></ul>
+<div class="zh-mark">中文译制 · 原幻灯片 p10</div><div class="pageno">10</div>
+</body></html>

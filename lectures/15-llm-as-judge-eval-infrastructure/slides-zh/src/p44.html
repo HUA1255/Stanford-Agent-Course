@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l15-tab { position:absolute; border-collapse:collapse; }
+.l15-tab th, .l15-tab td { border:1px solid #bbb; padding:8px 12px; font-size:19px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l15-tab th { background:#f3f3f3; }
+.l15-box { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:left; border-radius:6px;
+           display:flex; flex-direction:column; justify-content:flex-start; line-height:1.45; padding:12px 16px; }
+.l15-cbox { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:center; border-radius:6px;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l15-code { position:absolute; background:#1e1e1e; color:#e6e6e6; padding:16px 20px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:16px; line-height:1.6; white-space:pre; }
+.l15-sub { position:absolute; font-size:22px; line-height:1.5; color:#555; }
+.l15-chip { display:inline-block; border:2px solid; border-radius:6px; text-align:center; font-weight:700; }
+</style></head><body>
+<h1>InstructGPT<span class="en">InstructGPT</span></h1>
+<div class="l15-sub" style="left:56px;top:108px;width:1170px"><u>发现</u>：标注员更喜欢 1.3B InstructGPT 的输出，而不是比它大 100 倍的 175B GPT-3。它也更真实、更少有害内容，退步很小。</div><div class="fig" style="left:93px;top:180px;width:1094px"><img src="img/p44_30_255_1250_645.png"></div><div class="note" style="left:50px;top:541px;width:1180px;font-size:16px"><b>左：</b>各模型对 175B SFT 的胜率随模型大小（1.3B、6B、175B）变化；上下两排分别是留出标注员和训练标注员，左右两列是 GPT 分布和 Instruct 分布的提示。PPO、PPO-ptx（橙、红）最高。<b>右（图 4）：</b>API 分布上的元数据结果：尝试正确的指令、遵守明确约束、幻觉（越低越好）、使用适合客服助手的语言。和 GPT-3 相比，PPO 模型更适合客服场景，更能遵守约束，更少「幻觉」。</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p44</div><div class="pageno">44</div>
+</body></html>

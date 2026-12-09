@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l15-tab { position:absolute; border-collapse:collapse; }
+.l15-tab th, .l15-tab td { border:1px solid #bbb; padding:8px 12px; font-size:19px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l15-tab th { background:#f3f3f3; }
+.l15-box { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:left; border-radius:6px;
+           display:flex; flex-direction:column; justify-content:flex-start; line-height:1.45; padding:12px 16px; }
+.l15-cbox { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:center; border-radius:6px;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l15-code { position:absolute; background:#1e1e1e; color:#e6e6e6; padding:16px 20px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:16px; line-height:1.6; white-space:pre; }
+.l15-sub { position:absolute; font-size:22px; line-height:1.5; color:#555; }
+.l15-chip { display:inline-block; border:2px solid; border-radius:6px; text-align:center; font-weight:700; }
+</style></head><body>
+<h1>G-Eval<span class="en">G-Eval</span></h1>
+<div class="l15-sub" style="left:56px;top:108px;width:1170px"><u>方法</u>：把评价标准（如「连贯性」）交给 GPT-4，让它先写出自己打算怎么评，再给 1–5 分。最终分 = 按 1、2、3、4、5 各自的概率加权平均。</div><div class="fig" style="left:30px;top:185px;width:620px"><img src="img/p28_70_250_715_650.png"></div><div class="abs" style="left:30px;top:568px;width:317px;height:3px;background:#fff"></div><div class="fig" style="left:680px;top:185px;width:400px"><img src="img/p28_755_255_1140_472.png"></div><div class="note" style="left:680px;top:420px;width:560px;font-size:16px"><b>左：G-Eval 框架。</b>任务介绍 + 评价标准 → 自动生成思维链（Auto CoT）评价步骤；输入上下文是新闻文章，输入目标是摘要；G-Eval 给出各分值的概率，加权求和得到最终分（图中示例 2.59）。<br><br><b>右上：提示开头。</b>「你会看到为一篇新闻文章写的一份摘要，任务是按一个指标给摘要打分……」<br><br><b>例：</b>给定新闻文章 + AI 摘要，GPT-4 给事实一致性打 1–5 分。</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p28</div><div class="pageno">28</div>
+</body></html>

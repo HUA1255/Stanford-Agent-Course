@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l15-tab { position:absolute; border-collapse:collapse; }
+.l15-tab th, .l15-tab td { border:1px solid #bbb; padding:8px 12px; font-size:19px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l15-tab th { background:#f3f3f3; }
+.l15-box { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:left; border-radius:6px;
+           display:flex; flex-direction:column; justify-content:flex-start; line-height:1.45; padding:12px 16px; }
+.l15-cbox { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:center; border-radius:6px;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l15-code { position:absolute; background:#1e1e1e; color:#e6e6e6; padding:16px 20px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:16px; line-height:1.6; white-space:pre; }
+.l15-sub { position:absolute; font-size:22px; line-height:1.5; color:#555; }
+.l15-chip { display:inline-block; border:2px solid; border-radius:6px; text-align:center; font-weight:700; }
+</style></head><body>
+<h1>Prometheus<span class="en">Prometheus</span></h1>
+<div class="l15-sub" style="left:56px;top:108px;width:1170px"><u>方法</u>：在 Feedback Collection（1K 条评分细则、20K 条指令、100K 条 GPT-4 反馈）上微调 Llama-2-Chat-13B；输入里包含评分细则和参考答案。</div><div class="fig" style="left:153px;top:185px;width:973px"><img src="img/p50_50_250_1230_668.png"></div><div class="abs" style="left:153px;top:513px;width:289px;height:17px;background:#fff"></div><div class="note" style="left:50px;top:541px;width:1180px;font-size:16px"><b>左：</b>输入的四个部分：指令、待评回答、自定义评分细则、参考答案（5 分答案）；输出两部分：反馈（类似思维链的理由）和 1–5 的整数分。<b>右（图 2）：</b>Feedback Collection 一条样本的组成（例：为提供网上银行服务的金融科技创业公司写商业策略），加上评分细则和参考答案，用 GPT-4 的反馈训练，就能得到一个强的开源评估 LM。</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p50</div><div class="pageno">50</div>
+</body></html>

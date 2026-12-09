@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l15-tab { position:absolute; border-collapse:collapse; }
+.l15-tab th, .l15-tab td { border:1px solid #bbb; padding:8px 12px; font-size:19px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l15-tab th { background:#f3f3f3; }
+.l15-box { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:left; border-radius:6px;
+           display:flex; flex-direction:column; justify-content:flex-start; line-height:1.45; padding:12px 16px; }
+.l15-cbox { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:center; border-radius:6px;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l15-code { position:absolute; background:#1e1e1e; color:#e6e6e6; padding:16px 20px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:16px; line-height:1.6; white-space:pre; }
+.l15-sub { position:absolute; font-size:22px; line-height:1.5; color:#555; }
+.l15-chip { display:inline-block; border:2px solid; border-radius:6px; text-align:center; font-weight:700; }
+</style></head><body>
+<h1>InstructGPT<span class="en">InstructGPT</span></h1>
+<div class="l15-sub" style="left:56px;top:108px;width:1170px"><u>动机</u>：把「从人类反馈中学习摘要」的策略推广到摘要以外。</div><div class="fig" style="left:172px;top:160px;width:936px"><img src="img/p42_40_240_1240_650.png"></div><div class="abs" style="left:172px;top:478px;width:281px;height:3px;background:#fff"></div><div class="note" style="left:50px;top:491px;width:1180px;font-size:16px"><b>左（摘要，黄色高亮）：</b>本文展示了一条让语言模型在大量任务上对齐用户意图的路：用人类反馈微调。先用标注员写的提示和通过 OpenAI API 提交的提示，收集标注员示范的期望行为，用来监督微调 GPT-3；再收集对模型输出的排序，进一步微调。<b>中（表 1）：</b>API 提示数据集的用途分布：生成 45.6%、开放问答 12.4%、头脑风暴 11.2%、聊天 8.4%、改写 6.6%、摘要 4.2%、分类 3.5%、其他 3.5%、封闭问答 2.6%、抽取 1.9%。<b>右（表 2）：</b>示例提示（头脑风暴、生成、改写）。</div><div class="src">来源：Ouyang, Long, et al. “Training language models to follow instructions with human feedback.” NeurIPS 2022</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p42</div><div class="pageno">42</div>
+</body></html>

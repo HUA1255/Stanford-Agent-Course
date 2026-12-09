@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l15-tab { position:absolute; border-collapse:collapse; }
+.l15-tab th, .l15-tab td { border:1px solid #bbb; padding:8px 12px; font-size:19px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l15-tab th { background:#f3f3f3; }
+.l15-box { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:left; border-radius:6px;
+           display:flex; flex-direction:column; justify-content:flex-start; line-height:1.45; padding:12px 16px; }
+.l15-cbox { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:center; border-radius:6px;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l15-code { position:absolute; background:#1e1e1e; color:#e6e6e6; padding:16px 20px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:16px; line-height:1.6; white-space:pre; }
+.l15-sub { position:absolute; font-size:22px; line-height:1.5; color:#555; }
+.l15-chip { display:inline-block; border:2px solid; border-radius:6px; text-align:center; font-weight:700; }
+</style></head><body>
+<h1>LLM 不是公平的评估者<span class="en">LLMs Are Not Fair Evaluators</span></h1>
+<div class="l15-sub" style="left:56px;top:108px;width:1170px"><u>动机</u>：评委比较两个答案时，哪个先给出会有影响吗？</div><div class="fig" style="left:144px;top:175px;width:991px"><img src="img/p71_55_225_1225_632.png"></div><div class="note" style="left:50px;top:531px;width:1180px;font-size:16px"><b>左（摘要，高亮）：</b>我们发现，只要改变候选回答在上下文里的出现顺序，就很容易操纵回答质量的排名；例如用 ChatGPT 当评估者时，Vicuna-13B 在 80 道题里有 66 道能胜过 ChatGPT。<b>中：</b>评委提示模板（问题、助手 1 的回答、助手 2 的回答，要求按有用性、相关性、准确性、细节给 1–10 分，并说明「回答的顺序不影响你的判断」）。<b>右（图 1）：</b>只交换候选回答的顺序就会推翻比较结果（9 比 7 变成 7 比 9），即使提示里已经要求顺序不影响判断。</div><div class="src">来源：Wang et al., “Large Language Models are not Fair Evaluators,” ACL 2024 (arXiv May 2023)</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p71</div><div class="pageno">71</div>
+</body></html>

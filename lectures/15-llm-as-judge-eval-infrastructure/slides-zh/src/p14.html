@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l15-tab { position:absolute; border-collapse:collapse; }
+.l15-tab th, .l15-tab td { border:1px solid #bbb; padding:8px 12px; font-size:19px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l15-tab th { background:#f3f3f3; }
+.l15-box { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:left; border-radius:6px;
+           display:flex; flex-direction:column; justify-content:flex-start; line-height:1.45; padding:12px 16px; }
+.l15-cbox { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:center; border-radius:6px;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l15-code { position:absolute; background:#1e1e1e; color:#e6e6e6; padding:16px 20px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:16px; line-height:1.6; white-space:pre; }
+.l15-sub { position:absolute; font-size:22px; line-height:1.5; color:#555; }
+.l15-chip { display:inline-block; border:2px solid; border-radius:6px; text-align:center; font-weight:700; }
+</style></head><body>
+<h1>基于代码的评分器<span class="en">Code Based Graders</span></h1>
+<div class="l15-sub" style="left:56px;top:108px;width:1170px">把确定性检查写成可运行的脚本，作用在环境或对话记录（transcript）上。</div><div class="note" style="left:60px;top:200px;width:500px;font-size:22px"><b>常见检查</b></div><ul class="bul" style="left:60px;top:250px;width:560px"><li style="font-size:22px;">字符串 / 正则匹配</li><li style="font-size:22px;">单元测试（F2P、P2P）</li><li style="font-size:22px;">环境状态检查</li><li style="font-size:22px;">静态分析</li><li style="font-size:22px;">工具调用检查（调用过 X 吗？）</li></ul><div class="l15-code" style="left:660px;top:200px;width:540px">def grade(env, transcript):
+  # 结果：修复生效了吗？
+  ok = run('pytest tests/') == 0
+  # 结果：订单在吗？
+  ok &= env.db.has_order('u42')
+  # 轨迹：核验过身份吗？
+  ok &= 'verify_id' in transcript.tools
+  return ok</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p14</div><div class="pageno">14</div>
+</body></html>

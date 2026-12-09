@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l15-tab { position:absolute; border-collapse:collapse; }
+.l15-tab th, .l15-tab td { border:1px solid #bbb; padding:8px 12px; font-size:19px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l15-tab th { background:#f3f3f3; }
+.l15-box { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:left; border-radius:6px;
+           display:flex; flex-direction:column; justify-content:flex-start; line-height:1.45; padding:12px 16px; }
+.l15-cbox { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:center; border-radius:6px;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l15-code { position:absolute; background:#1e1e1e; color:#e6e6e6; padding:16px 20px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:16px; line-height:1.6; white-space:pre; }
+.l15-sub { position:absolute; font-size:22px; line-height:1.5; color:#555; }
+.l15-chip { display:inline-block; border:2px solid; border-radius:6px; text-align:center; font-weight:700; }
+</style></head><body>
+<h1>基于代码的评分器<span class="en">Code Based Graders</span></h1>
+<div class="l15-sub" style="left:56px;top:108px;width:1170px">不同任务的单元测试，检查的是一次 rollout 里的不同部分。</div><div class="note" style="left:56px;top:190px;width:1160px;font-size:19px"><b style='color:#1f3fbf'>检查代码库 Checks Codebase</b><span style='float:right'><b style='color:#d4801f'>检查环境 Checks Environment</b></span></div><div class="abs" style="left:60px;top:224px;width:1150px;height:0px;border-top:2px solid #555"></div><div class="note" style="left:1205px;top:213px;width:16px;font-size:12px;color:#555">▶</div><div class="l15-box" style="left:50px;top:240px;width:283px;height:200px;font-size:19px;background:#d6e4f7;border-color:#1f3fbf"><b style='color:#1f3fbf;font-size:22px'>SWE-bench</b><span style='margin-top:6px;color:#1f3fbf'>检查仓库自带的 F2P + P2P 测试</span></div><div class="l15-box" style="left:349px;top:240px;width:283px;height:200px;font-size:19px;background:#d6e4f7;border-color:#1f3fbf"><b style='color:#1f3fbf;font-size:22px'>Terminal-Bench</b><span style='margin-top:6px;color:#1f3fbf'>检查在容器里运行的、针对本任务的测试</span></div><div class="l15-box" style="left:648px;top:240px;width:283px;height:200px;font-size:19px;background:#fbe6d0;border-color:#d4801f"><b style='color:#d4801f;font-size:22px'>τ-bench</b><span style='margin-top:6px;color:#d4801f'>检查数据库最终状态是否等于期望状态</span></div><div class="l15-box" style="left:947px;top:240px;width:283px;height:200px;font-size:19px;background:#fbe6d0;border-color:#d4801f"><b style='color:#d4801f;font-size:22px'>OSWorld</b><span style='margin-top:6px;color:#d4801f'>检查每个任务的脚本，查看文件、配置、应用状态</span></div>
+<div class="zh-mark">中文译制 · 原幻灯片 p15</div><div class="pageno">15</div>
+</body></html>

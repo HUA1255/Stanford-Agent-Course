@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l15-tab { position:absolute; border-collapse:collapse; }
+.l15-tab th, .l15-tab td { border:1px solid #bbb; padding:8px 12px; font-size:19px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l15-tab th { background:#f3f3f3; }
+.l15-box { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:left; border-radius:6px;
+           display:flex; flex-direction:column; justify-content:flex-start; line-height:1.45; padding:12px 16px; }
+.l15-cbox { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:center; border-radius:6px;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l15-code { position:absolute; background:#1e1e1e; color:#e6e6e6; padding:16px 20px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:16px; line-height:1.6; white-space:pre; }
+.l15-sub { position:absolute; font-size:22px; line-height:1.5; color:#555; }
+.l15-chip { display:inline-block; border:2px solid; border-radius:6px; text-align:center; font-weight:700; }
+</style></head><body>
+<h1>基于代码的评分器<span class="en">Code Based Graders</span></h1>
+<div class="l15-sub" style="left:56px;top:108px;width:1170px">但面向代码的评分并不完美！它们只抓得到它们抓的东西，多一点也没有。</div><div class="l15-box" style="left:50px;top:210px;width:380px;height:200px;font-size:21px;background:#fbe3e3;border-color:#d32f2f"><b style='color:#d32f2f;font-size:23px'>规定性强 Prescriptive</b><span style='margin-top:8px'>如果检查的是某个函数或类，解法就<i>必须</i>有这个函数或类。</span></div><div class="l15-box" style="left:450px;top:210px;width:380px;height:200px;font-size:21px;background:#fbe3e3;border-color:#d32f2f"><b style='color:#d32f2f;font-size:23px'>静态 Static</b><span style='margin-top:8px'>测试不会随时间演进。一旦写好，就「定死了」。</span></div><div class="l15-box" style="left:850px;top:210px;width:380px;height:200px;font-size:21px;background:#fbe3e3;border-color:#d32f2f"><b style='color:#d32f2f;font-size:23px'>简化 Reductive</b><span style='margin-top:8px'>测试没覆盖到的东西，都会默认被记为「通过」。</span></div>
+<div class="zh-mark">中文译制 · 原幻灯片 p16</div><div class="pageno">16</div>
+</body></html>

@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l15-tab { position:absolute; border-collapse:collapse; }
+.l15-tab th, .l15-tab td { border:1px solid #bbb; padding:8px 12px; font-size:19px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l15-tab th { background:#f3f3f3; }
+.l15-box { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:left; border-radius:6px;
+           display:flex; flex-direction:column; justify-content:flex-start; line-height:1.45; padding:12px 16px; }
+.l15-cbox { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:center; border-radius:6px;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l15-code { position:absolute; background:#1e1e1e; color:#e6e6e6; padding:16px 20px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:16px; line-height:1.6; white-space:pre; }
+.l15-sub { position:absolute; font-size:22px; line-height:1.5; color:#555; }
+.l15-chip { display:inline-block; border:2px solid; border-radius:6px; text-align:center; font-weight:700; }
+</style></head><body>
+<h1>偏差与验证评判<span class="en">Biases + Validating Judgment</span></h1>
+<ul class="bul" style="left:60px;top:120px;width:1170px"><li style="font-size:24px;">LM 评委可能受答案<b>顺序</b>影响。<ul><li>位置、长度、自我偏好：这些错误总是往同一个方向偏，所以多加样本也抵消不掉。</li></ul></li><li style="font-size:24px;">LM 评委可能受答案<b>长度</b>影响。<ul><li>Wang et al. 2023（位置）、长度控制的 AlpacaEval（长度）</li></ul></li><li style="font-size:24px;">怎样为我的任务搭一个和人的判断一致的评委？<ul><li>AutoMetrics：用一小批人工标签来搭建并检验评委。</li></ul></li></ul>
+<div class="zh-mark">中文译制 · 原幻灯片 p82</div><div class="pageno">82</div>
+</body></html>

@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l15-tab { position:absolute; border-collapse:collapse; }
+.l15-tab th, .l15-tab td { border:1px solid #bbb; padding:8px 12px; font-size:19px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l15-tab th { background:#f3f3f3; }
+.l15-box { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:left; border-radius:6px;
+           display:flex; flex-direction:column; justify-content:flex-start; line-height:1.45; padding:12px 16px; }
+.l15-cbox { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:center; border-radius:6px;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l15-code { position:absolute; background:#1e1e1e; color:#e6e6e6; padding:16px 20px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:16px; line-height:1.6; white-space:pre; }
+.l15-sub { position:absolute; font-size:22px; line-height:1.5; color:#555; }
+.l15-chip { display:inline-block; border:2px solid; border-radius:6px; text-align:center; font-weight:700; }
+</style></head><body>
+<h1>MT-Bench + Chatbot Arena<span class="en">MT-Bench + Chatbot Arena</span></h1>
+<div class="note" style="left:56px;top:110px;width:560px;font-size:24px"><u>方法</u>：</div><ul class="bul" style="left:60px;top:160px;width:540px"><li style="font-size:24px;">收集人类偏好（80 道多轮 MT-Bench 题 + Chatbot Arena 投票）</li><li style="font-size:24px;">然后测试 3 种评委形式：</li></ul><ul class="bul" style="left:80px;top:380px;width:520px"><li style="font-size:18px;"><b>成对比较</b>：给 LLM 评委一个问题和两个回答，判断哪个更好，或判平局。</li><li style="font-size:18px;"><b>单答打分</b>：让 LLM 评委直接给一个回答打分。</li><li style="font-size:18px;"><b>参考引导打分</b>：有时给评委一份参考解法更好，例如数学题。</li></ul><div class="fig" style="left:660px;top:100px;width:580px"><img src="img/p46_600_40_1268_650.png"></div><div class="src">右图：MMLU 题目（美联储在二级市场买债券会怎样？）和追问，LLaMA-13B（A）与 Vicuna-13B（B）作答，GPT-4 判断 B 更好，A 的回答重复、缺少例子。</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p46</div><div class="pageno">46</div>
+</body></html>

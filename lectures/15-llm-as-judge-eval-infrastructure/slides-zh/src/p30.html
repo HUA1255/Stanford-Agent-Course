@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l15-tab { position:absolute; border-collapse:collapse; }
+.l15-tab th, .l15-tab td { border:1px solid #bbb; padding:8px 12px; font-size:19px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l15-tab th { background:#f3f3f3; }
+.l15-box { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:left; border-radius:6px;
+           display:flex; flex-direction:column; justify-content:flex-start; line-height:1.45; padding:12px 16px; }
+.l15-cbox { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:center; border-radius:6px;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l15-code { position:absolute; background:#1e1e1e; color:#e6e6e6; padding:16px 20px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:16px; line-height:1.6; white-space:pre; }
+.l15-sub { position:absolute; font-size:22px; line-height:1.5; color:#555; }
+.l15-chip { display:inline-block; border:2px solid; border-radius:6px; text-align:center; font-weight:700; }
+</style></head><body>
+<h1>GPTScore<span class="en">GPTScore</span></h1>
+<div class="l15-sub" style="left:56px;top:108px;width:1170px"><u>动机</u>：只给出某个方面的自然语言描述，生成式 LM 能给文本的任意方面打分吗？</div><div class="fig" style="left:180px;top:180px;width:919px"><img src="img/p30_150_245_1130_650.png"></div><div class="abs" style="left:180px;top:558px;width:234px;height:3px;background:#fff"></div><div class="note" style="left:50px;top:571px;width:1180px;font-size:17px"><b>图 2：GPTScore 框架。</b>评估协议由任务说明（Task Specification）和方面定义（Aspect Definition）组成，填进模板，可以再加示范样本；输入要评的文本后，用 LM 算出分数。图中以摘要任务的相关性（REL）和信息量（INF）两个方面为例。</div><div class="src">来源：Fu et al., “GPTScore: Evaluate as You Desire,” NAACL 2024 (arXiv Feb 2023)</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p30</div><div class="pageno">30</div>
+</body></html>

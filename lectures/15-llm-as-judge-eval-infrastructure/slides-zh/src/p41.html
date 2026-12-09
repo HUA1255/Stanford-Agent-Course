@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l15-tab { position:absolute; border-collapse:collapse; }
+.l15-tab th, .l15-tab td { border:1px solid #bbb; padding:8px 12px; font-size:19px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l15-tab th { background:#f3f3f3; }
+.l15-box { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:left; border-radius:6px;
+           display:flex; flex-direction:column; justify-content:flex-start; line-height:1.45; padding:12px 16px; }
+.l15-cbox { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:center; border-radius:6px;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l15-code { position:absolute; background:#1e1e1e; color:#e6e6e6; padding:16px 20px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:16px; line-height:1.6; white-space:pre; }
+.l15-sub { position:absolute; font-size:22px; line-height:1.5; color:#555; }
+.l15-chip { display:inline-block; border:2px solid; border-radius:6px; text-align:center; font-weight:700; }
+</style></head><body>
+<h1>从人类反馈中学习摘要<span class="en">Learning to summarize from human feedback</span></h1>
+<div class="l15-sub" style="left:56px;top:108px;width:1170px"><u>发现</u>：摘要胜过人写的参考摘要和更大的监督学习模型；奖励模型比 ROUGE 更能预测人类偏好，并能迁移到新闻。</div><div class="fig" style="left:167px;top:180px;width:945px"><img src="img/p41_100_255_1180_655.png"></div><div class="abs" style="left:167px;top:524px;width:262px;height:7px;background:#fff"></div><div class="note" style="left:50px;top:542px;width:1180px;font-size:16px"><b>左（图 1）：</b>在 TL;DR 数据集上，人们更喜欢模型摘要而不是人写参考摘要的比例，横轴是模型大小（1.3B–12.9B）。虚线 0.5 = 参考摘要；人类反馈（橙）在 0.6–0.7，监督学习（绿）约 0.4，只预训练（蓝）约 0.2–0.36。<b>右（图 3）：</b>四个维度（总体、覆盖度、连贯性、准确性）的评分，比较参考摘要、人类反馈、监督学习、只预训练。</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p41</div><div class="pageno">41</div>
+</body></html>

@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l15-tab { position:absolute; border-collapse:collapse; }
+.l15-tab th, .l15-tab td { border:1px solid #bbb; padding:8px 12px; font-size:19px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l15-tab th { background:#f3f3f3; }
+.l15-box { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:left; border-radius:6px;
+           display:flex; flex-direction:column; justify-content:flex-start; line-height:1.45; padding:12px 16px; }
+.l15-cbox { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:center; border-radius:6px;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l15-code { position:absolute; background:#1e1e1e; color:#e6e6e6; padding:16px 20px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:16px; line-height:1.6; white-space:pre; }
+.l15-sub { position:absolute; font-size:22px; line-height:1.5; color:#555; }
+.l15-chip { display:inline-block; border:2px solid; border-radius:6px; text-align:center; font-weight:700; }
+</style></head><body>
+<h1>长度控制的 AlpacaEval<span class="en">Length-Controlled AlpacaEval</span></h1>
+<div class="l15-sub" style="left:56px;top:108px;width:1170px"><u>动机</u>：LLM 评委偏爱更长的回答，模型也学会了利用这一点。能不能事后去掉一个已知的偏差？</div><div class="fig" style="left:113px;top:180px;width:1054px"><img src="img/p75_30_250_1250_655.png"></div><div class="abs" style="left:122px;top:524px;width:311px;height:7px;background:#fff"></div><div class="note" style="left:50px;top:541px;width:1180px;font-size:17px"><b>上（摘要）：</b>AlpacaEval 和人类偏好高度相关，但众所周知它偏爱输出更长的模型。本文提出长度控制的 AlpacaEval，回答一个反事实问题：「如果模型和基线的输出一样长，偏好会是什么？」<b>下：</b>各指标与 Chatbot Arena 的 Spearman 相关：输出长度 0.35 … MMLU 0.87、MT-bench 0.94、AlpacaEval 2.0 0.94，<b>长度控制版 AlpacaEval 2.0 最高，0.98</b>。</div><div class="src">来源：Dubois et al., “Length-Controlled AlpacaEval: A Simple Way to Debias Automatic Evaluators,” COLM 2024</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p75</div><div class="pageno">75</div>
+</body></html>

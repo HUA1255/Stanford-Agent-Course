@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l15-tab { position:absolute; border-collapse:collapse; }
+.l15-tab th, .l15-tab td { border:1px solid #bbb; padding:8px 12px; font-size:19px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l15-tab th { background:#f3f3f3; }
+.l15-box { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:left; border-radius:6px;
+           display:flex; flex-direction:column; justify-content:flex-start; line-height:1.45; padding:12px 16px; }
+.l15-cbox { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:center; border-radius:6px;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l15-code { position:absolute; background:#1e1e1e; color:#e6e6e6; padding:16px 20px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:16px; line-height:1.6; white-space:pre; }
+.l15-sub { position:absolute; font-size:22px; line-height:1.5; color:#555; }
+.l15-chip { display:inline-block; border:2px solid; border-radius:6px; text-align:center; font-weight:700; }
+</style></head><body>
+<h1>大模型当评委<span class="en">LM-as-a-Judge Graders</span></h1>
+<div class="l15-sub" style="left:56px;top:108px;width:1170px">各个基准要求模型做的判断有多少，差别很大。</div><div class="note" style="left:56px;top:190px;width:1160px;font-size:19px"><b style='color:#111'>具体：一致吗？ Specific: Does it match?</b><span style='float:right'><b style='color:#111'>开放式偏好 Open-ended Preferences</b></span></div><div class="abs" style="left:60px;top:224px;width:1150px;height:0px;border-top:2px solid #555"></div><div class="note" style="left:1205px;top:213px;width:16px;font-size:12px;color:#555">▶</div><div class="l15-box" style="left:50px;top:240px;width:382px;height:230px;font-size:19px;background:#efe4f7;border-color:#7b1fa2"><b style='color:#7b1fa2;font-size:22px'>BrowseComp / HLE</b><span style='margin-top:6px;color:#7b1fa2'><u>评委看到</u><br><span style='color:#333'>回答 + 标准答案</span><br><u>判断</u><br><span style='color:#333'>最终答案是否等价？</span></span></div><div class="l15-box" style="left:448px;top:240px;width:382px;height:230px;font-size:19px;background:#efe4f7;border-color:#7b1fa2"><b style='color:#7b1fa2;font-size:22px'>MT-bench</b><span style='margin-top:6px;color:#7b1fa2'><u>评委看到</u><br><span style='color:#333'>多轮对话</span><br><u>判断</u><br><span style='color:#333'>打 1–10 分，或从两个里挑更好的</span></span></div><div class="l15-box" style="left:846px;top:240px;width:382px;height:230px;font-size:19px;background:#efe4f7;border-color:#7b1fa2"><b style='color:#7b1fa2;font-size:22px'>AlpacaEval</b><span style='margin-top:6px;color:#7b1fa2'><u>评委看到</u><br><span style='color:#333'>模型的回答 vs. 参考回答</span><br><u>判断</u><br><span style='color:#333'>哪个更好（长度控制胜率）</span></span></div>
+<div class="zh-mark">中文译制 · 原幻灯片 p21</div><div class="pageno">21</div>
+</body></html>
