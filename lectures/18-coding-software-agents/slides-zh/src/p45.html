@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l18-tab { position:absolute; border-collapse:collapse; }
+.l18-tab th, .l18-tab td { border:1px solid #bbb; padding:6px 12px; font-size:18px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l18-tab th { background:#f3f3f3; }
+.l18-sub { position:absolute; font-size:23px; line-height:1.5; color:#555; }
+.l18-sub b { color:#333; }
+.l18-frame { position:absolute; border:2px solid #222; padding:12px 18px; font-size:23px; line-height:1.55; color:#333; }
+.l18-div { position:absolute; left:60px; width:1160px; text-align:center; }
+.l18-code { position:absolute; background:#f7f7f7; border:1px solid #ccc; color:#222; padding:10px 14px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:14px; line-height:1.5; white-space:pre; }
+</style></head><body>
+<h1>（3）真实的编程任务难得多<span class="en">(3) Real coding tasks are way harder</span></h1>
+<div class="l18-sub" style="left:56px;top:112px;width:1170px">那真实的软件工作是什么样？看一个<b>开源开发</b>的案例：</div><div class="fig" style="left:40px;top:180px;width:700px"><img src="img/p45_179_224_1101_688.png"></div><div style="position:absolute;background:#fff;left:40px;top:503px;width:169px;height:30px"></div><div class="note" style="left:780px;top:200px;width:460px;font-size:17px;line-height:1.6"><b style='color:#2e7d32'>Open</b>　issue #14363：ascii.qdp 假设 QDP 命令是大写<br>描述：ascii.qdp 认为 QDP 文件里的命令是大写的，比如误差必须写成 "READ SERR 1 2"；但 QDP 本身不区分大小写，可以写 "read serr 1 2"……<br><br>时间线：v1.1 发布 → 有人提 issue → 修复合并 → v1.2 发布<br><br><b style='color:#6a3fbf'>Merged</b>　PR：让 ascii.qdp 不区分大小写（Fixes #14363），下面是改动的 diff。<br><br>一个 issue 加上修复它的 PR，就是天然的「题目 + 答案」。</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p45</div><div class="pageno">45</div>
+</body></html>

@@ -5,7 +5,7 @@
 > 材料：[课程主页](https://cs329z.stanford.edu/) · 幻灯片 [slides.pdf](slides.pdf)（共 64 页，原址 https://web.stanford.edu/class/cs329z/slides/lecture17.pdf）· 中文幻灯片翻页浏览 [slides-zh/index.html](slides-zh/index.html)
 > 课程阅读：https://arxiv.org/abs/2409.00138 · https://arxiv.org/abs/2508.10880 · https://arxiv.org/abs/2601.05918 · https://arxiv.org/abs/2603.02983 · https://openai.com/index/prompt-injections/ · https://www.anthropic.com/news/anthropics-responsible-scaling-policy
 >
-> 同系列：[上一讲：Lecture 16 嘉宾讲座：SWE-bench 是怎样建成的](../16-guest-swe-bench/notes.md) · 下一讲：Lecture 18 编程智能体
+> 同系列：[上一讲：Lecture 16 嘉宾讲座：SWE-bench 是怎样建成的](../16-guest-swe-bench/notes.md) · [下一讲：Lecture 18 编程智能体](../18-coding-software-agents/notes.md)
 >
 > 整理说明：依据英文原声的本地转录稿和幻灯片原文整理；B 站分 P 标题写的是「Lecture 14」，实际是课程第 17 讲。讲者提醒：课件里的数字多来自 2024–2025 年的论文，新模型在同样的任务上可能好一些，记住**攻击和防御的模式**比记住数字更重要。
 

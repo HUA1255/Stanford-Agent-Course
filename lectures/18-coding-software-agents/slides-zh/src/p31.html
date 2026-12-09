@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l18-tab { position:absolute; border-collapse:collapse; }
+.l18-tab th, .l18-tab td { border:1px solid #bbb; padding:6px 12px; font-size:18px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l18-tab th { background:#f3f3f3; }
+.l18-sub { position:absolute; font-size:23px; line-height:1.5; color:#555; }
+.l18-sub b { color:#333; }
+.l18-frame { position:absolute; border:2px solid #222; padding:12px 18px; font-size:23px; line-height:1.55; color:#333; }
+.l18-div { position:absolute; left:60px; width:1160px; text-align:center; }
+.l18-code { position:absolute; background:#f7f7f7; border:1px solid #ccc; color:#222; padding:10px 14px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:14px; line-height:1.5; white-space:pre; }
+</style></head><body>
+<h1>（1）代码像不像，其实不重要……<span class="en">(1) Code similarity doesn’t really matter…</span></h1>
+<div class="l18-sub" style="left:56px;top:112px;width:1170px">HumanEval 不比代码相似度，而是用<b>单元测试</b>来验证每道题。</div><div class="l18-frame" style="left:100px;top:200px;width:1080px;font-size:22px;line-height:1.75;font-family:'Songti SC', serif">在这项工作中，我们关注的任务是<span class='hly'>从 docstring 生成独立的 Python 函数，并通过单元测试自动评估代码样本的正确性</span>。这和自然语言生成不同，那里的样本通常用启发式方法或人工来评。为了准确地给模型做基准测试，<span class='hly'>我们构建了一个包含 164 道原创编程题和单元测试的数据集</span>。这些题考查语言理解、算法和简单数学，有些相当于简单的软件面试题。数据和评测框架发布在 https://www.github.com/openai/human-eval。</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p31</div><div class="pageno">31</div>
+</body></html>

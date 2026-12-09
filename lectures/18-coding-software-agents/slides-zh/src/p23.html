@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l18-tab { position:absolute; border-collapse:collapse; }
+.l18-tab th, .l18-tab td { border:1px solid #bbb; padding:6px 12px; font-size:18px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l18-tab th { background:#f3f3f3; }
+.l18-sub { position:absolute; font-size:23px; line-height:1.5; color:#555; }
+.l18-sub b { color:#333; }
+.l18-frame { position:absolute; border:2px solid #222; padding:12px 18px; font-size:23px; line-height:1.55; color:#333; }
+.l18-div { position:absolute; left:60px; width:1160px; text-align:center; }
+.l18-code { position:absolute; background:#f7f7f7; border:1px solid #ccc; color:#222; padding:10px 14px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:14px; line-height:1.5; white-space:pre; }
+</style></head><body>
+<h1>会写代码的机器<span class="en">Machines that Code</span></h1>
+<div class="l18-sub" style="left:56px;top:112px;width:1170px">到 2020 年前后，已有不少工作把早期语言模型（BERT、ELMo）的组件，如训练和评测方法，搬到编程上。</div><div class="fig" style="left:40px;top:200px;width:780px"><img src="img/p23_142_273_1138_618.png"></div><div class="note" style="left:850px;top:205px;width:390px;font-size:17px;line-height:1.6"><b>表 1：</b>NL2Bash 里自然语言描述和对应的 shell 命令。<br><br>• 在当前目录树里找出包含 TODO 的 .java 文件，打印文件名<br>• 显示当前目录及子目录里最大的 5 个文件<br>• 在系统里找出所有 jpg 图片，打包成 images.tar<br><br>每条描述有多种正确写法。当时还是 seq2seq：模型直接生成命令，用文本匹配打分，不在环境里试错。</div><div class="src">来源：NL2Bash (Lin et al. 2018)</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p23</div><div class="pageno">23</div>
+</body></html>

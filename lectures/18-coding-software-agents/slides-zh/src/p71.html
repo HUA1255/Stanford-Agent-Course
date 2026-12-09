@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l18-tab { position:absolute; border-collapse:collapse; }
+.l18-tab th, .l18-tab td { border:1px solid #bbb; padding:6px 12px; font-size:18px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l18-tab th { background:#f3f3f3; }
+.l18-sub { position:absolute; font-size:23px; line-height:1.5; color:#555; }
+.l18-sub b { color:#333; }
+.l18-frame { position:absolute; border:2px solid #222; padding:12px 18px; font-size:23px; line-height:1.55; color:#333; }
+.l18-div { position:absolute; left:60px; width:1160px; text-align:center; }
+.l18-code { position:absolute; background:#f7f7f7; border:1px solid #ccc; color:#222; padding:10px 14px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:14px; line-height:1.5; white-space:pre; }
+</style></head><body>
+<h1>智能体<span class="en">Agents</span></h1>
+<div class="l18-sub" style="left:56px;top:112px;width:1170px"><b>live-SWE-agent</b>（Xia 等 2025）建在 mini-SWE-agent 之上，说明模型甚至能在解题途中<b>自己合成工具</b>。</div><div class="fig" style="left:40px;top:195px;width:430px"><img src="img/p71_64_265_541_460.png"></div><div class="fig" style="left:40px;top:380px;width:450px"><img src="img/p71_40_444_565_634.png"></div><div class="fig" style="left:510px;top:200px;width:720px"><img src="img/p71_570_282_1240_613.png"></div><div class="note" style="left:510px;top:540px;width:720px;font-size:15px;line-height:1.55"><b>图 2：</b>live-SWE-agent 概览。问题描述和初始提示（「你可以自己造工具来帮助工作流」）进入智能体；智能体调用 <code>cat</code>、<code>grep</code> 等，也会写出<b>自定义工具</b>（如 <code>custom_tool.py</code>）；每步之后反思「造个工具能不能更好地解决问题」；最后提交补丁。</div><div class="note" style="left:40px;top:575px;width:450px;font-size:14px;background:#fff">左下：SWE-bench Verified 和 SWE-Bench Pro 上的解决率，开源和专有脚手架对比。</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p71</div><div class="pageno">71</div>
+</body></html>

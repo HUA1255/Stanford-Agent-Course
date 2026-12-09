@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l18-tab { position:absolute; border-collapse:collapse; }
+.l18-tab th, .l18-tab td { border:1px solid #bbb; padding:6px 12px; font-size:18px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l18-tab th { background:#f3f3f3; }
+.l18-sub { position:absolute; font-size:23px; line-height:1.5; color:#555; }
+.l18-sub b { color:#333; }
+.l18-frame { position:absolute; border:2px solid #222; padding:12px 18px; font-size:23px; line-height:1.55; color:#333; }
+.l18-div { position:absolute; left:60px; width:1160px; text-align:center; }
+.l18-code { position:absolute; background:#f7f7f7; border:1px solid #ccc; color:#222; padding:10px 14px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:14px; line-height:1.5; white-space:pre; }
+</style></head><body>
+<h1>智能体<span class="en">Agents</span></h1>
+<div class="l18-sub" style="left:56px;top:112px;width:1170px">分析智能体轨迹，能发现关于模型行为的有趣现象。</div><div class="fig" style="left:40px;top:180px;width:760px"><img src="img/p63_221_214_1059_644.png"></div><div class="note" style="left:830px;top:190px;width:410px;font-size:16px;line-height:1.55"><b>图 7（左）：</b>SWE-agent + GPT-4 在 SWE-bench 全集上<b>解出</b>的任务里，每一轮调用各种动作的频率（286 条轨迹）。第一轮多是搜索（search_dir 等）或 create（新建文件复现问题）。<br><br><b>图 8（右）：</b>SWE-agent + GPT-4 Turbo <b>没解出</b>的任务里失败模式的分布，每条都用 LM 按表 9 的类别自动标注：<br>实现不正确 39.9%<br>编辑后没能恢复 23.4%<br>没找到要改的位置 12.9%<br>实现过于针对特例 12.1%<br>其余：放弃太早、没能复现、超时、没找到相关文件</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p63</div><div class="pageno">63</div>
+</body></html>

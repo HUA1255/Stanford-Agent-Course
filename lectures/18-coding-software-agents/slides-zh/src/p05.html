@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l18-tab { position:absolute; border-collapse:collapse; }
+.l18-tab th, .l18-tab td { border:1px solid #bbb; padding:6px 12px; font-size:18px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l18-tab th { background:#f3f3f3; }
+.l18-sub { position:absolute; font-size:23px; line-height:1.5; color:#555; }
+.l18-sub b { color:#333; }
+.l18-frame { position:absolute; border:2px solid #222; padding:12px 18px; font-size:23px; line-height:1.55; color:#333; }
+.l18-div { position:absolute; left:60px; width:1160px; text-align:center; }
+.l18-code { position:absolute; background:#f7f7f7; border:1px solid #ccc; color:#222; padding:10px 14px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:14px; line-height:1.5; white-space:pre; }
+</style></head><body>
+<h1>什么是编程智能体？<span class="en">What’s a Coding Agent?</span></h1>
+<div class="l18-sub" style="left:56px;top:112px;width:1170px">回顾 <b>ReAct</b>（Yao 等 2023）：几讲之前讨论过的、最重要的智能体设计模式之一。</div><div class="fig" style="left:40px;top:185px;width:700px"><img src="img/p05_227_252_1053_637.png"></div><div class="note" style="left:770px;top:185px;width:470px;font-size:16px"><b>例子</b>（HotpotQA）<br>问题：除了 Apple Remote，还有什么设备能控制 Apple Remote 最初设计要交互的那个程序？<br><br><b>思考 1：</b>要先搜 Apple Remote，找到它原本控制的程序。<br><b>动作 1：</b><code>Search[Apple Remote]</code><br><b>观察 1：</b>……原本用来控制 Front Row 媒体中心程序……<br><br><b>思考 2–3：</b>再搜 Front Row；没找到就改搜 Front Row (software)。<br><br><b>思考 4：</b>Front Row 可以用 Apple Remote 或<b>键盘功能键</b>控制。<br><b>动作 4：</b><code>Finish[keyboard function keys]</code> ✓</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p5</div><div class="pageno">5</div>
+</body></html>

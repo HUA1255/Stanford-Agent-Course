@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l18-tab { position:absolute; border-collapse:collapse; }
+.l18-tab th, .l18-tab td { border:1px solid #bbb; padding:6px 12px; font-size:18px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l18-tab th { background:#f3f3f3; }
+.l18-sub { position:absolute; font-size:23px; line-height:1.5; color:#555; }
+.l18-sub b { color:#333; }
+.l18-frame { position:absolute; border:2px solid #222; padding:12px 18px; font-size:23px; line-height:1.55; color:#333; }
+.l18-div { position:absolute; left:60px; width:1160px; text-align:center; }
+.l18-code { position:absolute; background:#f7f7f7; border:1px solid #ccc; color:#222; padding:10px 14px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:14px; line-height:1.5; white-space:pre; }
+</style></head><body>
+<h1>智能体<span class="en">Agents</span></h1>
+<div class="l18-sub" style="left:56px;top:112px;width:1170px">为什么不能直接把 GPT-4 接进终端？</div><div class="fig" style="left:60px;top:172px;width:340px"><img src="img/p54_160_207_499_630.png"></div><div class="note" style="left:40px;top:604px;width:430px;font-size:14px;background:#fff">例：问题「找出 testbed 目录及子目录里所有文本文件，拼成一个文件」；智能体 <code>pwd</code>、<code>ls</code>、<code>find …</code>，最后 <code>submit</code>。</div><div class="l18-frame" style="left:480px;top:180px;width:740px;font-size:25px;line-height:1.6">最简单的做法：<br>1. 模型给出 bash 动作。<br>2. 标准输出原样交回给模型。<br><br>但模型<b>很难看懂原始的终端输出</b>。<br><br>人做软件靠 bash、VS Code、vim 这些工具，<br>但模型用不了它们。<b>为什么？</b></div>
+<div class="zh-mark">中文译制 · 原幻灯片 p54</div><div class="pageno">54</div>
+</body></html>

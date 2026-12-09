@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l18-tab { position:absolute; border-collapse:collapse; }
+.l18-tab th, .l18-tab td { border:1px solid #bbb; padding:6px 12px; font-size:18px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l18-tab th { background:#f3f3f3; }
+.l18-sub { position:absolute; font-size:23px; line-height:1.5; color:#555; }
+.l18-sub b { color:#333; }
+.l18-frame { position:absolute; border:2px solid #222; padding:12px 18px; font-size:23px; line-height:1.55; color:#333; }
+.l18-div { position:absolute; left:60px; width:1160px; text-align:center; }
+.l18-code { position:absolute; background:#f7f7f7; border:1px solid #ccc; color:#222; padding:10px 14px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:14px; line-height:1.5; white-space:pre; }
+</style></head><body>
+<h1>会写代码的机器<span class="en">Machines that Code</span></h1>
+<div class="l18-sub" style="left:56px;top:112px;width:1170px"><b>归纳合成</b>提出了「从例子编程」：给一堆输入 / 输出对，生成一个程序（建模成在搜索空间里找）。</div><div class="fig" style="left:40px;top:200px;width:760px"><img src="img/p18_238_264_1042_625.png"></div><div class="note" style="left:830px;top:210px;width:410px;font-size:18px;line-height:1.6"><b>目标：</b>找一个程序拟合例子<br><code>1 → 2　2 → 5　3 → 10</code><br><br><b>父代 1：</b><code>x·x + x</code>　只对 1 个（2 ✓、6 ✗、12 ✗）<br><b>父代 2：</b><code>x + 1</code>　只对 1 个（2 ✓、3 ✗、4 ✗）<br><br><span style='color:#c77700'>交换高亮的部分</span> →<br><b>子代：</b><code>x·x + 1</code>　3 个全对（2 ✓、5 ✓、10 ✓）<br><br>流程：给每个程序打分 → 留下最好的 → 交换片段、微调 → 重复</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p18</div><div class="pageno">18</div>
+</body></html>

@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l18-tab { position:absolute; border-collapse:collapse; }
+.l18-tab th, .l18-tab td { border:1px solid #bbb; padding:6px 12px; font-size:18px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l18-tab th { background:#f3f3f3; }
+.l18-sub { position:absolute; font-size:23px; line-height:1.5; color:#555; }
+.l18-sub b { color:#333; }
+.l18-frame { position:absolute; border:2px solid #222; padding:12px 18px; font-size:23px; line-height:1.55; color:#333; }
+.l18-div { position:absolute; left:60px; width:1160px; text-align:center; }
+.l18-code { position:absolute; background:#f7f7f7; border:1px solid #ccc; color:#222; padding:10px 14px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:14px; line-height:1.5; white-space:pre; }
+</style></head><body>
+<h1>会写代码的机器<span class="en">Machines that Code</span></h1>
+<div class="l18-sub" style="left:56px;top:112px;width:1170px">到 2020 年前后，已有不少工作把早期语言模型（BERT、ELMo）的组件，如训练和评测方法，搬到编程上。</div><div class="fig" style="left:40px;top:195px;width:760px"><img src="img/p22_199_252_1081_648.png"></div><div class="note" style="left:830px;top:200px;width:410px;font-size:17px;line-height:1.6"><b>图 1：</b>一段代码和模型预测的标签。这段 Java 函数把数组反转，模型预测函数名：<br><code>reverseArray</code> 77.34%<br><code>reverse</code> 18.18%<br><code>subArray</code> 1.45%<br><code>copyArray</code> 0.74%<br><br><b>表 1：</b>方法名之间的语义相似，如 <code>size</code> ≈ <code>getSize, length, getCount</code>；<code>done</code> ≈ <code>end, stop, terminate</code>。<br><br>思路来自 word2vec：把代码变成向量。</div><div class="src">来源：code2vec (Alon et al. 2018)</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p22</div><div class="pageno">22</div>
+</body></html>

@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l18-tab { position:absolute; border-collapse:collapse; }
+.l18-tab th, .l18-tab td { border:1px solid #bbb; padding:6px 12px; font-size:18px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l18-tab th { background:#f3f3f3; }
+.l18-sub { position:absolute; font-size:23px; line-height:1.5; color:#555; }
+.l18-sub b { color:#333; }
+.l18-frame { position:absolute; border:2px solid #222; padding:12px 18px; font-size:23px; line-height:1.55; color:#333; }
+.l18-div { position:absolute; left:60px; width:1160px; text-align:center; }
+.l18-code { position:absolute; background:#f7f7f7; border:1px solid #ccc; color:#222; padding:10px 14px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:14px; line-height:1.5; white-space:pre; }
+</style></head><body>
+<h1>智能体<span class="en">Agents</span></h1>
+<div class="l18-sub" style="left:56px;top:112px;width:1170px"><b>mini-SWE-agent</b>（Lieret 等 2025）：SWE-agent 认为大模型需要专门的接口；mini-SWE-agent 说明模型够强以后，<b>大约 100 行、只用 bash</b> 的脚手架就够了。回到 InterCode！</div><div class="fig" style="left:40px;top:220px;width:590px"><img src="img/p70_55_309_628_613.png"></div><div class="fig" style="left:650px;top:220px;width:590px"><img src="img/p70_635_309_1225_613.png"></div><div class="note" style="left:40px;top:540px;width:1200px;font-size:15px;line-height:1.55">左：「真正有用的 100 行 AI 智能体」。2024 年 SWE-bench 和 SWE-agent 帮助开启了编程智能体革命；现在我们问：如果智能体简单 100 倍，还能差不多一样好吗？<br>右：<b>被广泛采用</b>（Meta、NVIDIA、IBM、Nebius、Anyscale、普林斯顿、斯坦福等）；<b>极简</b>：智能体类只有 100 行 Python（环境、模型、脚本另约 100 行）；<b>表现好</b>：SWE-bench Verified 超过 74%，启动比 Claude Code 快得多；可部署在本地、docker/podman 等环境；兼容各种模型。</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p70</div><div class="pageno">70</div>
+</body></html>

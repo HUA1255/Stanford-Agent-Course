@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l18-tab { position:absolute; border-collapse:collapse; }
+.l18-tab th, .l18-tab td { border:1px solid #bbb; padding:6px 12px; font-size:18px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l18-tab th { background:#f3f3f3; }
+.l18-sub { position:absolute; font-size:23px; line-height:1.5; color:#555; }
+.l18-sub b { color:#333; }
+.l18-frame { position:absolute; border:2px solid #222; padding:12px 18px; font-size:23px; line-height:1.55; color:#333; }
+.l18-div { position:absolute; left:60px; width:1160px; text-align:center; }
+.l18-code { position:absolute; background:#f7f7f7; border:1px solid #ccc; color:#222; padding:10px 14px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:14px; line-height:1.5; white-space:pre; }
+</style></head><body>
+<h1>智能体<span class="en">Agents</span></h1>
+<div class="note" style="left:56px;top:120px;width:370px;font-size:24px;line-height:1.6">大模型（Claude 3 Opus、GPT-4 Turbo）常出现「<b>连锁</b>」失败。<br><br>早期研究把<b>上下文管理</b>当作防止这类错误的干预手段。<br><br>从历史里<b>删掉出错的动作</b>，似乎有助于提高模型表现。</div><div class="fig" style="left:570px;top:110px;width:560px"><img src="img/p60_574_123_1236_653.png"></div><div class="note" style="left:1000px;top:610px;width:250px;font-size:14px;color:#555">右：SWE-agent 的上下文</div><div class="note" style="left:570px;top:600px;width:420px;font-size:13px;background:#fff">从上到下：系统提示（描述设定、给出说明、命令文档）→ 示范（一条完整的成功轨迹）→ issue 描述 → 思考 / 动作和响应交替 → 提交 → 补丁文件</div><div class="note" style="left:1135px;top:290px;width:130px;font-size:14px;color:#c62828;background:#fff">旧观察被折叠</div><div class="note" style="left:1135px;top:395px;width:130px;font-size:14px;color:#c62828;background:#fff">没有输出时明确告诉模型</div><div class="note" style="left:440px;top:255px;width:125px;font-size:14px;color:#c62828;text-align:right">旧的格式错误被删掉</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p60</div><div class="pageno">60</div>
+</body></html>

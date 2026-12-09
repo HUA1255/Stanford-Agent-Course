@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l18-tab { position:absolute; border-collapse:collapse; }
+.l18-tab th, .l18-tab td { border:1px solid #bbb; padding:6px 12px; font-size:18px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l18-tab th { background:#f3f3f3; }
+.l18-sub { position:absolute; font-size:23px; line-height:1.5; color:#555; }
+.l18-sub b { color:#333; }
+.l18-frame { position:absolute; border:2px solid #222; padding:12px 18px; font-size:23px; line-height:1.55; color:#333; }
+.l18-div { position:absolute; left:60px; width:1160px; text-align:center; }
+.l18-code { position:absolute; background:#f7f7f7; border:1px solid #ccc; color:#222; padding:10px 14px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:14px; line-height:1.5; white-space:pre; }
+</style></head><body>
+<h1>（2）写代码是交互的<span class="en">(2) Coding is interactive.</span></h1>
+<div class="l18-sub" style="left:56px;top:112px;width:1170px">与其让模型直接生成答案，不如用 <b>ReAct</b> 范式，给模型一个<b>终端环境</b>去改进答案。</div><div class="fig" style="left:40px;top:195px;width:360px"><img src="img/p39_59_256_423_631.png"></div><div class="fig" style="left:440px;top:260px;width:800px"><img src="img/p39_455_350_1236_531.png"></div><div class="note" style="left:40px;top:560px;width:380px;font-size:15px;background:#fff"><b>ReAct：</b>初始消息（让模型交替输出思考、动作、观察）→ 问题 → 智能体输出 &lt;思考&gt; → &lt;动作&gt;，观察是标准输出；最多 n 轮。思考链结束或超过 n 轮就终止。</div><div class="note" style="left:440px;top:460px;width:800px;font-size:17px;line-height:1.6"><b>InterCode 环境：</b>Dockerfile、数据集、奖励函数 → <code>init</code> 初始化环境（执行上下文、执行处理器、数据管理器、奖励函数）。<br>环境：<code>step(action) → reward, observation, done, info</code>；智能体：<code>forward(query, observation) → action</code>。</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p39</div><div class="pageno">39</div>
+</body></html>

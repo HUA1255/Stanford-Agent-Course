@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l18-tab { position:absolute; border-collapse:collapse; }
+.l18-tab th, .l18-tab td { border:1px solid #bbb; padding:6px 12px; font-size:18px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l18-tab th { background:#f3f3f3; }
+.l18-sub { position:absolute; font-size:23px; line-height:1.5; color:#555; }
+.l18-sub b { color:#333; }
+.l18-frame { position:absolute; border:2px solid #222; padding:12px 18px; font-size:23px; line-height:1.55; color:#333; }
+.l18-div { position:absolute; left:60px; width:1160px; text-align:center; }
+.l18-code { position:absolute; background:#f7f7f7; border:1px solid #ccc; color:#222; padding:10px 14px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:14px; line-height:1.5; white-space:pre; }
+</style></head><body>
+<h1>评测（一）<span class="en">Evaluation Pt. 1</span></h1>
+<div class="note" style="left:56px;top:108px;width:800px;font-size:24px;color:#555">到这时……</div><ul class="bul" style="left:56px;top:160px;width:1170px"><li style="font-size:25px;">我们已经有能建模、能生成程序的神经方法。<ul><li><u>code2vec、CodeBERT</u>：把代码和查询变成向量。</li><li><u>CodeXGLUE、CodeT5、PLBART</u>：自然语言到代码。</li></ul></li><li style="font-size:25px;">生成式方法一般用（输出，参考）程序的<b>文本相似度</b>来评测。<ul><li><u>CodeBLEU</u>：为代码语义校准过的 BLEU。</li></ul></li></ul><div class="l18-frame" style="left:56px;top:460px;width:1150px;">接下来是一连串很快的观察，它们把评测从「简单程序的<b>语义相似度</b>」转向「在 GitHub 仓库上<b>按执行结果</b>评测」。<br><span class="en" style="font-size:16px">Coming up, a rapid sequence of observations that shift evaluation from semantic similarity of simple programs to execution-based evaluation of GitHub repositories.</span></div>
+<div class="zh-mark">中文译制 · 原幻灯片 p27</div><div class="pageno">27</div>
+</body></html>

@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l18-tab { position:absolute; border-collapse:collapse; }
+.l18-tab th, .l18-tab td { border:1px solid #bbb; padding:6px 12px; font-size:18px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l18-tab th { background:#f3f3f3; }
+.l18-sub { position:absolute; font-size:23px; line-height:1.5; color:#555; }
+.l18-sub b { color:#333; }
+.l18-frame { position:absolute; border:2px solid #222; padding:12px 18px; font-size:23px; line-height:1.55; color:#333; }
+.l18-div { position:absolute; left:60px; width:1160px; text-align:center; }
+.l18-code { position:absolute; background:#f7f7f7; border:1px solid #ccc; color:#222; padding:10px 14px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:14px; line-height:1.5; white-space:pre; }
+</style></head><body>
+<h1>（3）真实的编程任务难得多<span class="en">(3) Real coding tasks are way harder</span></h1>
+<div class="l18-sub" style="left:56px;top:112px;width:1170px">能不能把这些 issue-PR 对变成编程任务？</div><div class="fig" style="left:40px;top:170px;width:760px"><img src="img/p47_169_207_1111_636.png"></div><div class="note" style="left:830px;top:180px;width:410px;font-size:16px;line-height:1.6"><b>元数据：</b>仓库 sympy/sympy，issue #17006，PR #17022，创建于 2019-06-09，基准提交 b6fbc76<br><br><b>问题描述：</b>对含单位矩阵的表达式用 <code>lambdify</code>，结果出乎意料：应该得到 <code>array([[2, 2], [3, 5]])</code>，实际上 <code>I</code> 被当成了 Python 内置的复数单位。代码打印器应该支持单位矩阵……<br><br><b>测试补丁</b>（右上）：给测试文件加上单位矩阵的用例<br><b>标准补丁</b>（右下）：在 pycode.py 里给打印器加 <code>_print_Identity</code></div>
+<div class="zh-mark">中文译制 · 原幻灯片 p47</div><div class="pageno">47</div>
+</body></html>

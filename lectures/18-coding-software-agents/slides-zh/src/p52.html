@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l18-tab { position:absolute; border-collapse:collapse; }
+.l18-tab th, .l18-tab td { border:1px solid #bbb; padding:6px 12px; font-size:18px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l18-tab th { background:#f3f3f3; }
+.l18-sub { position:absolute; font-size:23px; line-height:1.5; color:#555; }
+.l18-sub b { color:#333; }
+.l18-frame { position:absolute; border:2px solid #222; padding:12px 18px; font-size:23px; line-height:1.55; color:#333; }
+.l18-div { position:absolute; left:60px; width:1160px; text-align:center; }
+.l18-code { position:absolute; background:#f7f7f7; border:1px solid #ccc; color:#222; padding:10px 14px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:14px; line-height:1.5; white-space:pre; }
+</style></head><body>
+<h1>智能体<span class="en">Agents</span></h1>
+<div class="note" style="left:56px;top:108px;width:1100px;font-size:23px;color:#555"><b>起点</b>（2020）</div><ul class="bul" style="left:56px;top:150px;width:1170px"><li style="font-size:22px;">模型从自然语言提示直接生成程序。</li><li style="font-size:22px;">我们用输出和参考答案的语义相似度来评测。</li></ul><div class="note" style="left:56px;top:265px;width:1100px;font-size:23px;color:#555"><b>到了</b>（2024）</div><ul class="bul" style="left:56px;top:307px;width:1170px"><li style="font-size:22px;">模型在终端环境里编写、开发自己的解法。</li><li style="font-size:22px;">我们看它的输出能否通过一组隐藏的单元测试来评测。</li></ul><div class="l18-frame" style="left:56px;top:450px;width:1150px;">模型的表现很大程度上取决于它<b><i>怎样</i></b>接触环境。我们能不能设计中间的<b>脚手架</b>来提高表现？<br><span class="en" style="font-size:16px">Model performance is heavily influenced by how the model touches the environment. Can we design the scaffold middleware to improve performance?</span></div>
+<div class="zh-mark">中文译制 · 原幻灯片 p52</div><div class="pageno">52</div>
+</body></html>

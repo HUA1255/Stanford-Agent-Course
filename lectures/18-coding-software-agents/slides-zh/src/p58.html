@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l18-tab { position:absolute; border-collapse:collapse; }
+.l18-tab th, .l18-tab td { border:1px solid #bbb; padding:6px 12px; font-size:18px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l18-tab th { background:#f3f3f3; }
+.l18-sub { position:absolute; font-size:23px; line-height:1.5; color:#555; }
+.l18-sub b { color:#333; }
+.l18-frame { position:absolute; border:2px solid #222; padding:12px 18px; font-size:23px; line-height:1.55; color:#333; }
+.l18-div { position:absolute; left:60px; width:1160px; text-align:center; }
+.l18-code { position:absolute; background:#f7f7f7; border:1px solid #ccc; color:#222; padding:10px 14px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:14px; line-height:1.5; white-space:pre; }
+</style></head><body>
+<h1>智能体<span class="en">Agents</span></h1>
+<div class="l18-sub" style="left:56px;top:112px;width:1170px">为什么原版 InterCode（模型给 bash ⇒ 拿到标准输出）在这里行不通？</div><div class="fig" style="left:40px;top:160px;width:780px"><img src="img/p58_91_207_1189_630.png"></div><div class="note" style="left:840px;top:165px;width:410px;font-size:15px;line-height:1.55">issue（sympy 24102）：<code>parse_mathematica</code> 不能解析希腊字母等字符。<br><br><b style='color:#c62828'>只用 bash</b>：<code>cat</code> 看文件（1075 行被省略），<code>sed -i</code> 改要写一堆转义；没有输出，模型以为「理解错了」，又写 Python 脚本去改。<br><u>失败模式</u>：① 没有标准输出 → 不确定；② cat 塞满上下文；③ 模型要记住很多状态（行号、改前改后）。<br><br><b>编辑函数</b>：<code>edit 1055:1058 [代码] end_of_edit</code><br><b style='color:#c77700'>不做 lint</b>：改坏了缩进；<u>自己造成的编辑错误很难恢复</u>。<br><b style='color:#2e7d32'>做 lint</b>：「修改引入了 E999 IndentationError，<b>没有生效</b>，请修正后重试」，并展示原代码。<br><u>以模型为中心的编辑</u> = ① 显示改前改后 ② 防止错误</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p58</div><div class="pageno">58</div>
+</body></html>

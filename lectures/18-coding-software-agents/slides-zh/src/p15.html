@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l18-tab { position:absolute; border-collapse:collapse; }
+.l18-tab th, .l18-tab td { border:1px solid #bbb; padding:6px 12px; font-size:18px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l18-tab th { background:#f3f3f3; }
+.l18-sub { position:absolute; font-size:23px; line-height:1.5; color:#555; }
+.l18-sub b { color:#333; }
+.l18-frame { position:absolute; border:2px solid #222; padding:12px 18px; font-size:23px; line-height:1.55; color:#333; }
+.l18-div { position:absolute; left:60px; width:1160px; text-align:center; }
+.l18-code { position:absolute; background:#f7f7f7; border:1px solid #ccc; color:#222; padding:10px 14px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:14px; line-height:1.5; white-space:pre; }
+</style></head><body>
+<h1>会写代码的机器<span class="en">Machines that Code</span></h1>
+<div class="l18-sub" style="left:56px;top:112px;width:1170px">［1960 年代］<b>程序合成</b>是编程语言（PL）的一个分支，最早尝试从规约自动生成程序。</div><div class="fig" style="left:40px;top:190px;width:660px"><img src="img/p15_216_249_1064_656.png"></div><table class="l18-tab" style="left:725px;top:210px;width:520px"><tr><th style="font-size:17px;width:16%;"></th><th style="font-size:17px;width:42%;">演绎式 Deductive</th><th style="font-size:17px;width:42%;">归纳式 Inductive</th></tr><tr><td style="font-size:17px;">输入</td><td style="font-size:17px;">形式规约</td><td style="font-size:17px;">输入输出例子</td></tr><tr><td style="font-size:17px;">做法</td><td style="font-size:17px;">用定理证明或逐步求精推导</td><td style="font-size:17px;">搜索一个满足所有例子的程序</td></tr><tr><td style="font-size:17px;">优点</td><td style="font-size:17px;">构造即正确</td><td style="font-size:17px;">例子容易给</td></tr><tr><td style="font-size:17px;">缺点</td><td style="font-size:17px;">规约很难写</td><td style="font-size:17px;">可能过拟合这些例子</td></tr></table><div class="note" style="left:725px;top:470px;width:520px;font-size:16px">两条路得到同一个程序：<code>def f(xs): return xs[::-1]</code>（反转列表）。<br>演绎式代表：Green ’69、Manna &amp; Waldinger ’80、KIDS ’90<br>归纳式代表：Summers ’77、FlashFill ’11、DeepCoder ’17</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p15</div><div class="pageno">15</div>
+</body></html>

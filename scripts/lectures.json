@@ -33,7 +33,7 @@
    "readings": ["https://arxiv.org/abs/2310.06770"]},
   {"no": 17, "slug": "agent-safety-guardrails", "date": "2026-11-18", "unit": "Safety", "title": "Agent Safety & Guardrails", "slides": "lecture17.pdf",
    "readings": ["https://arxiv.org/abs/2409.00138", "https://arxiv.org/abs/2508.10880", "https://arxiv.org/abs/2601.05918", "https://arxiv.org/abs/2603.02983", "https://openai.com/index/prompt-injections/", "https://www.anthropic.com/news/anthropics-responsible-scaling-policy"]},
-  {"no": 18, "slug": "coding-software-agents", "date": "2026-11-30", "unit": "Coding Agents & Personal Agents", "title": "Coding & Software Agents", "slides_expected": "lecture18.pdf",
+  {"no": 18, "slug": "coding-software-agents", "date": "2026-11-30", "unit": "Coding Agents & Personal Agents", "title": "Coding & Software Agents", "slides": "lecture18.pdf",
    "readings": ["https://arxiv.org/abs/2405.15793", "https://arxiv.org/abs/2407.16741", "https://www.anthropic.com/engineering/claude-code-best-practices", "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents"]},
   {"no": 19, "slug": "personal-agents", "date": "2026-12-02", "unit": "Coding Agents & Personal Agents", "title": "Personal Agents", "slides_expected": "lecture19.pdf",
    "readings": ["https://arxiv.org/abs/2505.10831", "https://arxiv.org/abs/2603.05923", "https://github.com/openclaw/openclaw"]}

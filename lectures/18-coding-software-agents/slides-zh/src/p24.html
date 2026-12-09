@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l18-tab { position:absolute; border-collapse:collapse; }
+.l18-tab th, .l18-tab td { border:1px solid #bbb; padding:6px 12px; font-size:18px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l18-tab th { background:#f3f3f3; }
+.l18-sub { position:absolute; font-size:23px; line-height:1.5; color:#555; }
+.l18-sub b { color:#333; }
+.l18-frame { position:absolute; border:2px solid #222; padding:12px 18px; font-size:23px; line-height:1.55; color:#333; }
+.l18-div { position:absolute; left:60px; width:1160px; text-align:center; }
+.l18-code { position:absolute; background:#f7f7f7; border:1px solid #ccc; color:#222; padding:10px 14px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:14px; line-height:1.5; white-space:pre; }
+</style></head><body>
+<h1>会写代码的机器<span class="en">Machines that Code</span></h1>
+<div class="l18-sub" style="left:56px;top:112px;width:1170px">到 2020 年前后，已有不少工作把早期语言模型（BERT、ELMo）的组件，如训练和评测方法，搬到编程上。</div><div class="fig" style="left:40px;top:200px;width:420px"><img src="img/p24_43_273_510_618.png"></div><div class="fig" style="left:490px;top:210px;width:750px"><img src="img/p24_510_287_1237_603.png"></div><div class="note" style="left:40px;top:520px;width:420px;font-size:15px;background:#fff">图 1：一个 NL-PL 对的例子。自然语言（红色）是函数文档的第一段（黑色虚线框）。</div><div class="note" style="left:490px;top:560px;width:750px;font-size:15px">右：预训练任务「替换词检测」。NL 生成器和代码生成器分别把 [MASK] 位置采样替换掉，判别器判断每个位置是原词（original）还是被替换的（replaced）。</div><div class="src">来源：CodeBERT (Feng et al. 2020)</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p24</div><div class="pageno">24</div>
+</body></html>

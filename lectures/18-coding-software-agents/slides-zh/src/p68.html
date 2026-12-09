@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l18-tab { position:absolute; border-collapse:collapse; }
+.l18-tab th, .l18-tab td { border:1px solid #bbb; padding:6px 12px; font-size:18px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l18-tab th { background:#f3f3f3; }
+.l18-sub { position:absolute; font-size:23px; line-height:1.5; color:#555; }
+.l18-sub b { color:#333; }
+.l18-frame { position:absolute; border:2px solid #222; padding:12px 18px; font-size:23px; line-height:1.55; color:#333; }
+.l18-div { position:absolute; left:60px; width:1160px; text-align:center; }
+.l18-code { position:absolute; background:#f7f7f7; border:1px solid #ccc; color:#222; padding:10px 14px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:14px; line-height:1.5; white-space:pre; }
+</style></head><body>
+<h1>智能体<span class="en">Agents</span></h1>
+<div class="l18-sub" style="left:56px;top:112px;width:1170px"><b>Agentless</b>（Xia 等 2024）：SWE-agent 让模型决定每一步，Agentless 把决定<b>全部去掉</b>（定位 → 修复 → 验证），成本只是零头，表现仍有竞争力。</div><div class="fig" style="left:40px;top:230px;width:520px"><img src="img/p68_44_350_596_532.png"></div><div class="fig" style="left:580px;top:210px;width:660px"><img src="img/p68_615_259_1236_623.png"></div><div class="note" style="left:40px;top:430px;width:500px;font-size:16px;line-height:1.6">《Agentless：揭开基于 LLM 的软件工程智能体的神秘面纱》<br>Chunqiu Steven Xia、Yinlin Deng、Soren Dunn、Lingming Zhang（UIUC）<br><br><b>图 1（右）：</b>先把仓库结构交给模型<b>定位</b>到文件，再到类 / 函数，再到要改的行；然后<b>修复</b>，生成多个候选补丁；最后生成复现测试，过滤、排序补丁（<b>验证</b>），交出一个补丁。</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p68</div><div class="pageno">68</div>
+</body></html>

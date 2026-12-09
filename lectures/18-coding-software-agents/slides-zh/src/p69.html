@@ -1,0 +1,15 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l18-tab { position:absolute; border-collapse:collapse; }
+.l18-tab th, .l18-tab td { border:1px solid #bbb; padding:6px 12px; font-size:18px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l18-tab th { background:#f3f3f3; }
+.l18-sub { position:absolute; font-size:23px; line-height:1.5; color:#555; }
+.l18-sub b { color:#333; }
+.l18-frame { position:absolute; border:2px solid #222; padding:12px 18px; font-size:23px; line-height:1.55; color:#333; }
+.l18-div { position:absolute; left:60px; width:1160px; text-align:center; }
+.l18-code { position:absolute; background:#f7f7f7; border:1px solid #ccc; color:#222; padding:10px 14px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:14px; line-height:1.5; white-space:pre; }
+</style></head><body>
+<h1>智能体<span class="en">Agents</span></h1>
+<div class="l18-sub" style="left:56px;top:112px;width:1170px"><b>SWE-Search</b>（Antoniades 等 2024）：SWE-agent 只走一条轨迹，SWE-Search 用树搜索探索多条，碰到死路就回退；在测试时花更多计算，换更好的结果。</div><div class="fig" style="left:40px;top:220px;width:480px"><img src="img/p69_80_302_603_481.png"></div><div class="fig" style="left:40px;top:390px;width:480px"><img src="img/p69_71_481_612_648.png"></div><div class="fig" style="left:560px;top:215px;width:520px"><img src="img/p69_629_302_1200_683.png"></div><div class="note" style="left:1090px;top:230px;width:160px;font-size:14px">右：<b>图 1</b>，SWE-Search 概览：<br>扩展、树搜索、评估三部分</div><div class="note" style="left:40px;top:560px;width:1200px;font-size:15px;line-height:1.55">《SWE-Search：用蒙特卡洛树搜索和迭代改进增强软件智能体》。<b>表 1</b>（左下）：SWE-bench Lite 上的解决率对比，Moatless-v0.0.2 / Moatless-Adapted / SWE-Search，例：GPT-4o 24.3 / 25.7 / 31.0，Qwen-2.5-72b-Instruct 18.0 → 24.7（+27%）；5 个模型平均提升 <b>+23%</b>。树里每个状态是一个节点，每个动作是一条边；评估时综合轨迹、文件上下文、测试结果，给出数值和文字反馈。</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p69</div><div class="pageno">69</div>
+</body></html>
