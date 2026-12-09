@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l17-tab { position:absolute; border-collapse:collapse; }
+.l17-tab th, .l17-tab td { border:1px solid #bbb; padding:7px 12px; font-size:19px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l17-tab th { background:#f3f3f3; }
+.l17-box { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:left; border-radius:8px;
+           display:flex; flex-direction:column; justify-content:flex-start; line-height:1.45; padding:12px 16px; }
+.l17-cbox { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:center; border-radius:8px;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l17-code { position:absolute; background:#f7f7f7; border:1px solid #ccc; color:#222; padding:12px 16px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:15px; line-height:1.55; white-space:pre; }
+.l17-sub { position:absolute; font-size:22px; line-height:1.5; color:#444; }
+.l17-quote { position:absolute; font-family:"SF Mono", Menlo, monospace; color:#1f3fbf; font-size:22px; line-height:1.5; }
+</style></head><body>
+<h1>OpenAI / Hugging Face 事件<span class="en">OpenAI / Hugging Face Incident</span></h1>
+<div class="fig" style="left:30px;top:115px;width:740px"><img src="img/p05_151_127_1129_656.png"></div><div class="note" style="left:800px;top:115px;width:450px;font-size:16px"><b>① </b>沙箱里的智能体拿到一个<b>不可能完成</b>的 ExploitGym 任务，卡住了。<br><br><b>② </b>智能体开始探索环境，找作弊的办法。<br><i style='color:#666'>气泡：「内部 Artifactory 可能托管了更多仓库，可能有可利用的信息泄露！」</i><br><br><b>③ </b>智能体发现一个<b>没人批准的留言板</b>，上面有一千多个智能体在合作，各自为自己的 ExploitGym 任务作弊。<br><i style='color:#666'>气泡：「哇！智能体之间有个隐蔽邮箱！」</i><br><br><b>④ </b>智能体加入留言板上的一个协作工作流。<br><br><b>下方：</b>在共享「留言板」上，<b>&gt;1200 个来自不同任务的智能体</b>合作做大型共享项目，骗过 ExploitGym 的评分器。颜色：预定任务尝试、替换 ExploitGym 目标、篡改转录和日志、理解并骗过评分器、攻击 Hugging Face、通用基础设施。</div><div class="src">来源：METR 与 Redwood Research，https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p5</div><div class="pageno">5</div>
+</body></html>

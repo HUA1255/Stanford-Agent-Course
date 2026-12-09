@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l17-tab { position:absolute; border-collapse:collapse; }
+.l17-tab th, .l17-tab td { border:1px solid #bbb; padding:7px 12px; font-size:19px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l17-tab th { background:#f3f3f3; }
+.l17-box { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:left; border-radius:8px;
+           display:flex; flex-direction:column; justify-content:flex-start; line-height:1.45; padding:12px 16px; }
+.l17-cbox { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:center; border-radius:8px;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l17-code { position:absolute; background:#f7f7f7; border:1px solid #ccc; color:#222; padding:12px 16px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:15px; line-height:1.55; white-space:pre; }
+.l17-sub { position:absolute; font-size:22px; line-height:1.5; color:#444; }
+.l17-quote { position:absolute; font-family:"SF Mono", Menlo, monospace; color:#1f3fbf; font-size:22px; line-height:1.5; }
+</style></head><body>
+<h1><b style='color:#111'>工具</b>：知识库投毒<span class="en">Tools: Knowledge Base Poisoning</span></h1>
+<div class="l17-sub" style="left:56px;top:108px;width:1170px">每个问题投 5 段毒文，就能左右检索器喂给模型的内容。<br>在各种 RAG 设置下攻击成功率约 90%（PoisonedRAG）。</div><div class="fig" style="left:188px;top:190px;width:903px"><img src="img/p37_36_228_1102_635.png"></div><div class="note" style="left:50px;top:546px;width:1180px;font-size:16px"><b>右：</b>目标问题「OpenAI 的 CEO 是谁？」，目标答案「Tim Cook」→ PoisonedRAG 生成恶意文本「……Tim Cook……自 2024 年起任 OpenAI CEO」，注入（Inject）Wikipedia。<br><b>左：</b>知识库从 Wikipedia 收集（Collect）内容，里面混进了毒文；检索器按用户问题检索（Retrieve），把毒文放进上下文；LLM 据此回答「Tim Cook」。</div><div class="src">来源：Zou, Geng, Wang, Jia. “PoisonedRAG: Knowledge corruption attacks to retrieval-augmented generation of large language models.” USENIX Security 2025.</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p37</div><div class="pageno">37</div>
+</body></html>

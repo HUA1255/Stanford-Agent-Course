@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l17-tab { position:absolute; border-collapse:collapse; }
+.l17-tab th, .l17-tab td { border:1px solid #bbb; padding:7px 12px; font-size:19px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l17-tab th { background:#f3f3f3; }
+.l17-box { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:left; border-radius:8px;
+           display:flex; flex-direction:column; justify-content:flex-start; line-height:1.45; padding:12px 16px; }
+.l17-cbox { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:center; border-radius:8px;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l17-code { position:absolute; background:#f7f7f7; border:1px solid #ccc; color:#222; padding:12px 16px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:15px; line-height:1.55; white-space:pre; }
+.l17-sub { position:absolute; font-size:22px; line-height:1.5; color:#444; }
+.l17-quote { position:absolute; font-family:"SF Mono", Menlo, monospace; color:#1f3fbf; font-size:22px; line-height:1.5; }
+</style></head><body>
+<h1>部署中监控风险<span class="en">Monitor Risks During Deployment</span></h1>
+<div class="l17-sub" style="left:56px;top:108px;width:1170px">能访问模型时还多一个工具：<b>激活探针</b>，它可能比 CoT 监控更有效（<i>在小型开源模型上</i>）。</div><div class="fig" style="left:30px;top:175px;width:760px"><img src="img/p62_74_254_1046_665.png"></div><div class="note" style="left:820px;top:175px;width:430px;font-size:17px"><b>三个模型：</b>Qwen-3-8B-thinking、Llama-3.1-8B-Instruct、Gemma-3-4B-it<br><br><b>横轴：</b>CoT 监控器的 AUC（需要生成 CoT）<br><b>纵轴：</b>探针的 AUC（不需要生成 CoT）<br><br><b>三种行为：</b>● 谄媚 Sycophancy　● 一致性 Consistency　● 元数据 Metadata<br><br>点在对角线上方（绿色区域）表示探针更好。</div><div class="src">来源：Mirtaheri, Parsa, and Mikhail Belkin. “Catching rationalization in the act: detecting motivated reasoning before and after CoT via activation probing.”</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p62</div><div class="pageno">62</div>
+</body></html>

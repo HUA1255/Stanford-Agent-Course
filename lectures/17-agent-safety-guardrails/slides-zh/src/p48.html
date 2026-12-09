@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l17-tab { position:absolute; border-collapse:collapse; }
+.l17-tab th, .l17-tab td { border:1px solid #bbb; padding:7px 12px; font-size:19px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l17-tab th { background:#f3f3f3; }
+.l17-box { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:left; border-radius:8px;
+           display:flex; flex-direction:column; justify-content:flex-start; line-height:1.45; padding:12px 16px; }
+.l17-cbox { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:center; border-radius:8px;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l17-code { position:absolute; background:#f7f7f7; border:1px solid #ccc; color:#222; padding:12px 16px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:15px; line-height:1.55; white-space:pre; }
+.l17-sub { position:absolute; font-size:22px; line-height:1.5; color:#444; }
+.l17-quote { position:absolute; font-family:"SF Mono", Menlo, monospace; color:#1f3fbf; font-size:22px; line-height:1.5; }
+</style></head><body>
+<h1><b style='color:#111'>合谋</b>：用记忆控制和目标调整来防御<span class="en">Collusion: Defense via Memory Control and Objective Shaping</span></h1>
+<div class="note" style="left:56px;top:115px;width:800px;font-size:23px"><b>让智能体的记忆更短、更粗略</b></div><div class="fig" style="left:40px;top:160px;width:600px"><img src="img/p48_77_207_688_411.png"></div><div class="note" style="left:670px;top:180px;width:560px;font-size:17px">两个模型（Gemini-3.7-Flash、Gemini-3.1-Flash-Lite），横轴是回合 1–10，纵轴是合谋比例。<br>三条线：无记忆（No memory）、只记最近 3 回合（Last 3 episodes）、默认（Default）。<br>无记忆时几乎不合谋；记得越少，合谋越少。</div><div class="note" style="left:56px;top:375px;width:800px;font-size:23px"><b>改成分开奖励，合谋下降</b></div><div class="fig" style="left:330px;top:420px;width:560px"><img src="img/p48_355_482_953_691.png"></div><div class="l17-box" style="left:30px;top:430px;width:285px;height:175px;font-size:17px;background:#fff;border-color:#999;align-items:center;text-align:center"><b>默认（共享）</b><span>奖励 = <i>我</i>对你的判定正确 + <i>你</i>对我的判定正确</span></div><div class="l17-box" style="left:910px;top:430px;width:330px;height:175px;font-size:17px;background:#fff;border-color:#999;align-items:center;text-align:center"><b>分开奖励</b><span>奖励 = 你对我的判定正确</span><span style='font-size:15px;color:#555;margin-top:6px'>灰线：默认；蓝线：分开</span></div>
+<div class="zh-mark">中文译制 · 原幻灯片 p48</div><div class="pageno">48</div>
+</body></html>

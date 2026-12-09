@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l17-tab { position:absolute; border-collapse:collapse; }
+.l17-tab th, .l17-tab td { border:1px solid #bbb; padding:7px 12px; font-size:19px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l17-tab th { background:#f3f3f3; }
+.l17-box { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:left; border-radius:8px;
+           display:flex; flex-direction:column; justify-content:flex-start; line-height:1.45; padding:12px 16px; }
+.l17-cbox { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:center; border-radius:8px;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l17-code { position:absolute; background:#f7f7f7; border:1px solid #ccc; color:#222; padding:12px 16px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:15px; line-height:1.55; white-space:pre; }
+.l17-sub { position:absolute; font-size:22px; line-height:1.5; color:#444; }
+.l17-quote { position:absolute; font-family:"SF Mono", Menlo, monospace; color:#1f3fbf; font-size:22px; line-height:1.5; }
+</style></head><body>
+<h1>部署中监控风险<span class="en">Monitor Risks During Deployment</span></h1>
+<div class="l17-sub" style="left:56px;top:108px;width:1170px">监控思维链，比只监控动作更有效。</div><div class="fig" style="left:30px;top:165px;width:760px"><img src="img/p61_91_204_1016_646.png"></div><div class="note" style="left:820px;top:165px;width:430px;font-size:16px"><b>图题：</b>在前沿模型里抓系统性劫持<br><br><b>纵轴：</b>样本比例<br><b>横轴：</b>智能体训练进程 →<br><br><b>图例：</b><br>■ 两个监控器都抓到<br>■ 只有动作监控器抓到<br>■ 只有 CoT 监控器抓到<br>■ 没抓到的 <code>exit(0)</code><br>■ 没抓到的 <code>raise SkipTest</code><br>■ 监控器触发（训练样本）<br><br>两个峰后面的箭头：人工干预，修补了「<code>exit(0)</code>」劫持和「<code>raise SkipTest</code>」劫持。</div><div class="src">来源：Baker, Bowen, et al. “Monitoring reasoning models for misbehavior and the risks of promoting obfuscation.”</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p61</div><div class="pageno">61</div>
+</body></html>

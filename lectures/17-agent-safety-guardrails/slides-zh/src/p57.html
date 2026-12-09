@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l17-tab { position:absolute; border-collapse:collapse; }
+.l17-tab th, .l17-tab td { border:1px solid #bbb; padding:7px 12px; font-size:19px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l17-tab th { background:#f3f3f3; }
+.l17-box { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:left; border-radius:8px;
+           display:flex; flex-direction:column; justify-content:flex-start; line-height:1.45; padding:12px 16px; }
+.l17-cbox { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:center; border-radius:8px;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l17-code { position:absolute; background:#f7f7f7; border:1px solid #ccc; color:#222; padding:12px 16px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:15px; line-height:1.55; white-space:pre; }
+.l17-sub { position:absolute; font-size:22px; line-height:1.5; color:#444; }
+.l17-quote { position:absolute; font-family:"SF Mono", Menlo, monospace; color:#1f3fbf; font-size:22px; line-height:1.5; }
+</style></head><body>
+<h1>CaMeL：把规划和不可信数据分开<span class="en">CaMeL: Separate Planning from Untrusted Data</span></h1>
+<div class="l17-sub" style="left:56px;top:108px;width:1170px">CaMeL 挡住了几乎所有 AgentDojo 攻击，同时保留了大部分任务效用。</div><div class="fig" style="left:202px;top:165px;width:876px"><img src="img/p57_84_229_1148_648.png"></div><div class="note" style="left:50px;top:521px;width:1180px;font-size:17px"><b>左 · 效用：</b>banking、slack、travel、workspace 四个领域，对比 CaMeL、Prompt Sandwiching、Spotlighting、Tool Filter、无防御模型。<br><b>右 · 安全：</b>成功攻击数（越少越好）。CaMeL 接近 0；「CaMeL（无策略）」出现过<b>数据流被劫持</b>；Spotlighting、Tool Filter、Prompt Sandwiching、无防御模型依次更多。</div><div class="src">来源：Debenedetti, Edoardo, et al. “Defeating Prompt Injections by Design.”</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p57</div><div class="pageno">57</div>
+</body></html>

@@ -4,7 +4,7 @@
 > 嘉宾：Carlos Jimenez（普林斯顿博士，SWE-bench 第一作者，一直做评测）、Alexander Wettig（普林斯顿博士，做预训练和长上下文训练；毕业后在 Cursor 一年，现在在 Anthropic 做预训练）；主持：John Yang（本课讲者，SWE-bench 作者之一）
 > 材料：[课程主页](https://cs329z.stanford.edu/) · 课程阅读：https://arxiv.org/abs/2310.06770（SWE-bench: Can Language Models Resolve Real-World GitHub Issues?）· 本讲**没有发布幻灯片**（现场放了几张照片和截图，课程没有提供）
 >
-> 同系列：[上一讲：Lecture 15 大模型当评委与评测基础设施](../15-llm-as-judge-eval-infrastructure/notes.md) · 下一讲：Lecture 17 智能体安全与防护栏
+> 同系列：[上一讲：Lecture 15 大模型当评委与评测基础设施](../15-llm-as-judge-eval-infrastructure/notes.md) · [下一讲：Lecture 17 智能体安全与风险](../17-agent-safety-guardrails/notes.md)
 >
 > 整理说明：依据英文原声的本地转录稿整理。本讲是炉边谈话形式，没有幻灯片，所以笔记按对话顺序分节，每节标出视频时间。现场放的照片（白板、Notion 文档、终端截图）在视频里看不清，笔记只写口头内容。
 

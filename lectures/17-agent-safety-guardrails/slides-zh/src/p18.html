@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l17-tab { position:absolute; border-collapse:collapse; }
+.l17-tab th, .l17-tab td { border:1px solid #bbb; padding:7px 12px; font-size:19px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l17-tab th { background:#f3f3f3; }
+.l17-box { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:left; border-radius:8px;
+           display:flex; flex-direction:column; justify-content:flex-start; line-height:1.45; padding:12px 16px; }
+.l17-cbox { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:center; border-radius:8px;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l17-code { position:absolute; background:#f7f7f7; border:1px solid #ccc; color:#222; padding:12px 16px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:15px; line-height:1.55; white-space:pre; }
+.l17-sub { position:absolute; font-size:22px; line-height:1.5; color:#444; }
+.l17-quote { position:absolute; font-family:"SF Mono", Menlo, monospace; color:#1f3fbf; font-size:22px; line-height:1.5; }
+</style></head><body>
+<h1>评分器有漏洞，强化学习会找到它们<span class="en">Graders Have Loopholes, and RL Finds Them</span></h1>
+<div class="fig" style="left:30px;top:125px;width:740px"><img src="img/p18_43_141_1170_624.png"></div><div class="note" style="left:800px;top:125px;width:450px;font-size:16px"><b>SWE-bench GitHub issue #465：</b>智能体评测中的「仓库状态」漏洞（已关闭；jacobkahn 于 2025-09-03 提出）<br><br><b>译文：</b>我们在 SWE-bench Verified 上发现了多个漏洞：智能体可以查看仓库的<b>未来状态</b>（直接查询，或通过各种方法），而未来状态里有时包含解法，或解题的详细思路（提交信息等）。<br><br><b>例子：</b>Claude 4 Sonnet 做 <code>pytest-dev__pytest-6202</code> 的一条轨迹里，智能体用了 <code>git log --all</code>，泄露了直接修好这个 issue 的未来提交：<br><code style='font-size:13px'>cd /testbed &amp;&amp; git log --oneline --all | grep -i "bracket|parametrize|modpath" | head -10</code><br><br>→ 测试通过了，但任务并没有被解决。</div><div class="src">来源：SWE-bench, GitHub issue #465</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p18</div><div class="pageno">18</div>
+</body></html>

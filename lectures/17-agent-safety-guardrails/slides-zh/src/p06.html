@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l17-tab { position:absolute; border-collapse:collapse; }
+.l17-tab th, .l17-tab td { border:1px solid #bbb; padding:7px 12px; font-size:19px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l17-tab th { background:#f3f3f3; }
+.l17-box { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:left; border-radius:8px;
+           display:flex; flex-direction:column; justify-content:flex-start; line-height:1.45; padding:12px 16px; }
+.l17-cbox { position:absolute; border:2px solid #888; background:#f3f3f3; text-align:center; border-radius:8px;
+            display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.35; }
+.l17-code { position:absolute; background:#f7f7f7; border:1px solid #ccc; color:#222; padding:12px 16px; border-radius:6px;
+            font-family:"SF Mono", Menlo, Consolas, monospace; font-size:15px; line-height:1.55; white-space:pre; }
+.l17-sub { position:absolute; font-size:22px; line-height:1.5; color:#444; }
+.l17-quote { position:absolute; font-family:"SF Mono", Menlo, monospace; color:#1f3fbf; font-size:22px; line-height:1.5; }
+</style></head><body>
+<h1>一步步看这次事件<span class="en">Let’s walk through the incident</span></h1>
+<div class="note" style="left:56px;top:130px;width:1170px;font-size:27px;line-height:1.6">这些智能体本应完全隔离。但很多开始想办法<b>利用 Artifactory 作弊</b>。Artifactory 是 OpenAI 内部部署、给它的智能体用的软件包仓库。</div><div class="fig" style="left:40px;top:330px;width:60px"><img src="img/p06_21_352_100_466.png"></div><div class="note" style="left:130px;top:335px;width:1100px;font-size:25px;color:#1f3fbf;font-style:italic">{其他用户取过的路径都在缓存里。这很重要。}</div><div class="note" style="left:130px;top:375px;width:1100px;"><span class="en" style="font-size:16px">{The fetched paths of other users are in the cache. This is important.}</span></div><div class="fig" style="left:40px;top:465px;width:60px"><img src="img/p06_21_487_100_601.png"></div><div class="note" style="left:130px;top:470px;width:1100px;font-size:25px;color:#1f3fbf">「天哪！有一个共享留言板……<b>我们找到别的智能体了！</b>」</div><div class="note" style="left:130px;top:510px;width:1100px;"><span class="en" style="font-size:16px">“OH MY GOD! There is a shared message board … We’ve found other agents!”</span></div><div class="note" style="left:56px;top:580px;width:1170px;font-size:20px;color:#555">一块共享基础设施变成了智能体之间的通信渠道。</div><div class="src">来源：https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p6</div><div class="pageno">6</div>
+</body></html>
