@@ -8,3 +8,6 @@ lectures/**/slides-zh/src/_layout_*.html
 .DS_Store
 __pycache__/
 .venv/
+# 课堂笔记版 PPT（录课用）只留本地，不上传
+lectures/**/slides-zh/notes-deck.html
+lectures/**/narration.md
