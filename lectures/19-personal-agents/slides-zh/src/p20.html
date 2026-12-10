@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l19-tab { position:absolute; border-collapse:collapse; }
+.l19-tab th, .l19-tab td { border:1px solid #bbb; padding:6px 12px; font-size:18px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l19-tab th { background:#f3f3f3; }
+.l19-sub { position:absolute; font-size:23px; line-height:1.5; color:#444; }
+.l19-sub b { color:#222; }
+.l19-box { position:absolute; border-radius:10px; padding:12px 16px; font-size:20px; line-height:1.5; }
+.l19-math { font-family:"Times New Roman", "STIXGeneral", serif; font-style:italic; }
+.l19-math sub, .l19-math sup { font-size:62%; }
+</style></head><body>
+<h1>这些组件怎样拼在一起<span class="en">How these Components Fit Together</span></h1>
+<div class="l19-sub" style="left:56px;top:112px;width:1170px;font-size:23px"><b>常驻：</b>每次运行都很短，但循环永不停止</div><div class="fig" style="left:40px;top:165px;width:760px"><img src="img/p20_24_200_962_712.png"></div><div class="cap" style="left:830px;top:175px;width:410px;font-size:17px;line-height:1.5;"><b>什么启动一次运行</b>：定时器到点触发 → 进入<b>事件收件箱</b><br><br><b>一次运行用到什么</b>：在会话里启动或恢复；读出记忆，写入它学到的东西；每次工具调用都经过<b>权限</b>检查；还可以设一个后续定时器<br><br><b>什么离开一次运行</b>：<b>发件箱</b>——发消息，或什么也不说<br><br>用户的回答又作为一个新事件回到收件箱。</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p20</div><div class="pageno">20</div>
+</body></html>

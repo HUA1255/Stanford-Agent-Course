@@ -1,0 +1,49 @@
+/* 课程中文译制幻灯片通用样式（zh_slides.py 构建时复制到各讲 slides-zh/src/）：1280×720，版式贴近原幻灯片 */
+:root {
+  --ink: #111;
+  --muted: #6b6b6b;
+  --en: #8a8a8a;        /* 英文对照小字 */
+  --accent: #c00000;    /* 原幻灯片的强调红 */
+  --line: #d9d9d9;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1280px; height: 720px; overflow: hidden; background: #fff; }
+body {
+  position: relative;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Helvetica Neue", sans-serif;
+  color: var(--ink);
+}
+h1 {
+  position: absolute; left: 56px; top: 44px;
+  font-size: 46px; font-weight: 500; letter-spacing: 0.5px;
+}
+h1 .en { font-size: 22px; color: var(--en); font-weight: 400; margin-left: 14px; letter-spacing: 0; }
+.en { color: var(--en); font-weight: 400; }
+.pageno { position: absolute; right: 52px; bottom: 22px; font-size: 14px; color: #333; }
+.zh-mark { position: absolute; left: 56px; bottom: 22px; font-size: 12px; color: #aaa; }
+.src { position: absolute; left: 56px; bottom: 40px; font-size: 13px; color: #555; }
+code, .mono { font-family: "SF Mono", Menlo, Consolas, monospace; }
+table { border-collapse: collapse; }
+
+/* ---- 生成脚本 build.py 用到的通用块 ---- */
+.abs { position: absolute; }
+.bul { position: absolute; list-style: none; }
+.bul > li { position: relative; padding-left: 30px; margin-bottom: 16px; font-size: 27px; line-height: 1.4; }
+.bul > li::before { content: "•"; position: absolute; left: 4px; top: 0; }
+.bul li ul { list-style: none; margin-top: 6px; }
+.bul li li { position: relative; padding-left: 26px; font-size: 22px; margin-bottom: 4px; line-height: 1.4; }
+.bul li li::before { content: "◦"; position: absolute; left: 4px; }
+.red { color: var(--accent); }
+.cap { position: absolute; font-size: 16px; line-height: 1.5; color: #333; }
+.note { position: absolute; font-size: 17px; line-height: 1.55; color: #222; }
+.note p { margin-bottom: 10px; }
+.note .h { font-weight: 700; }
+.hl { background: #f6c6c6; }
+.hlg { background: #b7e1a1; }
+.hly { background: #fff27a; }
+.fig { position: absolute; }
+.fig img { width: 100%; display: block; }
+.mono { font-family: "SF Mono", Menlo, Consolas, monospace; }
+
+/* 标题单行：英文对照过长时省略号截断，避免折行压到正文 */
+h1 { width: 1180px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

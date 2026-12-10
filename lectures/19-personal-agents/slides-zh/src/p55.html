@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l19-tab { position:absolute; border-collapse:collapse; }
+.l19-tab th, .l19-tab td { border:1px solid #bbb; padding:6px 12px; font-size:18px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l19-tab th { background:#f3f3f3; }
+.l19-sub { position:absolute; font-size:23px; line-height:1.5; color:#444; }
+.l19-sub b { color:#222; }
+.l19-box { position:absolute; border-radius:10px; padding:12px 16px; font-size:20px; line-height:1.5; }
+.l19-math { font-family:"Times New Roman", "STIXGeneral", serif; font-style:italic; }
+.l19-math sub, .l19-math sup { font-size:62%; }
+</style></head><body>
+<h1>主动式智能体的端侧 / 本地计算<span class="en">On-device/Local Compute for Proactive Agent</span></h1>
+<div class="l19-sub" style="left:56px;top:112px;width:1170px;font-size:23px"><b>Qwen3.5-35B-A3B-FP8 跑在 DGX Spark 上：</b>首 token 时间（TTFT）2.8 秒，延迟 7.5 秒<br>满足 Coco 实时交互的要求 ✓</div><div class="fig" style="left:40px;top:200px;width:470px"><img src="img/p55_93_273_588_643.png"></div><div class="cap" style="left:40px;top:555px;width:470px;font-size:14px;line-height:1.5;"><b>端侧部署</b>：变化感知的帧选择（画面变化够大才取帧）；观察优先的调度（前台持续观察；后台在空闲时做修订和个性化，需要时被抢占；稳定前缀）。</div><div class="fig" style="left:550px;top:210px;width:320px"><img src="img/p55_588_309_887_589.png"></div><div class="fig" style="left:900px;top:210px;width:320px"><img src="img/p55_893_304_1203_583.png"></div><div class="cap" style="left:550px;top:520px;width:680px;font-size:15px;line-height:1.5;"><b style='color:#5aa300'>绿 = Coco 部署</b>，<b style='color:#777'>灰 = 朴素部署</b>。<br>TTFT（秒，越低越好）：Qwen3.5-9B / RTX 5090 0.96 → 0.55；35B-A3B-FP8 / DGX Spark 1.75 → 0.94。<br>KV 缓存命中率（%，越高越好）：27.1 → 45.2；26.7 → 45.2。</div><div class="src">来源：Shao 等，Deep Personalization: Continuous Context Observation for Local Proactive Agents</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p55</div><div class="pageno">55</div>
+</body></html>

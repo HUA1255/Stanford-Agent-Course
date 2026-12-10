@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l19-tab { position:absolute; border-collapse:collapse; }
+.l19-tab th, .l19-tab td { border:1px solid #bbb; padding:6px 12px; font-size:18px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l19-tab th { background:#f3f3f3; }
+.l19-sub { position:absolute; font-size:23px; line-height:1.5; color:#444; }
+.l19-sub b { color:#222; }
+.l19-box { position:absolute; border-radius:10px; padding:12px 16px; font-size:20px; line-height:1.5; }
+.l19-math { font-family:"Times New Roman", "STIXGeneral", serif; font-style:italic; }
+.l19-math sub, .l19-math sup { font-size:62%; }
+</style></head><body>
+<h1>OpenClaw：智能体与模板<span class="en">OpenClaw: Agents and Templates</span></h1>
+<div class="l19-box" style="left:50px;top:130px;width:235px;background:#fff;border:2px solid #222;border-radius:0;height:205px;font-size:20px"><b>指令</b><br><span class="en" style="font-size:14px">Instructions</span><br><br>这份工作是什么、到哪里为止</div><div class="l19-box" style="left:295px;top:130px;width:235px;background:#fff;border:2px solid #222;border-radius:0;height:205px;font-size:20px"><b>技能</b><br><span class="en" style="font-size:14px">Skills</span><br><br>每次都要照做的步骤</div><div class="l19-box" style="left:50px;top:345px;width:235px;background:#fff;border:2px solid #222;border-radius:0;height:205px;font-size:20px"><b>插件、MCP</b><br><span class="en" style="font-size:14px">Plugins, MCP</span><br><br>工具和服务，各智能体共用</div><div class="l19-box" style="left:295px;top:345px;width:235px;background:#fff;border:2px solid #222;border-radius:0;height:205px;font-size:20px"><b>自动化</b><br><span class="en" style="font-size:14px">Automations</span><br><br>不用开口就会运行（如定时）</div><div class="fig" style="left:570px;top:125px;width:660px"><img src="img/p18_535_155_1256_636.png"></div><div class="cap" style="left:570px;top:570px;width:660px;font-size:13px;line-height:1.5;">OpenClaw 按需唤醒架构：用户机器（浏览器 → SSH 隧道）连到常驻 CPU 虚拟机（OpenClaw 网关 → 唤醒代理 → JarvisLabs CLI 创建 / 恢复 / 暂停 GPU；状态与策略）；按需 GPU 上跑 vLLM 服务和模型权重。GET /v1/models 不唤醒 GPU；POST /chat/completions 唤醒算力；空闲超时就暂停 GPU。</div><div class="src">来源：https://huggingface.co/blog/chansung/openclaw-on-demand</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p18</div><div class="pageno">18</div>
+</body></html>

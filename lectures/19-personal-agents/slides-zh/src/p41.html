@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l19-tab { position:absolute; border-collapse:collapse; }
+.l19-tab th, .l19-tab td { border:1px solid #bbb; padding:6px 12px; font-size:18px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l19-tab th { background:#f3f3f3; }
+.l19-sub { position:absolute; font-size:23px; line-height:1.5; color:#444; }
+.l19-sub b { color:#222; }
+.l19-box { position:absolute; border-radius:10px; padding:12px 16px; font-size:20px; line-height:1.5; }
+.l19-math { font-family:"Times New Roman", "STIXGeneral", serif; font-style:italic; }
+.l19-math sub, .l19-math sup { font-size:62%; }
+</style></head><body>
+<h1>给主动式智能体打分（Lu 等，2024）<span class="en">Scoring Proactive Agent (Lu et al., 2024)</span></h1>
+<div class="note" style="left:60px;top:130px;width:560px;font-size:32px"><span class="l19-math">P<sub>t</sub> = f<sub>θ</sub>(E<sub>t</sub>, A<sub>t</sub>)</span></div><div class="l19-box" style="left:60px;top:185px;width:540px;background:#dbe9f6;font-size:17px"><span class="l19-math">P<sub>t</sub></span> 是对 t 时刻可能任务的预测；如果不需要任务，可以为空</div><div class="note" style="left:60px;top:290px;width:560px;font-size:32px"><span class="l19-math">R<sub>t</sub> = g(P<sub>t</sub>, A<sub>t</sub>)</span></div><div class="l19-box" style="left:60px;top:345px;width:540px;background:#dbe9f6;font-size:17px"><span class="l19-math">R<sub>t</sub></span> 表示接受或拒绝，取决于用户是否需要帮助</div><div class="note" style="left:60px;top:470px;width:560px;font-size:24px">最大化期望接受率：&nbsp;&nbsp;<span class="l19-math">max<sub>θ</sub> 𝔼[R<sub>t</sub>]</span></div><div class="fig" style="left:640px;top:130px;width:600px"><img src="img/p41_644_164_1277_601.png"></div><div class="cap" style="left:640px;top:550px;width:600px;font-size:14px;line-height:1.5;">图中：环境 Gym 产生新事件；主动式智能体检测需求、预测任务、起草预测，并参考记忆（历史事件、历史对话）；用户智能体给出反馈；任务在环境内执行。</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p41</div><div class="pageno">41</div>
+</body></html>

@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l19-tab { position:absolute; border-collapse:collapse; }
+.l19-tab th, .l19-tab td { border:1px solid #bbb; padding:6px 12px; font-size:18px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l19-tab th { background:#f3f3f3; }
+.l19-sub { position:absolute; font-size:23px; line-height:1.5; color:#444; }
+.l19-sub b { color:#222; }
+.l19-box { position:absolute; border-radius:10px; padding:12px 16px; font-size:20px; line-height:1.5; }
+.l19-math { font-family:"Times New Roman", "STIXGeneral", serif; font-style:italic; }
+.l19-math sub, .l19-math sup { font-size:62%; }
+</style></head><body>
+<h1>常驻智能体（Anthropic，2026）<span class="en">Always-On Agent (Anthropic 2026)</span></h1>
+<div class="l19-sub" style="left:56px;top:112px;width:1170px;font-size:23px"><b>循环：</b>事件收件箱、定时器、记忆、权限、发件箱</div><div class="fig" style="left:40px;top:180px;width:760px"><img src="img/p19_44_230_968_650.png"></div><div class="cap" style="left:830px;top:190px;width:410px;font-size:18px;line-height:1.5;">时间线：智能体大部分时间在<b>睡眠</b>，不花 token；<b>一个 webhook 到达</b>时短暂醒来<b>运行</b>：<br>① 事件到达<br>② 会话开始<br>③ 智能体循环运行<br>④ 这次运行把结果写回<br><br>每次运行都会读写<b>存储状态</b>，它在多次运行之间保留。</div><div class="src">来源：https://claude.com/resources/articles/building-always-on-agents</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p19</div><div class="pageno">19</div>
+</body></html>

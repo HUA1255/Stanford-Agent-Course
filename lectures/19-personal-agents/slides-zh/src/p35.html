@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l19-tab { position:absolute; border-collapse:collapse; }
+.l19-tab th, .l19-tab td { border:1px solid #bbb; padding:6px 12px; font-size:18px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l19-tab th { background:#f3f3f3; }
+.l19-sub { position:absolute; font-size:23px; line-height:1.5; color:#444; }
+.l19-sub b { color:#222; }
+.l19-box { position:absolute; border-radius:10px; padding:12px 16px; font-size:20px; line-height:1.5; }
+.l19-math { font-family:"Times New Roman", "STIXGeneral", serif; font-style:italic; }
+.l19-math sub, .l19-math sup { font-size:62%; }
+</style></head><body>
+<h1>LongNAP：长上下文的下一步动作预测<span class="en">LongNAP: Long-context Next Action Prediction</span></h1>
+<div class="fig" style="left:165px;top:112px;width:950px"><img src="img/p35_38_113_1242_629.png"></div><div class="cap" style="left:60px;top:525px;width:1160px;font-size:14px;line-height:1.5;"><b>过去上下文</b>：查邮件 → 读评审意见（「每天早晚查一遍所有邮件……」「把所有评审意见分享给合作者等人……」）。<b>长上下文预测器</b>先推理（「根据过去的模式，用户会给合著者发消息分工，并检查哪些消融实验已经跑过……」），对过去上下文做推理来预测未来动作。<b>未来动作</b>（实际：访问 WanDB → 给合作者发消息）的候选：候选 1 访问 WanDB → 给导师发消息，reward = 0.81；候选 2 访问 WanDB → 关电脑，0.34；……候选 N 访问 YouTube → 点「Ice Cream…」，0.00。</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p35</div><div class="pageno">35</div>
+</body></html>

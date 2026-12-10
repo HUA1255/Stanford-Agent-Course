@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l19-tab { position:absolute; border-collapse:collapse; }
+.l19-tab th, .l19-tab td { border:1px solid #bbb; padding:6px 12px; font-size:18px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l19-tab th { background:#f3f3f3; }
+.l19-sub { position:absolute; font-size:23px; line-height:1.5; color:#444; }
+.l19-sub b { color:#222; }
+.l19-box { position:absolute; border-radius:10px; padding:12px 16px; font-size:20px; line-height:1.5; }
+.l19-math { font-family:"Times New Roman", "STIXGeneral", serif; font-style:italic; }
+.l19-math sub, .l19-math sup { font-size:62%; }
+</style></head><body>
+<h1>深入智能体系统栈<span class="en">Deeper into the Agentic System Stack</span></h1>
+<div class="fig" style="left:90px;top:120px;width:1100px"><img src="img/p56_72_176_1176_545.png"></div><div class="cap" style="left:60px;top:495px;width:1160px;font-size:15px;line-height:1.5;">执行管理器接收推理请求和训练请求，切换运行时的推理 / 训练模式；内存管理器在 GPU 显存里保留 / 释放模型权重、KV 缓存、训练状态，必要时把训练状态卸载到主机内存，再恢复回来。<b>统一训练与推理</b>：在两种模式之间快速切换；<b>精细的内存管理</b>：保住每种模式能支持的最大模型规模。</div><div class="note" style="left:60px;top:575px;width:1160px;font-size:24px">一块本地 GPU 既能运行观察者，又能用你的反馈不断训练它</div><div class="src">来源：https://nvlabs.github.io/deep-personalization/</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p56</div><div class="pageno">56</div>
+</body></html>

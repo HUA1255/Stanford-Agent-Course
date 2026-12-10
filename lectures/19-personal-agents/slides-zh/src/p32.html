@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l19-tab { position:absolute; border-collapse:collapse; }
+.l19-tab th, .l19-tab td { border:1px solid #bbb; padding:6px 12px; font-size:18px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l19-tab th { background:#f3f3f3; }
+.l19-sub { position:absolute; font-size:23px; line-height:1.5; color:#444; }
+.l19-sub b { color:#222; }
+.l19-box { position:absolute; border-radius:10px; padding:12px 16px; font-size:20px; line-height:1.5; }
+.l19-math { font-family:"Times New Roman", "STIXGeneral", serif; font-style:italic; }
+.l19-math sub, .l19-math sup { font-size:62%; }
+</style></head><body>
+<h1>下一步动作预测（NAP）<span class="en">Next Action Prediction (NAP)</span></h1>
+<div class="l19-sub" style="left:56px;top:112px;width:1170px;font-size:23px">NAP 在事件序列 <span class="l19-math">ℰ = {e<sub>1</sub>, e<sub>2</sub>, … e<sub>T</sub>}</span> 上运行</div><div class="fig" style="left:60px;top:170px;width:500px"><img src="img/p32_257_199_773_371.png"></div><div class="cap" style="left:600px;top:185px;width:620px;font-size:17px;line-height:1.5;">每个事件 = （动作, 截图）加时间戳：<br>e<sub>1</sub> =（按下闹钟的贪睡 snoozes alarm，img_1.png）07:00<br>e<sub>2</sub>、e<sub>3</sub>：07:01、07:02 又各贪睡一次……</div><div class="l19-sub" style="left:56px;top:355px;width:1170px;font-size:23px">……并根据最近的上下文预测<b>未来的事件</b></div><div class="fig" style="left:60px;top:410px;width:780px"><img src="img/p32_149_447_1037_599.png"></div><div class="cap" style="left:870px;top:420px;width:370px;font-size:17px;line-height:1.5;">预测结果：{ 贪睡（snoozes alarm），关掉闹钟（dismisses alarm），打开手机（opens phone）} ~ <span class="l19-math">p<sub>θ</sub><sup>π</sup></span>（· | 最近三次贪睡事件）</div><div class="src">来源：Shaikh 等 2026，Learning Next Action Predictors from Human-Computer Interaction，COLM 2026</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p32</div><div class="pageno">32</div>
+</body></html>

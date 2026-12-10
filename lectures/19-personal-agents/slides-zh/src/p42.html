@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l19-tab { position:absolute; border-collapse:collapse; }
+.l19-tab th, .l19-tab td { border:1px solid #bbb; padding:6px 12px; font-size:18px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l19-tab th { background:#f3f3f3; }
+.l19-sub { position:absolute; font-size:23px; line-height:1.5; color:#444; }
+.l19-sub b { color:#222; }
+.l19-box { position:absolute; border-radius:10px; padding:12px 16px; font-size:20px; line-height:1.5; }
+.l19-math { font-family:"Times New Roman", "STIXGeneral", serif; font-style:italic; }
+.l19-math sub, .l19-math sup { font-size:62%; }
+</style></head><body>
+<h1>用合成数据训练主动式智能体<span class="en">Synthetic Data to Train Proactive Agent</span></h1>
+<div class="fig" style="left:40px;top:110px;width:820px"><img src="img/p42_44_118_1024_436.png"></div><div class="cap" style="left:885px;top:120px;width:360px;font-size:15px;line-height:1.5;"><b>环境 Gym</b>：由真实世界数据生成场景和工作；事件生成、环境状态、动作执行三部分相互支撑、更新。它向主动式智能体发送事件、接收动作。<br><br>主动式智能体把<b>预测的任务</b>交给用户智能体，用户智能体返回<b>接受的任务</b>。</div><div class="fig" style="left:40px;top:400px;width:420px"><img src="img/p42_93_436_560_675.png"></div><div class="note" style="left:500px;top:400px;width:740px;font-size:22px;line-height:1.55"><b style='color:#9b1c1c'>奖励模型：</b><br>• 由人类接受或拒绝预测出的任务<br>• 模型学会这种判断：F1 91.8%<br>• 然后就能自动给任何智能体打分</div><div class="cap" style="left:500px;top:565px;width:740px;font-size:14px;line-height:1.5;">左表：智能体模型数据 136 个场景、训练 / 测试 6,790 / 233 条（编程 46 个、2,275 条；写作 46 个、2,354 条；日常生活 44 个、2,161 条）；奖励模型 1,640 / 120 条。</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p42</div><div class="pageno">42</div>
+</body></html>

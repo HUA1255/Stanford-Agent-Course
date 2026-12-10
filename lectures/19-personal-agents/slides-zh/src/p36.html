@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l19-tab { position:absolute; border-collapse:collapse; }
+.l19-tab th, .l19-tab td { border:1px solid #bbb; padding:6px 12px; font-size:18px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l19-tab th { background:#f3f3f3; }
+.l19-sub { position:absolute; font-size:23px; line-height:1.5; color:#444; }
+.l19-sub b { color:#222; }
+.l19-box { position:absolute; border-radius:10px; padding:12px 16px; font-size:20px; line-height:1.5; }
+.l19-math { font-family:"Times New Roman", "STIXGeneral", serif; font-style:italic; }
+.l19-math sub, .l19-math sup { font-size:62%; }
+</style></head><body>
+<h1>LongNAP：先检索，再预测<span class="en">（原页无标题）</span></h1>
+<div class="note" style="left:50px;top:120px;width:580px;font-size:25px;line-height:1.3"><span class="l19-math">z<sup>retrieve</sup> ~ p<sub>θ</sub>(· | ℰ<sub>t−k:t</sub>)</span></div><div class="cap" style="left:70px;top:155px;width:560px;font-size:15px;line-height:1.5;color:#666">先推理「要从记忆里找什么」</div><div class="note" style="left:50px;top:190px;width:580px;font-size:25px;line-height:1.3"><span class="l19-math">D = ℛ(z<sup>retrieve</sup>)</span></div><div class="cap" style="left:70px;top:225px;width:560px;font-size:15px;line-height:1.5;color:#666">按这个推理去检索，得到记忆 D</div><div class="note" style="left:50px;top:260px;width:580px;font-size:25px;line-height:1.3"><span class="l19-math">z<sup>predict</sup> ~ p<sub>θ</sub>(· | ℰ<sub>t−k:t</sub>, z<sup>retrieve</sup>, D)</span></div><div class="cap" style="left:70px;top:295px;width:560px;font-size:15px;line-height:1.5;color:#666">再推理「用户接下来会做什么」</div><div class="note" style="left:50px;top:330px;width:580px;font-size:25px;line-height:1.3"><span class="l19-math">ℰ<sub>t+1:t+h</sub> ~ π<sub>θ</sub>(· | ℰ<sub>t−k:t</sub>, D, z<sup>predict</sup>)</span></div><div class="cap" style="left:70px;top:365px;width:560px;font-size:15px;line-height:1.5;color:#666">最后生成未来的动作</div><div class="note" style="left:50px;top:405px;width:580px;font-size:20px"><b>只要「看着、等着」就能拿到奖励</b> <span class="en" style="font-size:14px">You get reward by just “watching and waiting”</span></div><div class="cap" style="left:50px;top:460px;width:570px;font-size:14px;line-height:1.5;">右图：<b>推理以检索</b>（「收到合作者对论文的评审意见……」）→ 从记忆里取回「喜欢用 Slack 协作」「在 WanDB 上盯论文实验」「在合作者之间分派工作」；<b>推理以预测</b>（「根据过去的模式，用户会给合著者发消息分工，并检查哪些消融已经跑过……」）→ 预测：浏览 Weights and Biases 看板 → 打开 Slack 进入 #research → 给有未完成待办的合作者发消息（reward = 0.94）。</div><div class="fig" style="left:660px;top:110px;width:580px"><img src="img/p36_495_6_1280_694.png"></div><div class="abs" style="left:655px;top:412px;width:100px;height:190px;background:#fff"></div>
+<div class="zh-mark">中文译制 · 原幻灯片 p36</div><div class="pageno">36</div>
+</body></html>

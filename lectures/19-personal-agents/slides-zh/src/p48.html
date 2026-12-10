@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l19-tab { position:absolute; border-collapse:collapse; }
+.l19-tab th, .l19-tab td { border:1px solid #bbb; padding:6px 12px; font-size:18px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l19-tab th { background:#f3f3f3; }
+.l19-sub { position:absolute; font-size:23px; line-height:1.5; color:#444; }
+.l19-sub b { color:#222; }
+.l19-box { position:absolute; border-radius:10px; padding:12px 16px; font-size:20px; line-height:1.5; }
+.l19-math { font-family:"Times New Roman", "STIXGeneral", serif; font-style:italic; }
+.l19-math sub, .l19-math sup { font-size:62%; }
+</style></head><body>
+<h1>观察者智能体的两种学习信号<span class="en">Two Learning Signals for Observer Agent</span></h1>
+<div class="note" style="left:56px;top:130px;width:440px;font-size:24px;line-height:1.7"><b>1：用户反应</b><br>• 点赞 / 点踩，采纳 / 忽略<br>• 用户在实际提示里做的修改<br>• 用户直接问 Coco</div><div class="cap" style="left:56px;top:360px;width:440px;font-size:16px;line-height:1.5;">右图四象限（纵轴：用户是否需要帮助 <span class="l19-math">N<sub>t</sub></span>；横轴：智能体是否给出提示 <span class="l19-math">P<sub>t</sub></span>）：<br>• 需要且提示了 = <b style='color:#2e7d32'>正确检测</b><br>• 不需要却提示了 = <b style='color:#c00000'>误报</b><br>• 需要却没提示 = <b style='color:#c00000'>漏掉需要</b><br>• 不需要也没提示 = 无响应<br><br>红色两格旁配了界面截图：「漏掉需要」旁是菜单里的 Open Chat（打开聊天），「误报」旁是点踩按钮。</div><div class="fig" style="left:530px;top:120px;width:600px"><img src="img/p48_570_170_1240_700.png"></div>
+<div class="zh-mark">中文译制 · 原幻灯片 p48</div><div class="pageno">48</div>
+</body></html>

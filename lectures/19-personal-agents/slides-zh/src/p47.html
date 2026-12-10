@@ -1,0 +1,14 @@
+<!doctype html><html lang="zh"><head><meta charset="utf-8"><link rel="stylesheet" href="slide.css"><style>
+.l19-tab { position:absolute; border-collapse:collapse; }
+.l19-tab th, .l19-tab td { border:1px solid #bbb; padding:6px 12px; font-size:18px; line-height:1.35; text-align:left; vertical-align:middle; }
+.l19-tab th { background:#f3f3f3; }
+.l19-sub { position:absolute; font-size:23px; line-height:1.5; color:#444; }
+.l19-sub b { color:#222; }
+.l19-box { position:absolute; border-radius:10px; padding:12px 16px; font-size:20px; line-height:1.5; }
+.l19-math { font-family:"Times New Roman", "STIXGeneral", serif; font-style:italic; }
+.l19-math sub, .l19-math sup { font-size:62%; }
+</style></head><body>
+<h1>主动式智能体的双智能体架构<span class="en">Dual-Agent Architecture for Proactive Agent</span></h1>
+<div class="l19-sub" style="left:56px;top:112px;width:1170px;font-size:23px">常驻的<b>观察者智能体</b>学习在恰当时机触发主动支持；<b>执行智能体</b>按需被触发</div><div class="fig" style="left:40px;top:175px;width:820px"><img src="img/p47_88_241_1123_644.png"></div><div class="cap" style="left:885px;top:180px;width:360px;font-size:15px;line-height:1.5;"><b>用户上下文</b>：跨应用、跨标签页、跨活动<br><br><b>端侧观察者智能体</b>输出 JSON：observation（如「记忆更新」）、user_intent（当前目标）、rationale（为什么现在帮）、need_support（是 / 否）<br><br>需要时<b>触发</b>执行智能体，并检索上下文<br><br><b>执行智能体</b>：如起草论文的第三条贡献要点<br><br><b>用户交互反馈</b>：接受、忽略、修改，回流给观察者</div><div class="src">来源：Shao 等，Deep Personalization: Continuous Context Observation for Local Proactive Agents</div>
+<div class="zh-mark">中文译制 · 原幻灯片 p47</div><div class="pageno">47</div>
+</body></html>
