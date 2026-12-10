@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>BM25 倒排索引图解</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: #1f2328;
+    font: 14px/1.55 -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
+  .figure { width: 1080px; margin: 0 auto; padding: 22px 20px 18px; }
+  h1 { font-size: 21px; line-height: 1.35; margin: 0 0 4px; }
+  .sub { color: #59636e; font-size: 13px; margin: 0 0 8px; }
+  h2 { font-size: 16px; margin: 20px 0 8px; display: flex; align-items: center; gap: 8px; }
+  h2 .q { font-size: 12.5px; font-weight: 400; color: #59636e; background: #f6f8fa; border-radius: 999px; padding: 1px 10px; }
+  svg { display: block; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; color: #59636e; margin: 2px 0 4px; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 5px; border: 1px solid; }
+  .note { font-size: 12.5px; color: #59636e; margin: 6px 0 0; }
+  .concl { margin-top: 18px; border-left: 4px solid #1a7f37; background: #f2fbf4; border-radius: 0 8px 8px 0;
+    padding: 9px 14px; font-size: 14px; }
+  .concl b { color: #1a7f37; }
+  .src { margin-top: 12px; font-size: 11.5px; color: #8c959f; }
+  .src code { font-family: ui-monospace, Menlo, monospace; }
+</style>
+</head>
+<body>
+<div class="figure">
+  <h1>bm25：建库扫一遍，查询只读查询词的 postings</h1>
+  <p class="sub">题目 3 现有实现 · 倒排索引 · Lucene IDF · 长度归一化</p>
+
+  <div class="legend">
+    <span><i style="background:#fff1e5;border-color:#9a6700"></i>文档 / 查询 / 结果</span>
+    <span><i style="background:#eef4fc;border-color:#2f6fde"></i>索引结构</span>
+    <span><i style="background:#dafbe1;border-color:#1a7f37"></i>命中的 posting</span>
+    <span><i style="background:#f6f8fa;border-color:#8c959f"></i>公式 / 说明</span>
+    <span><i style="background:#ffebe9;border-color:#cf222e"></i>不走的路径</span>
+  </div>
+
+  <!-- ================= ① 建索引 ================= -->
+  <h2>① 一遍扫描，把每篇文档变成 posting <span class="q">索引里到底存了什么？</span></h2>
+  <svg width="1040" height="300" viewBox="0 0 1040 300" font-family="-apple-system, PingFang SC, sans-serif" font-size="12.5">
+    <defs>
+      <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#57606a"/></marker>
+    </defs>
+
+    <text x="0" y="16" font-weight="700" font-size="13">5 篇文档（N=5，avgdl=3）</text>
+    <g font-family="ui-monospace, Menlo, monospace" font-size="11.5">
+      <rect x="0" y="30" width="370" height="38" rx="7" fill="#fff1e5" stroke="#9a6700" stroke-width="1.3"/>
+      <text x="12" y="54">0  apple banana apple</text>
+      <text x="358" y="54" text-anchor="end" fill="#59636e" font-size="10.5">len 3</text>
+
+      <rect x="0" y="76" width="370" height="38" rx="7" fill="#fff1e5" stroke="#9a6700" stroke-width="1.3"/>
+      <text x="12" y="100">1  banana cherry</text>
+      <text x="358" y="100" text-anchor="end" fill="#59636e" font-size="10.5">len 2</text>
+
+      <rect x="0" y="122" width="370" height="38" rx="7" fill="#fff1e5" stroke="#9a6700" stroke-width="1.3"/>
+      <text x="12" y="146">2  cherry cherry cherry date</text>
+      <text x="358" y="146" text-anchor="end" fill="#59636e" font-size="10.5">len 4</text>
+
+      <rect x="0" y="168" width="370" height="38" rx="7" fill="#fff1e5" stroke="#9a6700" stroke-width="1.3"/>
+      <text x="12" y="192">3  Banana, CHERRY!</text>
+      <text x="358" y="192" text-anchor="end" fill="#59636e" font-size="10.5">len 2</text>
+
+      <rect x="0" y="214" width="370" height="38" rx="7" fill="#fff1e5" stroke="#9a6700" stroke-width="1.3"/>
+      <text x="12" y="238">4  date egg fig grape</text>
+      <text x="358" y="238" text-anchor="end" fill="#59636e" font-size="10.5">len 4</text>
+    </g>
+
+    <line x1="370" y1="150" x2="404" y2="150" stroke="#57606a" stroke-width="1.5" marker-end="url(#a)"/>
+    <text x="387" y="140" text-anchor="middle" fill="#59636e" font-size="10.5">一遍</text>
+    <text x="387" y="166" text-anchor="middle" fill="#59636e" font-size="10.5">扫描</text>
+
+    <text x="420" y="16" font-weight="700" font-size="13">倒排表：term → postings</text>
+    <g font-family="ui-monospace, Menlo, monospace" font-size="11.5">
+      <rect x="420" y="30" width="120" height="38" rx="7" fill="#eef4fc" stroke="#2f6fde" stroke-width="1.3"/>
+      <text x="480" y="54" text-anchor="middle" font-weight="700">apple</text>
+      <rect x="552" y="36" width="90" height="26" rx="13" fill="#dafbe1" stroke="#1a7f37"/>
+      <text x="597" y="54" text-anchor="middle">doc0 ×2</text>
+
+      <rect x="420" y="76" width="120" height="38" rx="7" fill="#eef4fc" stroke="#2f6fde" stroke-width="1.3"/>
+      <text x="480" y="100" text-anchor="middle" font-weight="700">banana</text>
+      <rect x="552" y="82" width="82" height="26" rx="13" fill="#dafbe1" stroke="#1a7f37"/>
+      <text x="593" y="100" text-anchor="middle">doc0 ×1</text>
+      <rect x="642" y="82" width="82" height="26" rx="13" fill="#dafbe1" stroke="#1a7f37"/>
+      <text x="683" y="100" text-anchor="middle">doc1 ×1</text>
+      <rect x="732" y="82" width="82" height="26" rx="13" fill="#dafbe1" stroke="#1a7f37"/>
+      <text x="773" y="100" text-anchor="middle">doc3 ×1</text>
+
+      <rect x="420" y="122" width="120" height="38" rx="7" fill="#eef4fc" stroke="#2f6fde" stroke-width="1.3"/>
+      <text x="480" y="146" text-anchor="middle" font-weight="700">cherry</text>
+      <rect x="552" y="128" width="82" height="26" rx="13" fill="#dafbe1" stroke="#1a7f37"/>
+      <text x="593" y="146" text-anchor="middle">doc1 ×1</text>
+      <rect x="642" y="128" width="82" height="26" rx="13" fill="#dafbe1" stroke="#1a7f37"/>
+      <text x="683" y="146" text-anchor="middle">doc2 ×3</text>
+      <rect x="732" y="128" width="82" height="26" rx="13" fill="#dafbe1" stroke="#1a7f37"/>
+      <text x="773" y="146" text-anchor="middle">doc3 ×1</text>
+
+      <rect x="420" y="168" width="120" height="38" rx="7" fill="#eef4fc" stroke="#2f6fde" stroke-width="1.3"/>
+      <text x="480" y="192" text-anchor="middle" font-weight="700">date</text>
+      <rect x="552" y="174" width="82" height="26" rx="13" fill="#dafbe1" stroke="#1a7f37"/>
+      <text x="593" y="192" text-anchor="middle">doc2 ×1</text>
+      <rect x="642" y="174" width="82" height="26" rx="13" fill="#dafbe1" stroke="#1a7f37"/>
+      <text x="683" y="192" text-anchor="middle">doc4 ×1</text>
+
+      <rect x="420" y="214" width="120" height="38" rx="7" fill="#eef4fc" stroke="#2f6fde" stroke-width="1.3"/>
+      <text x="480" y="238" text-anchor="middle" font-weight="700" font-size="10.5">egg · fig · grape</text>
+      <rect x="552" y="220" width="82" height="26" rx="13" fill="#dafbe1" stroke="#1a7f37"/>
+      <text x="593" y="238" text-anchor="middle">doc4 ×1</text>
+    </g>
+
+    <text x="520" y="286" text-anchor="middle" fill="#59636e" font-size="11.5">空文档也占一个 doc_id，仍然计入 N 和平均长度；每个词项在每篇文档只记一条 posting。</text>
+  </svg>
+
+  <!-- ================= ② 查询 ================= -->
+  <h2>② 查询只读命中的 postings，按文档累加分数 <span class="q">为什么 doc0 一次都没碰？</span></h2>
+  <svg width="1040" height="340" viewBox="0 0 1040 340" font-family="-apple-system, PingFang SC, sans-serif" font-size="12.5">
+    <defs>
+      <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#57606a"/></marker>
+    </defs>
+
+    <!-- 公式 -->
+    <rect x="0" y="0" width="470" height="58" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.3"/>
+    <text x="12" y="22" font-family="ui-monospace, Menlo, monospace" font-size="11">IDF(t) = ln((N − n + 0.5)/(n + 0.5) + 1)</text>
+    <text x="12" y="43" fill="#59636e" font-size="10.5">N=5；n = 包含 t 的文档数。Lucene IDF，永远为正。</text>
+
+    <rect x="490" y="0" width="550" height="58" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.3"/>
+    <text x="502" y="22" font-family="ui-monospace, Menlo, monospace" font-size="11">score += IDF(t) · tf(k1+1) / (tf + k1(1 − b + b·|d|/avgdl))</text>
+    <text x="502" y="43" fill="#59636e" font-size="10.5">k1 = 1.5；b = 0.75；tf = 词在本文档出现次数；|d| = 文档长度。</text>
+
+    <!-- 查询 -->
+    <rect x="0" y="100" width="170" height="60" rx="8" fill="#fff1e5" stroke="#9a6700" stroke-width="1.5"/>
+    <text x="12" y="122" font-weight="700">查询</text>
+    <text x="12" y="142" font-family="ui-monospace, Menlo, monospace" font-size="12">cherry date</text>
+    <line x1="170" y1="130" x2="196" y2="127" stroke="#57606a" stroke-width="1.5" marker-end="url(#b)"/>
+    <line x1="170" y1="130" x2="196" y2="219" stroke="#57606a" stroke-width="1.5" marker-end="url(#b)"/>
+
+    <!-- cherry postings -->
+    <rect x="200" y="88" width="270" height="78" rx="8" fill="#eef4fc" stroke="#2f6fde" stroke-width="1.4"/>
+    <text x="212" y="108" font-weight="700" font-family="ui-monospace, Menlo, monospace">cherry</text>
+    <text x="456" y="108" text-anchor="end" fill="#59636e" font-size="10.5">df=3，IDF 0.538997</text>
+    <g font-family="ui-monospace, Menlo, monospace" font-size="10.5">
+      <rect x="212" y="116" width="76" height="40" rx="6" fill="#dafbe1" stroke="#1a7f37"/>
+      <text x="250" y="132" text-anchor="middle">doc1 ×1</text>
+      <text x="250" y="148" text-anchor="middle" fill="#1a7f37">0.634114</text>
+      <rect x="296" y="116" width="76" height="40" rx="6" fill="#dafbe1" stroke="#1a7f37"/>
+      <text x="334" y="132" text-anchor="middle">doc2 ×3</text>
+      <text x="334" y="148" text-anchor="middle" fill="#1a7f37">0.829226</text>
+      <rect x="380" y="116" width="76" height="40" rx="6" fill="#dafbe1" stroke="#1a7f37"/>
+      <text x="418" y="132" text-anchor="middle">doc3 ×1</text>
+      <text x="418" y="148" text-anchor="middle" fill="#1a7f37">0.634114</text>
+    </g>
+
+    <!-- date postings -->
+    <rect x="200" y="180" width="270" height="78" rx="8" fill="#eef4fc" stroke="#2f6fde" stroke-width="1.4"/>
+    <text x="212" y="200" font-weight="700" font-family="ui-monospace, Menlo, monospace">date</text>
+    <text x="456" y="200" text-anchor="end" fill="#59636e" font-size="10.5">df=2，IDF 0.875469</text>
+    <g font-family="ui-monospace, Menlo, monospace" font-size="10.5">
+      <rect x="212" y="208" width="76" height="40" rx="6" fill="#dafbe1" stroke="#1a7f37"/>
+      <text x="250" y="224" text-anchor="middle">doc2 ×1</text>
+      <text x="250" y="240" text-anchor="middle" fill="#1a7f37">0.761277</text>
+      <rect x="296" y="208" width="76" height="40" rx="6" fill="#dafbe1" stroke="#1a7f37"/>
+      <text x="334" y="224" text-anchor="middle">doc4 ×1</text>
+      <text x="334" y="240" text-anchor="middle" fill="#1a7f37">0.761277</text>
+    </g>
+
+    <line x1="470" y1="127" x2="496" y2="127" stroke="#57606a" stroke-width="1.5" marker-end="url(#b)"/>
+    <line x1="470" y1="219" x2="496" y2="219" stroke="#57606a" stroke-width="1.5" marker-end="url(#b)"/>
+
+    <!-- 累加 -->
+    <rect x="500" y="88" width="300" height="170" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.4"/>
+    <text x="512" y="110" font-weight="700" font-size="13">按 doc 累加</text>
+    <g font-family="ui-monospace, Menlo, monospace" font-size="10.5">
+      <text x="512" y="136">doc2  0.829226 + 0.761277</text>
+      <text x="512" y="154" fill="#1a7f37" font-weight="700">      = 1.590503</text>
+      <text x="512" y="180">doc4  0.761277</text>
+      <text x="512" y="206">doc1  0.634114</text>
+      <text x="512" y="232">doc3  0.634114</text>
+    </g>
+
+    <line x1="800" y1="173" x2="826" y2="173" stroke="#57606a" stroke-width="1.5" marker-end="url(#b)"/>
+
+    <!-- 排序 -->
+    <rect x="830" y="88" width="210" height="170" rx="8" fill="#fff1e5" stroke="#9a6700" stroke-width="1.5"/>
+    <text x="842" y="110" font-weight="700" font-size="13">排序（分数降序）</text>
+    <g font-family="ui-monospace, Menlo, monospace" font-size="11">
+      <text x="842" y="138" font-weight="700">2   1.590503</text>
+      <text x="842" y="162">4   0.761277</text>
+      <text x="842" y="186">1   0.634114</text>
+      <text x="842" y="210">3   0.634114</text>
+    </g>
+    <text x="842" y="238" fill="#59636e" font-size="10.5">同分 → doc_id 小的在前</text>
+
+    <text x="520" y="300" text-anchor="middle" fill="#59636e" font-size="11.5">doc0 没有 cherry 或 date，查询时一次也没碰；没有共同词的文档永远不返回。</text>
+  </svg>
+
+  <!-- ================= ③ 性能 ================= -->
+  <h2>③ 为什么快：只读 postings，不遍历全部文档 <span class="q">罕见词要多久？</span></h2>
+  <svg width="1040" height="270" viewBox="0 0 1040 270" font-family="-apple-system, PingFang SC, sans-serif" font-size="12.5">
+    <defs>
+      <marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#57606a"/></marker>
+      <marker id="cr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#cf222e"/></marker>
+    </defs>
+
+    <rect x="0" y="20" width="520" height="220" rx="10" fill="#fff" stroke="#d0d7de" stroke-width="1.4"/>
+    <text x="14" y="42" font-weight="700" font-size="13">200,000 篇里只有 3 篇含 quokka</text>
+
+    <rect x="20" y="62" width="220" height="98" rx="9" fill="#fff1e5" stroke="#9a6700" stroke-width="1.5"/>
+    <text x="130" y="96" text-anchor="middle" font-weight="700" font-size="20">200,000</text>
+    <text x="130" y="118" text-anchor="middle" fill="#59636e" font-size="11">篇文档</text>
+    <text x="130" y="140" text-anchor="middle" fill="#59636e" font-size="10.5">quokka 只在 3 篇</text>
+
+    <line x1="240" y1="111" x2="278" y2="90" stroke="#57606a" stroke-width="1.5" marker-end="url(#c)"/>
+    <rect x="282" y="62" width="105" height="26" rx="13" fill="#dafbe1" stroke="#1a7f37"/>
+    <text x="334" y="80" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10.5">doc 7</text>
+    <rect x="282" y="96" width="105" height="26" rx="13" fill="#dafbe1" stroke="#1a7f37"/>
+    <text x="334" y="114" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10.5">doc 100000</text>
+    <rect x="282" y="130" width="105" height="26" rx="13" fill="#dafbe1" stroke="#1a7f37"/>
+    <text x="334" y="148" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10.5">doc 199999</text>
+
+    <text x="400" y="82" fill="#1a7f37" font-size="11.5" font-weight="700">postings</text>
+    <text x="400" y="100" fill="#59636e" font-size="10.5">只读这 3 条</text>
+
+    <path d="M130,160 V188 H250" fill="none" stroke="#cf222e" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#cr)"/>
+    <text x="260" y="192" fill="#cf222e" font-size="11.5">× 不扫描全部文档</text>
+    <text x="14" y="222" fill="#59636e" font-size="11.5">测试上限 2ms；一个只读 3 条 posting 的查询远低于这个数。</text>
+
+    <rect x="560" y="20" width="480" height="220" rx="10" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.4"/>
+    <text x="574" y="42" font-weight="700" font-size="13">真实存档：26,278 封邮件</text>
+
+    <rect x="574" y="62" width="138" height="126" rx="9" fill="#fff" stroke="#d0d7de" stroke-width="1.3"/>
+    <text x="643" y="108" text-anchor="middle" font-weight="700" font-size="24" fill="#1a7f37">1.3 s</text>
+    <text x="643" y="134" text-anchor="middle" fill="#59636e" font-size="11">建索引</text>
+    <text x="643" y="154" text-anchor="middle" fill="#8c959f" font-size="10.5">上限 15 s</text>
+
+    <rect x="728" y="62" width="138" height="126" rx="9" fill="#fff" stroke="#d0d7de" stroke-width="1.3"/>
+    <text x="797" y="108" text-anchor="middle" font-weight="700" font-size="24" fill="#1a7f37">1.000</text>
+    <text x="797" y="134" text-anchor="middle" fill="#59636e" font-size="11">recall@10</text>
+    <text x="797" y="154" text-anchor="middle" fill="#8c959f" font-size="10.5">17 个查询</text>
+
+    <rect x="882" y="62" width="138" height="126" rx="9" fill="#fff" stroke="#d0d7de" stroke-width="1.3"/>
+    <text x="951" y="108" text-anchor="middle" font-weight="700" font-size="24" fill="#1a7f37">2.6 ms</text>
+    <text x="951" y="134" text-anchor="middle" fill="#59636e" font-size="11">平均查询</text>
+    <text x="951" y="154" text-anchor="middle" fill="#8c959f" font-size="10.5">上限 20 ms</text>
+
+    <text x="800" y="222" text-anchor="middle" fill="#59636e" font-size="11.5">性能数字来自本机 pytest 输出。</text>
+  </svg>
+
+  <div class="concl"><b>结论：</b>建库时扫一遍全部文档；查询只读查询词的 postings。分数由三件事决定：词有多稀有（IDF）、词在文档里出现几次（tf）、文档有多长（长度归一化）。</div>
+
+  <p class="src">依据：<code>cs329z_hw1/pipelines/bm25.py</code>；讲义 4.3 的公式与 k1=1.5、b=0.75；算例取自 <code>tests/test_bm25.py</code> 的 TOY 语料；性能数字来自本机 pytest 输出（26,278 封：建库 1.3 s，recall@10 1.000，平均查询 2.6 ms）。</p>
+</div>
+<script>document.title = "H" + document.documentElement.scrollHeight;</script>
+</body>
+</html>

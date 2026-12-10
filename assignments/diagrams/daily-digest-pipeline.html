@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>daily_digest 流水线图解</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: #1f2328;
+    font: 14px/1.55 -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
+  .figure { width: 1080px; margin: 0 auto; padding: 22px 20px 18px; }
+  h1 { font-size: 21px; line-height: 1.35; margin: 0 0 4px; }
+  .sub { color: #59636e; font-size: 13px; margin: 0 0 8px; }
+  h2 { font-size: 16px; margin: 20px 0 8px; display: flex; align-items: center; gap: 8px; }
+  h2 .q { font-size: 12.5px; font-weight: 400; color: #59636e; background: #f6f8fa; border-radius: 999px; padding: 1px 10px; }
+  svg { display: block; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; color: #59636e; margin: 2px 0 4px; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 5px; border: 1px solid; }
+  .note { font-size: 12.5px; color: #59636e; margin: 6px 0 0; }
+  .note b { color: #1f2328; }
+  .concl { margin-top: 18px; border-left: 4px solid #1a7f37; background: #f2fbf4; border-radius: 0 8px 8px 0;
+    padding: 9px 14px; font-size: 14px; }
+  .concl b { color: #1a7f37; }
+  .src { margin-top: 12px; font-size: 11.5px; color: #8c959f; }
+  .src code { font-family: ui-monospace, Menlo, monospace; }
+</style>
+</head>
+<body>
+<div class="figure">
+  <h1>daily_digest：代码先汇总，模型最后只写一次</h1>
+  <p class="sub">题目 2 现有实现 · 并发分类 → 去 ignore → 线程去重 → 一次调用写摘要</p>
+
+  <div class="legend">
+    <span><i style="background:#fff1e5;border-color:#9a6700"></i>数据 / 输出</span>
+    <span><i style="background:#eef4fc;border-color:#2f6fde"></i>代码步骤</span>
+    <span><i style="background:#dafbe1;border-color:#1a7f37"></i>模型</span>
+    <span><i style="background:#f6f8fa;border-color:#8c959f"></i>中间结果</span>
+    <span><i style="background:#f1ebfd;border-color:#8250df"></i>判断</span>
+    <span><i style="background:#ffebe9;border-color:#cf222e"></i>丢弃 / 失败</span>
+  </div>
+
+  <!-- ================= ① 全貌 ================= -->
+  <h2>① 每封邮件并发分类，汇总后只调用一次模型 <span class="q">哪一步是模型做的？</span></h2>
+  <svg width="1040" height="225" viewBox="0 0 1040 225" font-family="-apple-system, PingFang SC, sans-serif" font-size="13">
+    <defs>
+      <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#57606a"/></marker>
+    </defs>
+
+    <!-- 输入 -->
+    <rect x="0" y="70" width="120" height="70" rx="9" fill="#fff1e5" stroke="#9a6700" stroke-width="1.6"/>
+    <text x="60" y="98" text-anchor="middle" font-weight="700" font-size="14">当天邮件</text>
+    <text x="60" y="120" text-anchor="middle" fill="#59636e" font-size="11.5">30 封</text>
+
+    <!-- 并发分类 -->
+    <text x="237" y="12" text-anchor="middle" fill="#1a7f37" font-size="11.5" font-weight="700">并发分类</text>
+    <rect x="175" y="22" width="125" height="40" rx="7" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.4"/>
+    <text x="237" y="39" text-anchor="middle" font-size="9.5" font-weight="700" font-family="ui-monospace, Menlo, monospace">classify_priority</text>
+    <text x="237" y="54" text-anchor="middle" fill="#1a7f37" font-size="10.5">第 1 封</text>
+
+    <rect x="175" y="85" width="125" height="40" rx="7" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.4"/>
+    <text x="237" y="102" text-anchor="middle" font-size="9.5" font-weight="700" font-family="ui-monospace, Menlo, monospace">classify_priority</text>
+    <text x="237" y="117" text-anchor="middle" fill="#1a7f37" font-size="10.5">第 2 封</text>
+
+    <rect x="175" y="148" width="125" height="40" rx="7" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.4"/>
+    <text x="237" y="165" text-anchor="middle" font-size="9.5" font-weight="700" font-family="ui-monospace, Menlo, monospace">classify_priority</text>
+    <text x="237" y="180" text-anchor="middle" fill="#1a7f37" font-size="10.5">… 第 30 封</text>
+
+    <line x1="120" y1="105" x2="171" y2="42" stroke="#57606a" stroke-width="1.4" marker-end="url(#a)"/>
+    <line x1="120" y1="105" x2="171" y2="105" stroke="#57606a" stroke-width="1.4" marker-end="url(#a)"/>
+    <line x1="120" y1="105" x2="171" y2="168" stroke="#57606a" stroke-width="1.4" marker-end="url(#a)"/>
+
+    <line x1="300" y1="42" x2="336" y2="95" stroke="#57606a" stroke-width="1.4" marker-end="url(#a)"/>
+    <line x1="300" y1="105" x2="336" y2="105" stroke="#57606a" stroke-width="1.4" marker-end="url(#a)"/>
+    <line x1="300" y1="168" x2="336" y2="115" stroke="#57606a" stroke-width="1.4" marker-end="url(#a)"/>
+
+    <!-- 中间结果 -->
+    <rect x="340" y="70" width="135" height="70" rx="9" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.5"/>
+    <text x="407" y="95" text-anchor="middle" font-weight="700" font-size="11" font-family="ui-monospace, Menlo, monospace">category + reason</text>
+    <text x="407" y="117" text-anchor="middle" fill="#59636e" font-size="11.5">30 条</text>
+    <line x1="475" y1="105" x2="511" y2="105" stroke="#57606a" stroke-width="1.5" marker-end="url(#a)"/>
+
+    <!-- 代码汇总 -->
+    <rect x="515" y="70" width="135" height="70" rx="9" fill="#eef4fc" stroke="#2f6fde" stroke-width="1.6"/>
+    <text x="582" y="94" text-anchor="middle" font-weight="700" font-size="13">代码汇总</text>
+    <text x="582" y="114" text-anchor="middle" fill="#3a4a63" font-size="10.5">去 ignore · 线程去重</text>
+    <text x="582" y="130" text-anchor="middle" fill="#3a4a63" font-size="10.5">unknown → normal</text>
+    <line x1="650" y1="105" x2="686" y2="105" stroke="#57606a" stroke-width="1.5" marker-end="url(#a)"/>
+
+    <!-- 最后一次调用 -->
+    <rect x="690" y="70" width="115" height="70" rx="9" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.6"/>
+    <text x="747" y="96" text-anchor="middle" font-weight="700" font-size="13" font-family="ui-monospace, Menlo, monospace">lm()</text>
+    <text x="747" y="117" text-anchor="middle" fill="#1a7f37" font-size="11">一次调用</text>
+    <line x1="805" y1="105" x2="841" y2="105" stroke="#57606a" stroke-width="1.5" marker-end="url(#a)"/>
+
+    <!-- 输出 -->
+    <rect x="845" y="70" width="185" height="70" rx="9" fill="#fff1e5" stroke="#9a6700" stroke-width="1.6"/>
+    <text x="937" y="96" text-anchor="middle" font-weight="700" font-size="14">摘要</text>
+    <text x="937" y="118" text-anchor="middle" fill="#59636e" font-size="11.5">151 词 · 5 天全过</text>
+
+    <text x="520" y="212" text-anchor="middle" fill="#59636e" font-size="11.5">并发：ThreadPoolExecutor(min(1000, 邮件数))；map 保序。分类调用互不依赖。</text>
+  </svg>
+
+  <!-- ================= ② 汇总规则 ================= -->
+  <h2>② 代码怎么汇总：先丢 ignore，再按线程去重 <span class="q">同线程留哪封？</span></h2>
+  <svg width="1040" height="315" viewBox="0 0 1040 315" font-family="-apple-system, PingFang SC, sans-serif" font-size="12.5">
+    <defs>
+      <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#57606a"/></marker>
+      <marker id="br" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#cf222e"/></marker>
+    </defs>
+
+    <rect x="0" y="125" width="100" height="55" rx="8" fill="#f6f8fa" stroke="#8c959f" stroke-width="1.4"/>
+    <text x="50" y="148" text-anchor="middle" font-weight="700">分类结果</text>
+    <text x="50" y="167" text-anchor="middle" fill="#59636e" font-size="11">30 条</text>
+    <line x1="100" y1="152" x2="122" y2="152" stroke="#57606a" stroke-width="1.5" marker-end="url(#b)"/>
+
+    <!-- ignore? -->
+    <path d="M125,152 L180,124 L235,152 L180,180 z" fill="#f1ebfd" stroke="#8250df" stroke-width="1.5"/>
+    <text x="180" y="157" text-anchor="middle" font-weight="700">ignore?</text>
+    <line x1="180" y1="180" x2="180" y2="204" stroke="#cf222e" stroke-width="1.5" marker-end="url(#br)"/>
+    <text x="190" y="196" fill="#59636e" font-size="11">是</text>
+    <rect x="135" y="208" width="90" height="34" rx="8" fill="#ffebe9" stroke="#cf222e" stroke-width="1.4"/>
+    <text x="180" y="230" text-anchor="middle" fill="#cf222e" font-weight="700">丢弃</text>
+
+    <line x1="235" y1="152" x2="253" y2="152" stroke="#57606a" stroke-width="1.5" marker-end="url(#b)"/>
+    <text x="244" y="144" fill="#59636e" font-size="11">否</text>
+
+    <!-- unknown -> normal -->
+    <rect x="257" y="125" width="118" height="55" rx="8" fill="#eef4fc" stroke="#2f6fde" stroke-width="1.4"/>
+    <text x="316" y="148" text-anchor="middle" font-weight="700">unknown</text>
+    <text x="316" y="167" text-anchor="middle" fill="#3a4a63" font-size="11">→ normal</text>
+    <line x1="375" y1="152" x2="398" y2="152" stroke="#57606a" stroke-width="1.5" marker-end="url(#b)"/>
+
+    <!-- group -->
+    <rect x="400" y="125" width="120" height="55" rx="8" fill="#eef4fc" stroke="#2f6fde" stroke-width="1.4"/>
+    <text x="460" y="148" text-anchor="middle" font-weight="700">按 thread_id</text>
+    <text x="460" y="167" text-anchor="middle" fill="#3a4a63" font-size="11">分组</text>
+    <line x1="520" y1="152" x2="548" y2="152" stroke="#57606a" stroke-width="1.5" marker-end="url(#b)"/>
+
+    <!-- has urgent? -->
+    <path d="M550,152 L615,124 L680,152 L615,180 z" fill="#f1ebfd" stroke="#8250df" stroke-width="1.5"/>
+    <text x="615" y="157" text-anchor="middle" font-weight="700">有 urgent?</text>
+
+    <path d="M615,124 V75 H700" fill="none" stroke="#57606a" stroke-width="1.5" marker-end="url(#b)"/>
+    <text x="625" y="95" fill="#59636e" font-size="11">是</text>
+    <rect x="705" y="55" width="135" height="40" rx="8" fill="#eef4fc" stroke="#2f6fde" stroke-width="1.4"/>
+    <text x="772" y="72" text-anchor="middle" font-weight="700">urgent 全留</text>
+    <text x="772" y="87" text-anchor="middle" fill="#59636e" font-size="10.5">不合并</text>
+
+    <path d="M615,180 V220 H700" fill="none" stroke="#57606a" stroke-width="1.5" marker-end="url(#b)"/>
+    <text x="625" y="200" fill="#59636e" font-size="11">否</text>
+    <rect x="705" y="200" width="135" height="40" rx="8" fill="#eef4fc" stroke="#2f6fde" stroke-width="1.4"/>
+    <text x="772" y="217" text-anchor="middle" font-weight="700">只留最新 normal</text>
+    <text x="772" y="232" text-anchor="middle" fill="#59636e" font-size="10.5">每线程一封</text>
+
+    <line x1="840" y1="75" x2="872" y2="130" stroke="#57606a" stroke-width="1.5" marker-end="url(#b)"/>
+    <line x1="840" y1="220" x2="872" y2="170" stroke="#57606a" stroke-width="1.5" marker-end="url(#b)"/>
+
+    <rect x="875" y="120" width="165" height="65" rx="9" fill="#fff1e5" stroke="#9a6700" stroke-width="1.5"/>
+    <text x="957" y="144" text-anchor="middle" font-weight="700" font-size="13">排序</text>
+    <text x="957" y="163" text-anchor="middle" fill="#59636e" font-size="11.5">urgent 在前</text>
+    <text x="957" y="178" text-anchor="middle" fill="#59636e" font-size="11.5">normal 在后</text>
+
+    <text x="520" y="288" text-anchor="middle" fill="#59636e" font-size="11.5">同一线程有 urgent 时，normal 不再保留；urgent 之间也不合并，避免漏掉必须点名的条目。</text>
+  </svg>
+
+  <!-- ================= ③ 最后一次调用 ================= -->
+  <h2>③ 最后一次调用：把汇总好的清单交给模型 <span class="q">300 词怎么保证？</span></h2>
+  <svg width="1040" height="310" viewBox="0 0 1040 310" font-family="-apple-system, PingFang SC, sans-serif" font-size="12.5">
+    <defs>
+      <marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#57606a"/></marker>
+    </defs>
+
+    <text x="0" y="18" font-weight="700" font-size="13">最终 user 消息</text>
+    <rect x="0" y="30" width="430" height="235" rx="8" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1.4"/>
+    <g font-size="11" font-family="ui-monospace, Menlo, monospace" fill="#1f2328">
+      <text x="14" y="54">Date: 2001-06-22 (Friday)</text>
+      <text x="14" y="76">Items below: 3 urgent, 22 other</text>
+      <text x="14" y="104" font-weight="700" fill="#9a6700">URGENT — name every item</text>
+      <text x="14" y="126">1. Margin call from Orlin Valley Gas...</text>
+      <text x="14" y="144" fill="#59636e">   Why urgent: approval by 2:00 PM today</text>
+      <text x="14" y="162" fill="#59636e">   Body: ... (≤800 字)</text>
+      <text x="14" y="190" font-weight="700" fill="#2f6fde">OTHER MAIL</text>
+      <text x="14" y="212">1. Southwest Power divestiture...</text>
+      <text x="14" y="230">2. Deloitte file prototype...</text>
+      <text x="14" y="248" fill="#8c959f">...</text>
+    </g>
+    <line x1="430" y1="147" x2="476" y2="147" stroke="#57606a" stroke-width="1.6" marker-end="url(#c)"/>
+
+    <rect x="480" y="110" width="120" height="75" rx="9" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.6"/>
+    <text x="540" y="138" text-anchor="middle" font-weight="700" font-size="13" font-family="ui-monospace, Menlo, monospace">lm()</text>
+    <text x="540" y="158" text-anchor="middle" fill="#1a7f37" font-size="11">一次调用</text>
+    <text x="540" y="174" text-anchor="middle" fill="#1a7f37" font-size="10.5">system + user</text>
+    <line x1="600" y1="147" x2="646" y2="147" stroke="#57606a" stroke-width="1.6" marker-end="url(#c)"/>
+
+    <rect x="650" y="30" width="390" height="235" rx="8" fill="#fff1e5" stroke="#9a6700" stroke-width="1.5"/>
+    <text x="670" y="58" font-weight="700" font-size="13">摘要</text>
+    <text x="670" y="98" font-weight="700" font-size="28" fill="#9a6700">151 词</text>
+    <text x="790" y="96" fill="#59636e" font-size="11.5">上限 300 · 目标 280</text>
+
+    <rect x="670" y="116" width="80" height="26" rx="13" fill="#dafbe1" stroke="#1a7f37"/>
+    <text x="710" y="134" text-anchor="middle" fill="#1a7f37" font-size="11" font-weight="700">≤280 词</text>
+    <rect x="760" y="116" width="150" height="26" rx="13" fill="#eef4fc" stroke="#2f6fde"/>
+    <text x="835" y="134" text-anchor="middle" fill="#2f6fde" font-size="11" font-weight="700">3 个 urgent 都点名</text>
+    <rect x="920" y="116" width="100" height="26" rx="13" fill="#ffebe9" stroke="#cf222e"/>
+    <text x="970" y="134" text-anchor="middle" fill="#cf222e" font-size="11" font-weight="700">0 个 ignore 词</text>
+
+    <text x="670" y="174" fill="#59636e" font-size="11.5">Orlin Valley Gas · approve wire by 2:00 PM</text>
+    <text x="670" y="194" fill="#59636e" font-size="11.5">Bulrush Bend · reroute noon nominations</text>
+    <text x="670" y="214" fill="#59636e" font-size="11.5">Windrow Steel · sign by 5:00 PM</text>
+
+    <line x1="670" y1="230" x2="1020" y2="230" stroke="#e4e8ec" stroke-width="1"/>
+    <text x="670" y="250" fill="#59636e" font-size="10.5">空 / 全过滤 → 固定句，不调模型 · 空回复 → 保底摘要 · 不截断</text>
+
+    <text x="520" y="294" text-anchor="middle" fill="#59636e" font-size="11.5">长度靠 system prompt 控制；测试数的是模型写出的原文，截断会丢内容。</text>
+  </svg>
+
+  <div class="concl"><b>结论：</b>汇总由代码做——去掉 ignore、按线程去重、urgent 在前；模型只做最后一步：把清单写成不超过 280 词的摘要。</div>
+
+  <p class="src">依据：<code>cs329z_hw1/pipelines/daily_digest.py</code> 的 <code>generate_daily_digest</code>、<code>_pick_items</code>、<code>_build_user</code>；示例为 2001-06-22 的实际运行结果（30 封 → 3 urgent / 22 normal / 5 ignore，摘要 151 词）。</p>
+</div>
+<script>document.title = "H" + document.documentElement.scrollHeight;</script>
+</body>
+</html>
