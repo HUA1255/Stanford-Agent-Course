@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>任务闭环流程</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: #1f2328;
+    font: 14px/1.55 -apple-system, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif; }
+  .figure { width: 1080px; margin: 0 auto; padding: 22px 20px 18px; }
+  h1 { font-size: 21px; line-height: 1.35; margin: 0 0 4px; }
+  .sub { color: #59636e; font-size: 13px; margin: 0 0 8px; }
+  h2 { font-size: 16px; margin: 20px 0 8px; display: flex; align-items: center; gap: 8px; }
+  h2 .q { font-size: 12.5px; font-weight: 400; color: #59636e; background: #f6f8fa; border-radius: 999px; padding: 1px 10px; }
+  svg { display: block; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12.5px; color: #59636e; margin: 2px 0 4px; }
+  .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 5px; border: 1px solid; }
+  .concl { margin-top: 18px; border-left: 4px solid #1a7f37; background: #f2fbf4; border-radius: 0 8px 8px 0;
+    padding: 9px 14px; font-size: 14px; }
+  .concl b { color: #1a7f37; }
+  .src { margin-top: 12px; font-size: 11.5px; color: #8c959f; }
+</style>
+</head>
+<body>
+<div class="figure">
+  <h1>一个业务任务的闭环：理解 → 决策 → 执行 → 度量 → 诊断 → 调优</h1>
+  <p class="sub">例子：HW1 第 1 题 priority（邮件三分类）</p>
+
+  <div class="legend">
+    <span><i style="background:#f1ebfd;border-color:#8250df"></i>我主导（判断）</span>
+    <span><i style="background:#eef4fc;border-color:#2f6fde"></i>Agent / 测试来做</span>
+    <span><i style="background:#dafbe1;border-color:#1a7f37"></i>判对 / 收尾</span>
+    <span><i style="background:#ffebe9;border-color:#cf222e"></i>错例 A</span>
+    <span><i style="background:#fff1e5;border-color:#9a6700"></i>错例 B</span>
+  </div>
+
+  <!-- ================= ① 全貌 ================= -->
+  <h2>① 六步一个环 <span class="q">谁做哪一步？什么时候停？</span></h2>
+  <svg width="1040" height="320" viewBox="0 0 1040 320" font-family="-apple-system, PingFang SC, sans-serif" font-size="13">
+    <defs>
+      <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#57606a"/></marker>
+      <marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8250df"/></marker>
+      <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1a7f37"/></marker>
+    </defs>
+
+    <!-- 上排 -->
+    <rect x="10" y="40" width="170" height="72" rx="10" fill="#f1ebfd" stroke="#8250df" stroke-width="1.6"/>
+    <text x="95" y="68" text-anchor="middle" font-weight="700" font-size="15">① 理解</text>
+    <text x="95" y="92" text-anchor="middle" fill="#59636e" font-size="12">产物：题目理解表</text>
+
+    <rect x="225" y="40" width="170" height="72" rx="10" fill="#f1ebfd" stroke="#8250df" stroke-width="1.6"/>
+    <text x="310" y="68" text-anchor="middle" font-weight="700" font-size="15">② 决策</text>
+    <text x="310" y="92" text-anchor="middle" fill="#59636e" font-size="12">产物：ADR 草稿</text>
+
+    <rect x="440" y="40" width="170" height="72" rx="10" fill="#eef4fc" stroke="#2f6fde" stroke-width="1.6"/>
+    <text x="525" y="68" text-anchor="middle" font-weight="700" font-size="15">③ 执行</text>
+    <text x="525" y="92" text-anchor="middle" fill="#59636e" font-size="12">产物：代码 v1</text>
+
+    <rect x="655" y="40" width="170" height="72" rx="10" fill="#eef4fc" stroke="#2f6fde" stroke-width="1.6"/>
+    <text x="740" y="68" text-anchor="middle" font-weight="700" font-size="15">④ 度量</text>
+    <text x="740" y="92" text-anchor="middle" fill="#59636e" font-size="12">产物：分数 + 错例</text>
+
+    <line x1="180" y1="76" x2="222" y2="76" stroke="#57606a" stroke-width="1.6" marker-end="url(#a)"/>
+    <line x1="395" y1="76" x2="437" y2="76" stroke="#57606a" stroke-width="1.6" marker-end="url(#a)"/>
+    <line x1="610" y1="76" x2="652" y2="76" stroke="#57606a" stroke-width="1.6" marker-end="url(#a)"/>
+
+    <!-- 收尾 -->
+    <rect x="880" y="40" width="150" height="72" rx="10" fill="#dafbe1" stroke="#1a7f37" stroke-width="1.6"/>
+    <text x="955" y="68" text-anchor="middle" font-weight="700" font-size="15">收尾</text>
+    <text x="955" y="92" text-anchor="middle" fill="#59636e" font-size="12">ADR 定稿 → memo</text>
+    <line x1="825" y1="76" x2="877" y2="76" stroke="#1a7f37" stroke-width="1.8" marker-end="url(#ag)"/>
+    <text x="852" y="14" text-anchor="middle" fill="#1a7f37" font-size="11.5" font-weight="600">过线</text>
+    <text x="852" y="30" text-anchor="middle" fill="#1a7f37" font-size="11.5" font-weight="600">且错因</text>
+    <text x="852" y="46" text-anchor="middle" fill="#1a7f37" font-size="11.5" font-weight="600">无共性</text>
+
+    <!-- 下排 -->
+    <rect x="655" y="200" width="170" height="72" rx="10" fill="#f1ebfd" stroke="#8250df" stroke-width="1.6"/>
+    <text x="740" y="228" text-anchor="middle" font-weight="700" font-size="15">⑤ 诊断</text>
+    <text x="740" y="252" text-anchor="middle" fill="#59636e" font-size="12">产物：错因分类 + 假设</text>
+
+    <rect x="440" y="200" width="170" height="72" rx="10" fill="#f1ebfd" stroke="#8250df" stroke-width="1.6"/>
+    <text x="525" y="228" text-anchor="middle" font-weight="700" font-size="15">⑥ 调优</text>
+    <text x="525" y="252" text-anchor="middle" fill="#59636e" font-size="12">产物：只改一处</text>
+
+    <line x1="740" y1="112" x2="740" y2="197" stroke="#57606a" stroke-width="1.6" marker-end="url(#a)"/>
+    <text x="748" y="160" fill="#cf222e" font-size="11.5" font-weight="600">没过线 / 有共性</text>
+    <line x1="655" y1="236" x2="613" y2="236" stroke="#57606a" stroke-width="1.6" marker-end="url(#a)"/>
+    <line x1="525" y1="200" x2="525" y2="115" stroke="#57606a" stroke-width="1.6" marker-end="url(#a)"/>
+    <text x="633" y="162" text-anchor="middle" fill="#2f6fde" font-size="13" font-weight="700">迭代环</text>
+
+    <!-- 回到理解 -->
+    <path d="M 740 272 L 740 304 L 95 304 L 95 115" fill="none" stroke="#8250df" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#ap)"/>
+    <text x="300" y="296" text-anchor="middle" fill="#8250df" font-size="12">发现题目理解错了 → 回到 ①</text>
+  </svg>
+
+  <!-- ================= ② priority 走一遍 ================= -->
+  <h2>② priority 走一遍 <span class="q">每一步具体交出了什么？</span></h2>
+  <svg width="1040" height="330" viewBox="0 0 1040 330" font-family="-apple-system, PingFang SC, sans-serif" font-size="13">
+    <defs>
+      <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#57606a"/></marker>
+    </defs>
+
+    <!-- 度量：大数字 -->
+    <text x="36" y="34" font-size="13" fill="#59636e">④ 度量：live 全量 60 封</text>
+    <text x="36" y="70" font-size="34" font-weight="800" fill="#1a7f37">54 / 60 = 90%</text>
+
+    <!-- 60 格 -->
+    <g id="grid"></g>
+    <!-- 及格线：第 51 格之后 -->
+    <line x1="851" y1="56" x2="851" y2="118" stroke="#1f2328" stroke-width="1.6" stroke-dasharray="4 3"/>
+    <text x="851" y="50" text-anchor="middle" font-size="11.5" font-weight="600">及格线 85%（51 封）</text>
+
+    <!-- 左侧：①②③ 交出的东西 -->
+    <rect x="36" y="150" width="150" height="62" rx="8" fill="#f1ebfd" stroke="#8250df" stroke-width="1.4"/>
+    <text x="111" y="173" text-anchor="middle" font-weight="700" font-size="13">① 理解</text>
+    <text x="111" y="195" text-anchor="middle" fill="#59636e" font-size="11.5">三分类 + 理由 · ≥85%</text>
+    <rect x="200" y="150" width="150" height="62" rx="8" fill="#f1ebfd" stroke="#8250df" stroke-width="1.4"/>
+    <text x="275" y="173" text-anchor="middle" font-weight="700" font-size="13">② 决策</text>
+    <text x="275" y="195" text-anchor="middle" fill="#59636e" font-size="11.5">行格式 · 标准放 system</text>
+    <rect x="364" y="150" width="150" height="62" rx="8" fill="#eef4fc" stroke="#2f6fde" stroke-width="1.4"/>
+    <text x="439" y="173" text-anchor="middle" font-weight="700" font-size="13">③ 执行 v1</text>
+    <text x="439" y="195" text-anchor="middle" fill="#59636e" font-size="11.5">确定性测试 25/25</text>
+    <line x1="186" y1="181" x2="198" y2="181" stroke="#57606a" stroke-width="1.4" marker-end="url(#b)"/>
+    <line x1="350" y1="181" x2="362" y2="181" stroke="#57606a" stroke-width="1.4" marker-end="url(#b)"/>
+
+    <!-- ⑤ 诊断：两类错例 -->
+    <path d="M 924 118 L 924 140 L 700 140 L 700 150" fill="none" stroke="#cf222e" stroke-width="1.4"/>
+    <path d="M 972 118 L 972 150" fill="none" stroke="#9a6700" stroke-width="1.4"/>
+    <rect x="560" y="150" width="270" height="62" rx="8" fill="#ffebe9" stroke="#cf222e" stroke-width="1.4"/>
+    <text x="695" y="173" text-anchor="middle" font-weight="700" font-size="13">⑤ A：漏判暗示的紧急</text>
+    <text x="695" y="195" text-anchor="middle" fill="#59636e" font-size="11.5">"asap" · "today" · "PLEASE PLEASE"</text>
+    <rect x="845" y="150" width="185" height="62" rx="8" fill="#fff1e5" stroke="#9a6700" stroke-width="1.4"/>
+    <text x="937" y="173" text-anchor="middle" font-weight="700" font-size="13">⑤ B：别人的日期</text>
+    <text x="937" y="195" text-anchor="middle" fill="#59636e" font-size="11.5">当成收件人的截止</text>
+
+    <!-- ⑥ 调优 -->
+    <line x1="695" y1="212" x2="695" y2="244" stroke="#57606a" stroke-width="1.4" marker-end="url(#b)"/>
+    <line x1="937" y1="212" x2="937" y2="244" stroke="#57606a" stroke-width="1.4" marker-end="url(#b)"/>
+    <rect x="560" y="246" width="270" height="52" rx="8" fill="#f1ebfd" stroke="#8250df" stroke-width="1.4"/>
+    <text x="695" y="277" text-anchor="middle" font-size="12.5">⑥ prompt + "asap / today 算当天"</text>
+    <rect x="845" y="246" width="185" height="52" rx="8" fill="#f1ebfd" stroke="#8250df" stroke-width="1.4"/>
+    <text x="937" y="277" text-anchor="middle" font-size="12.5">⑥ + "截止须是收件人的"</text>
+
+    <!-- 回到 ③ -->
+    <rect x="300" y="246" width="214" height="52" rx="8" fill="#fff" stroke="#2f6fde" stroke-width="1.4" stroke-dasharray="6 4"/>
+    <text x="407" y="268" text-anchor="middle" font-weight="700" font-size="13" fill="#2f6fde">③ v2 重跑 60 封</text>
+    <text x="407" y="287" text-anchor="middle" fill="#59636e" font-size="11.5">一次只加一条 · 待跑</text>
+    <line x1="560" y1="272" x2="517" y2="272" stroke="#57606a" stroke-width="1.4" marker-end="url(#b)"/>
+    <text x="407" y="318" text-anchor="middle" fill="#59636e" font-size="11.5">看：6 封修好几封？有没有新错？</text>
+  </svg>
+
+  <!-- ================= ③ 三层反馈 ================= -->
+  <h2>③ 反馈由近到远三层 <span class="q">改完先跑哪个？</span></h2>
+  <svg width="1040" height="290" viewBox="0 0 1040 290" font-family="-apple-system, PingFang SC, sans-serif" font-size="13">
+    <defs>
+      <marker id="c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2f6fde"/></marker>
+      <marker id="cg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#57606a"/></marker>
+      <marker id="cp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8250df"/></marker>
+    </defs>
+
+    <!-- 内环 -->
+    <circle cx="170" cy="150" r="50" fill="#eef4fc" stroke="#2f6fde" stroke-width="1.2"/>
+    <path d="M 170 92 A 58 58 0 1 1 112 150" fill="none" stroke="#2f6fde" stroke-width="2" marker-end="url(#c)"/>
+    <text x="170" y="146" text-anchor="middle" font-weight="700" font-size="14">确定性</text>
+    <text x="170" y="164" text-anchor="middle" font-size="12" fill="#59636e">25 个用例</text>
+    <text x="170" y="236" text-anchor="middle" font-size="12" fill="#59636e">秒级 · 免费</text>
+    <text x="170" y="254" text-anchor="middle" font-size="12" fill="#59636e">查代码逻辑</text>
+
+    <!-- 中环 -->
+    <circle cx="470" cy="150" r="66" fill="#eef4fc" stroke="#2f6fde" stroke-width="1.2"/>
+    <path d="M 470 76 A 74 74 0 1 1 396 150" fill="none" stroke="#2f6fde" stroke-width="2" marker-end="url(#c)"/>
+    <text x="470" y="146" text-anchor="middle" font-weight="700" font-size="14">live 抽样</text>
+    <text x="470" y="164" text-anchor="middle" font-size="12" fill="#59636e">SLICE=5</text>
+    <text x="470" y="252" text-anchor="middle" font-size="12" fill="#59636e">一两分钟 · 少量调用</text>
+    <text x="470" y="270" text-anchor="middle" font-size="12" fill="#59636e">查能不能跑通</text>
+
+    <!-- 外环 -->
+    <circle cx="820" cy="150" r="86" fill="#eef4fc" stroke="#2f6fde" stroke-width="1.2"/>
+    <path d="M 820 56 A 94 94 0 1 1 726 150" fill="none" stroke="#2f6fde" stroke-width="2" marker-end="url(#c)"/>
+    <text x="820" y="146" text-anchor="middle" font-weight="700" font-size="14">live 全量</text>
+    <text x="820" y="164" text-anchor="middle" font-size="12" fill="#59636e">60 封</text>
+    <text x="820" y="264" text-anchor="middle" font-size="12" fill="#59636e">分钟级 · 花 API 费（有缓存）</text>
+    <text x="820" y="282" text-anchor="middle" font-size="12" fill="#59636e">查 prompt 和模型判断</text>
+
+    <!-- 前进 -->
+    <line x1="232" y1="150" x2="390" y2="150" stroke="#57606a" stroke-width="1.6" marker-end="url(#cg)"/>
+    <text x="300" y="142" text-anchor="middle" font-size="12" fill="#1a7f37" font-weight="600">全绿</text>
+    <line x1="548" y1="150" x2="720" y2="150" stroke="#57606a" stroke-width="1.6" marker-end="url(#cg)"/>
+    <text x="634" y="142" text-anchor="middle" font-size="12" fill="#1a7f37" font-weight="600">5/5</text>
+
+    <!-- 退回 -->
+    <path d="M 800 50 Q 495 -10 185 88" fill="none" stroke="#8250df" stroke-width="1.6" stroke-dasharray="6 4" marker-end="url(#cp)"/>
+    <text x="495" y="14" text-anchor="middle" fill="#8250df" font-size="12">改了代码 → 先回内环</text>
+  </svg>
+
+  <div class="concl">一圈 <b>只改一处</b>；<b>内环全绿</b>再跑外环；过线后把每个选择写成 <b>ADR</b>。</div>
+  <p class="src">依据：HW1 README「How to work a problem」与 tests/thresholds.py；priority 实测（确定性 25/25，live 54/60，6 个错例）。流程六步是本笔记的总结（示意），参考波利亚《怎样解题》与 Nygard 的 ADR。v2 尚未运行。</p>
+</div>
+<script>
+  // 60 格：54 判对，3 错例 A，3 错例 B
+  const g = document.getElementById('grid');
+  const ns = 'http://www.w3.org/2000/svg';
+  for (let i = 0; i < 60; i++) {
+    const r = document.createElementNS(ns, 'rect');
+    r.setAttribute('x', 36 + i * 16); r.setAttribute('y', 80);
+    r.setAttribute('width', 14); r.setAttribute('height', 30); r.setAttribute('rx', 3);
+    let fill = '#dafbe1', stroke = '#1a7f37';
+    if (i >= 54 && i < 57) { fill = '#ffebe9'; stroke = '#cf222e'; }
+    if (i >= 57) { fill = '#fff1e5'; stroke = '#9a6700'; }
+    r.setAttribute('fill', fill); r.setAttribute('stroke', stroke);
+    g.appendChild(r);
+  }
+</script>
+</body>
+</html>
