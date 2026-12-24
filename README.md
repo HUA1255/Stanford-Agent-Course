@@ -9,15 +9,15 @@
 
 ![中文幻灯片翻页浏览：点「英文原图」或按 E，同一页在中文版和英文原版之间切换](docs/slides-zh-demo.gif)
 
-- **中英对照的中文幻灯片**：英文课件逐页译成中文，页码和原版一一对应，版式按原图重排，图表和截图保留原样。每讲有一个翻页浏览页（`slides-zh/index.html`）：点底部的「英文原图」按钮或按 `E`，当前这一页立刻切换成英文原版，再按一次切回中文。看中文时遇到术语或想核对原意，不用翻 PDF 找页码。上图是第 06 讲第 16、17 页的效果。
-- **逐页课堂笔记**：笔记按幻灯片顺序写，每一节标出页码。每页插入中文幻灯片，下方附英文原图链接。笔记还收录了老师口头补充的内容和课堂问答，这些在幻灯片上看不到。
-- **每讲开头都有总览**：一段总结，加一张课程结构表（每部分对应的幻灯片页码、视频时间码、内容）。可以先看总览，再决定细看哪部分。
-- **原始资料齐全**：每讲附英文原版 PDF、课程视频链接和课程阅读材料（论文、博客）的链接。
+- **中英对照的中文幻灯片**：英文课件逐页译成中文，页码和原版一一对应，版式按原图重排，图表和截图保留原样。已译好的 16 讲各有一个翻页浏览页（`slides-zh/index.html`），点底部的「英文原图」按钮或按 `E`，当前这一页立刻切换成英文原版，再按一次切回中文。看中文时遇到术语或想核对原意，不用翻 PDF 找页码。上图是第 06 讲第 16、17 页的效果。
+- **逐页课堂笔记**：笔记按幻灯片顺序写，每一节标出页码，插入中文幻灯片，下方附英文原图链接。第 14、16 讲是对谈，按对话顺序分节，标出视频时间。笔记还收录了老师口头补充的内容和课堂问答。
+- **每讲开头都有总览**：一段总结，加一张课程结构表，列出每部分讲了什么，方便按页码或视频时间找到想看的内容。
+- **原始资料**：有课件的各讲都附英文原版 PDF，笔记开头还列了能找到的课程视频和阅读材料（论文、博客）链接。
 - **补充图解**：难懂的概念另画了中文图解，例如第 06 讲的提示链、STORM、Archon、Reflexion、事件日志（见 `lectures/06-agent-design-patterns-scaffolds/diagrams/`）。
 
 ## 推荐重点看什么
 
-目前第 01–18 讲的笔记都已做完（第 14、16 讲是对谈，没有幻灯片），第 19 讲还在整理中（见下面的课程进度表）。
+目前第 01–18 讲的笔记都已做完。第 19 讲已收录[英文课件](lectures/19-personal-agents/slides.pdf)和[阅读材料](lectures/19-personal-agents/notes.md)，笔记还在整理中，暂时没有中文幻灯片（见下面的课程进度表）。
 
 | 想了解 | 看哪一讲 |
 |---|---|
@@ -25,6 +25,7 @@
 | 给工程师的大模型基础 | 02 LLMs for Builders |
 | RAG 怎么做 | 03 检索增强生成 |
 | 模型怎么调用工具：函数调用、Toolformer、MCP | 04 工具使用 |
+| 怎么用 DSPy、LangGraph 搭工作流，用 Temporal 编排任务 | 05 框架与编排 |
 | 工作流和智能体的常用模式、上下文管理 | 06 设计模式与脚手架（有补充图解） |
 | 智能体怎么记东西 | 07 记忆架构 |
 | 多个智能体怎么协作 | 08 多智能体系统 |
@@ -80,6 +81,7 @@ assignments/
   README.md              # 作业总览：两次作业的中文题目整理
   hw1-handout-zh.md      # HW1 讲义中文全文翻译
   hw2-handout-zh.md      # HW2 讲义中文全文翻译
+  diagrams/              # HW1 图解、priority 解析流程图
   assignment1-harness/   # HW1，git submodule → github.com/cs329z/assignment1-harness
   assignment2-harness/   # HW2，git submodule → github.com/cs329z/assignment2-harness
 docs/                    # README 用的演示图
@@ -87,7 +89,7 @@ scripts/
   lectures.json          # 课次元数据
   fetch_slides.py        # 建目录 + 下载课件 + 重建笔记插图
   zh_slides/             # 中文译制幻灯片的共享库（裁图、排版、渲染、版面检查、对照检查）
-  lecture_tools/         # 整理笔记用的小工具：slides.py（读 PPT、导出截图）、fix_transcript.py（按勘误表订正转录稿）
+  lecture_tools/         # 整理笔记用的小工具：slides.py（读 PDF、导出截图）、fix_transcript.py（按勘误表订正转录稿）、mindmap.py（从大纲生成 XMind 导图）
 ```
 
 ## 课件来源与更新
@@ -98,7 +100,7 @@ scripts/
 python3 scripts/fetch_slides.py   # 导出笔记插图需要 pymupdf：pip install pymupdf
 ```
 
-新课件发布后，在 `scripts/lectures.json` 中补充 `slides` 字段并重新运行 `fetch_slides.py`，即可下载课件、导出截图（已有文件会跳过）。
+新课件发布后，在 `scripts/lectures.json` 中补充 `slides` 字段并重新运行 `fetch_slides.py`，就能下载课件。脚本也会补齐笔记和讲稿里引用的缺图，已有的笔记不会覆盖。重建中文插图还需要这一讲的 `slides-zh/src/build.py` 和 Google Chrome。
 
 ## 课程进度
 
@@ -132,7 +134,9 @@ python3 scripts/fetch_slides.py   # 导出笔记插图需要 pymupdf：pip insta
 | HW1 | 2026-10-05 | 2026-10-30 | [assignments/assignment1-harness](assignments/assignment1-harness) |
 | HW2 | 2026-11-01 | 2026-11-23（任务提交）；2026-12-02（互评） | [assignments/assignment2-harness](assignments/assignment2-harness) |
 
-各题的中文整理见 [assignments/README.md](assignments/README.md)。
+各题的中文整理见 [assignments/README.md](assignments/README.md)，也可以直接看讲义的中文全文（[HW1](assignments/hw1-handout-zh.md)、[HW2](assignments/hw2-handout-zh.md)）。
+
+做 HW1 时，可以先看[两部分怎么接起来、智能体循环和分数构成](assignments/diagrams/hw1.html)（下载后用浏览器打开），再看 [priority 怎么从模型的回复里解析出优先级](assignments/diagrams/priority-parse-flow.png)。
 
 ## 使用许可
 
