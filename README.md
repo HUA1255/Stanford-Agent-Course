@@ -9,7 +9,7 @@
 
 ![中文幻灯片翻页浏览：点「英文原图」或按 E，同一页在中文版和英文原版之间切换](docs/slides-zh-demo.gif)
 
-- **中英对照的中文幻灯片**：英文课件逐页译成中文，页码和原版一一对应，版式按原图重排，图表和截图保留原样。已译好的 16 讲各有一个翻页浏览页（`slides-zh/index.html`），点底部的「英文原图」按钮或按 `E`，当前这一页立刻切换成英文原版，再按一次切回中文。看中文时遇到术语或想核对原意，不用翻 PDF 找页码。上图是第 06 讲第 16、17 页的效果。
+- **中英对照的中文幻灯片**：英文课件逐页译成中文，页码和原版一一对应，版式按原图重排，图表和截图保留原样。已译好的 17 讲各有一个翻页浏览页（`slides-zh/index.html`），点底部的「英文原图」按钮或按 `E`，当前这一页立刻切换成英文原版，再按一次切回中文。看中文时遇到术语或想核对原意，不用翻 PDF 找页码。上图是第 06 讲第 16、17 页的效果。
 - **逐页课堂笔记**：笔记按幻灯片顺序写，每一节标出页码，插入中文幻灯片，下方附英文原图链接。第 14、16 讲是对谈，按对话顺序分节，标出视频时间。笔记还收录了老师口头补充的内容和课堂问答。
 - **每讲开头都有总览**：一段总结，加一张课程结构表，列出每部分讲了什么，方便按页码或视频时间找到想看的内容。
 - **原始资料**：有课件的各讲都附英文原版 PDF，笔记开头还列了能找到的课程视频和阅读材料（论文、博客）链接。
@@ -17,7 +17,7 @@
 
 ## 推荐重点看什么
 
-目前第 01–18 讲的笔记都已做完。第 19 讲已收录[英文课件](lectures/19-personal-agents/slides.pdf)和[阅读材料](lectures/19-personal-agents/notes.md)，笔记还在整理中，暂时没有中文幻灯片（见下面的课程进度表）。
+目前第 01–18 讲的笔记都已做完。第 19 讲已有中文幻灯片（`lectures/19-personal-agents/slides-zh/index.html`）、[英文课件](lectures/19-personal-agents/slides.pdf)和[阅读材料](lectures/19-personal-agents/notes.md)，笔记还在整理中（见下面的课程进度表）。
 
 | 想了解 | 看哪一讲 |
 |---|---|
@@ -81,7 +81,7 @@ assignments/
   README.md              # 作业总览：两次作业的中文题目整理
   hw1-handout-zh.md      # HW1 讲义中文全文翻译
   hw2-handout-zh.md      # HW2 讲义中文全文翻译
-  diagrams/              # HW1 图解、priority 解析流程图
+  diagrams/              # HW1 图解：总览、priority、daily_digest、bm25、任务闭环流程
   assignment1-harness/   # HW1，git submodule → github.com/cs329z/assignment1-harness
   assignment2-harness/   # HW2，git submodule → github.com/cs329z/assignment2-harness
 docs/                    # README 用的演示图
@@ -89,7 +89,7 @@ scripts/
   lectures.json          # 课次元数据
   fetch_slides.py        # 建目录 + 下载课件 + 重建笔记插图
   zh_slides/             # 中文译制幻灯片的共享库（裁图、排版、渲染、版面检查、对照检查）
-  lecture_tools/         # 整理笔记用的小工具：slides.py（读 PDF、导出截图）、fix_transcript.py（按勘误表订正转录稿）、mindmap.py（从大纲生成 XMind 导图）
+  lecture_tools/         # 整理笔记用的小工具：slides.py（读 PDF、导出截图）、fix_transcript.py（按勘误表订正转录稿）、mindmap.py（从大纲生成 XMind 导图）、notes_deck.py（把笔记里用到的幻灯片合成一个翻页页面）
 ```
 
 ## 课件来源与更新
@@ -136,7 +136,7 @@ python3 scripts/fetch_slides.py   # 导出笔记插图需要 pymupdf：pip insta
 
 各题的中文整理见 [assignments/README.md](assignments/README.md)，也可以直接看讲义的中文全文（[HW1](assignments/hw1-handout-zh.md)、[HW2](assignments/hw2-handout-zh.md)）。
 
-做 HW1 时，可以先看[两部分怎么接起来、智能体循环和分数构成](assignments/diagrams/hw1.html)（下载后用浏览器打开），再看 [priority 怎么从模型的回复里解析出优先级](assignments/diagrams/priority-parse-flow.png)。
+做 HW1 时，可以先看[两部分怎么接起来、智能体循环和分数构成](assignments/diagrams/hw1.html)（下载后用浏览器打开），再看 [priority 怎么从模型的回复里解析出优先级](assignments/diagrams/priority-parse-flow.png)。另有我自己解法的图解（会透露解题思路，建议先自己做）：[daily_digest 流水线](assignments/diagrams/daily-digest-pipeline.png)、[bm25 倒排索引](assignments/diagrams/bm25-inverted-index.png)、[priority 的迭代过程](assignments/diagrams/task-loop-priority.png)；通用做题方法见[任务闭环流程](assignments/diagrams/task-loop.png)。
 
 ## 使用许可
 
